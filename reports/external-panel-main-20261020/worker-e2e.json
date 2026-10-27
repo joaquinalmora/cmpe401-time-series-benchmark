@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "mode": "tiny_synthetic_model_only",
+  "checks": [
+    "frozen fitting engine through new wrapper",
+    "twoepoch actual M fit and selected prediction reload",
+    "new isolated cache path",
+    "overwrite and TEST path refused"
+  ],
+  "command": ".venv/bin/python -B tests/e2e_external_main_worker.py"
+}

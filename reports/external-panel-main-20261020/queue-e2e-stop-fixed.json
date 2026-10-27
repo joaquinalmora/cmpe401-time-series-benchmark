@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "mode": "synthetic_process_queue_only",
+  "checks": [
+    "27ordered actual subprocess stages under shared owned supervisor",
+    "one worker at a time and owned exits",
+    "immutable ledger reconciles and overwrite refuses",
+    "failure stops remaining queue without retry",
+    "missing activation refuses before any fit"
+  ],
+  "command": ".venv/bin/python -B tests/e2e_external_main.py"
+}

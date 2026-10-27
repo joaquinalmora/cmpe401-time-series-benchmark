@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "synthetic_source_only": true,
+  "changed_features_same_labels_refused": true,
+  "changed_protocol_same_row_ids_refused": true,
+  "conflicting_run_binding_refused_before_prediction_access": true,
+  "healthy_pinned_inputs_accepted": true,
+  "failed_verification_writes_no_scientific_report": true,
+  "real_models_or_datasets_used": false,
+  "source_sha256": "9e75e68cb4e19ea62ae56eb9350098bce03da28079cf356d8180e748c7a0fb6f"
+}

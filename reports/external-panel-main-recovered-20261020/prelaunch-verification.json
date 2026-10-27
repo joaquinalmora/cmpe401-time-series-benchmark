@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "manifest_sha256": "dd749fd726743873f5ec99569fd1acbbeec8d423c3b33a62b87dfac2180cb31b",
+  "original_ledger": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/external-panel-main-20261020/ledger",
+  "seconds_cap": 7200,
+  "charged_seconds": 242.85524499882013,
+  "remaining_seconds": 6957.14475500118,
+  "retained_scientific_fits": 1,
+  "new_scientific_fits": 26,
+  "real_minirocket_bootstrap_qa": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/external-main-bootstrap-qa-v2-20261020/e2e-receipt.json",
+  "no_package_install": true,
+  "new_cap_created": false
+}

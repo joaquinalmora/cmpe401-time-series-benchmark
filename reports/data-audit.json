@@ -1,0 +1,94 @@
+{
+  "source": "Instructor-linked Keras examples",
+  "forda_source_revision": "1b48b4b2ff262de502757db357d1247d56fdc068",
+  "files": [
+    {
+      "path": "data/forda/FordA_TRAIN.tsv",
+      "url": "https://raw.githubusercontent.com/hfawaz/cd-diagram/1b48b4b2ff262de502757db357d1247d56fdc068/FordA/FordA_TRAIN.tsv",
+      "sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+      "bytes": 20094049
+    },
+    {
+      "path": "data/forda/FordA_TEST.tsv",
+      "url": "https://raw.githubusercontent.com/hfawaz/cd-diagram/1b48b4b2ff262de502757db357d1247d56fdc068/FordA/FordA_TEST.tsv",
+      "sha256": "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe",
+      "bytes": 7364408
+    },
+    {
+      "path": "data/jena/jena_climate_2009_2016.csv.zip",
+      "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip",
+      "sha256": "63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b",
+      "bytes": 13568290
+    },
+    {
+      "path": "data/jena/jena_climate_2009_2016.csv",
+      "url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip",
+      "sha256": "9626d3964f7afb3fa94b6f3d3a0e92fe96e4a4477c31ed9875cc64d6717c129f",
+      "bytes": 43164220
+    }
+  ],
+  "forda": {
+    "train": {
+      "rows": 3601,
+      "features": 500,
+      "labels": {
+        "-1": 1846,
+        "1": 1755
+      }
+    },
+    "test": {
+      "rows": 1320,
+      "features": 500,
+      "labels": {
+        "-1": 681,
+        "1": 639
+      }
+    }
+  },
+  "jena": {
+    "rows": 420551,
+    "columns": [
+      "Date Time",
+      "p (mbar)",
+      "T (degC)",
+      "Tpot (K)",
+      "Tdew (degC)",
+      "rh (%)",
+      "VPmax (mbar)",
+      "VPact (mbar)",
+      "VPdef (mbar)",
+      "sh (g/kg)",
+      "H2OC (mmol/mol)",
+      "rho (g/m**3)",
+      "wv (m/s)",
+      "max. wv (m/s)",
+      "wd (deg)"
+    ],
+    "selected_features": [
+      "p (mbar)",
+      "T (degC)",
+      "VPmax (mbar)",
+      "VPdef (mbar)",
+      "sh (g/kg)",
+      "rho (g/m**3)",
+      "wv (m/s)"
+    ],
+    "training_boundary_row": 300693,
+    "duplicate_timestamps": 327,
+    "non_increasing_steps": 2,
+    "non_10_minute_steps": 7,
+    "selected_feature_minus9999_counts": {
+      "p (mbar)": 0,
+      "T (degC)": 0,
+      "VPmax (mbar)": 0,
+      "VPdef (mbar)": 0,
+      "sh (g/kg)": 0,
+      "rho (g/m**3)": 0,
+      "wv (m/s)": 18
+    }
+  },
+  "raw_data_modified": false,
+  "checksum_note": "Locally recorded integrity hashes; no independent publisher checksum verified.",
+  "test_labels_inspected_for_schema_only": true,
+  "test_performance_measured": false
+}

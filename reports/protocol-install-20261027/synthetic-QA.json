@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "models_loaded": 0,
+  "real_data_access": false,
+  "checks": [
+    "Relocated check-only and canonical install preserve exact verified bytes",
+    "Existing target refuses without changing any file",
+    "Changed payload/metadata, failed QA and symlink inputs refuse before installation"
+  ],
+  "source_sha256": {
+    "scripts/install_protocol.py": "8612fa0af673c64571c14aa4277f6dbbbb98c17a802d38ae509e65a0ece6b756",
+    "tests/e2e_protocol_install.py": "a1237b3fae5b03b89bd03f38e921c52a47849addc306df6a5af0d0f9a0b201cf"
+  }
+}

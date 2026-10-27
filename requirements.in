@@ -1,0 +1,8 @@
+# Direct dependencies; installed versions are retained in requirements.lock.txt.
+keras
+tensorflow
+numpy
+pandas
+matplotlib
+jupyterlab
+psutil

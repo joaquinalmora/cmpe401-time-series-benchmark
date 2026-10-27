@@ -1,0 +1,9 @@
+# Safe canonical-protocol setup — October 27
+
+The new standard-library `scripts/install_protocol.py` removes the manual directory-copy step required by the historical FordA runners. It compares an already prepared protocol’s opaque NPZ bytes and JSON metadata against the retained public receipts, checks that its original protocol QA passed, and copies exactly three files into the fixed canonical directory only when that directory is absent. Existing canonical directories, including empty ones, are refused; use check-only to verify one. It neither changes the frozen runners nor starts/resumes any experiment.
+
+[Three synthetic process groups](synthetic-QA.json) cover relocated paths with spaces, check-only, exact copying, overwrite preservation, changed payload/metadata, failed QA and symlink refusal. [Relocated actual-byte installation](copied-actual.json) passed with NumPy/Pandas/TensorFlow/Torch/SciPy/psutil absent. Only three existing derivative files were copied as opaque bytes; no arrays were parsed or raw dataset/final outcomes opened. [Existing canonical verification](existing-check.json) confirmed the original derivative SHA256b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda and unchanged metadata/receipt.
+
+This verifies byte identity and placement, not a rerun of the semantic split checks, a newly generated real protocol, fresh dependency installation or full training. The existing protocol-preparation E2E remains the source of semantic checks. Synthetic missing-command RED and all scoped QA artifacts remain under local outputs. Models loaded0, training0, final scoring0. No existing runner, protocol, model, notebook or dataset was modified.
+
+[Usage](../../docs/protocol-install.md), [README](../../README.md), [shared reproduction contract](../../../SHARED-REPRODUCTION.md).

@@ -1,0 +1,196 @@
+{
+  "complete": true,
+  "qa": false,
+  "count": 1320,
+  "candidate": "M",
+  "candidate_rule": "minimum development CE; exact ties M,P,A,AP; original excluded",
+  "models": [
+    {
+      "correct": 1136,
+      "count": 1320,
+      "accuracy": 0.8606060606060606,
+      "wilson95": [
+        0.8408728173797142,
+        0.878246525542256
+      ],
+      "cross_entropy": 0.33026760816574097,
+      "class_recall": [
+        0.8707782672540382,
+        0.8497652582159625
+      ],
+      "confusion_matrix": [
+        [
+          593,
+          88
+        ],
+        [
+          96,
+          543
+        ]
+      ],
+      "name": "M",
+      "run_status": "complete"
+    },
+    {
+      "correct": 681,
+      "count": 1320,
+      "accuracy": 0.5159090909090909,
+      "wilson95": [
+        0.488942570946519,
+        0.5427832824176855
+      ],
+      "cross_entropy": 0.6925226449966431,
+      "class_recall": [
+        1.0,
+        0.0
+      ],
+      "confusion_matrix": [
+        [
+          681,
+          0
+        ],
+        [
+          639,
+          0
+        ]
+      ],
+      "name": "P",
+      "run_status": "complete"
+    },
+    {
+      "correct": 711,
+      "count": 1320,
+      "accuracy": 0.5386363636363637,
+      "wilson95": [
+        0.5116705956664471,
+        0.5653779053609069
+      ],
+      "cross_entropy": 0.6902913451194763,
+      "class_recall": [
+        0.5770925110132159,
+        0.49765258215962443
+      ],
+      "confusion_matrix": [
+        [
+          393,
+          288
+        ],
+        [
+          321,
+          318
+        ]
+      ],
+      "name": "A",
+      "run_status": "complete"
+    },
+    {
+      "correct": 681,
+      "count": 1320,
+      "accuracy": 0.5159090909090909,
+      "wilson95": [
+        0.488942570946519,
+        0.5427832824176855
+      ],
+      "cross_entropy": 0.6926394701004028,
+      "class_recall": [
+        1.0,
+        0.0
+      ],
+      "confusion_matrix": [
+        [
+          681,
+          0
+        ],
+        [
+          639,
+          0
+        ]
+      ],
+      "name": "AP",
+      "run_status": "complete"
+    },
+    {
+      "correct": 681,
+      "count": 1320,
+      "accuracy": 0.5159090909090909,
+      "wilson95": [
+        0.488942570946519,
+        0.5427832824176855
+      ],
+      "cross_entropy": 0.692655622959137,
+      "class_recall": [
+        1.0,
+        0.0
+      ],
+      "confusion_matrix": [
+        [
+          681,
+          0
+        ],
+        [
+          639,
+          0
+        ]
+      ],
+      "name": "original",
+      "run_status": "complete"
+    },
+    {
+      "correct": 681,
+      "count": 1320,
+      "accuracy": 0.5159090909090909,
+      "wilson95": [
+        0.488942570946519,
+        0.5427832824176855
+      ],
+      "class_recall": [
+        1.0,
+        0.0
+      ],
+      "confusion_matrix": [
+        [
+          681,
+          0
+        ],
+        [
+          639,
+          0
+        ]
+      ],
+      "name": "TRAIN majority",
+      "run_status": "reference"
+    }
+  ],
+  "contrasts": [
+    {
+      "contrast": "AP\u2212P",
+      "accuracy_difference_pp": 0.0,
+      "first_correct_second_wrong": 0,
+      "first_wrong_second_correct": 0
+    },
+    {
+      "contrast": "AP\u2212A",
+      "accuracy_difference_pp": -2.272727272727282,
+      "first_correct_second_wrong": 288,
+      "first_wrong_second_correct": 318
+    },
+    {
+      "contrast": "AP\u2212M",
+      "accuracy_difference_pp": -34.46969696969697,
+      "first_correct_second_wrong": 88,
+      "first_wrong_second_correct": 543
+    }
+  ],
+  "missing_caches": [],
+  "missing_checkpoints": [],
+  "cache_sha256": {
+    "M": "a817396170dcf948bdf2814af84b2ce8151fcf8710cf78591734d2843e3efae2",
+    "P": "2e054c9aecada0a1a03e52ddd803060ec25049e55ef47f1a4c8dc55adf00ca2c",
+    "A": "b6dfb486b59842c60199dbd9d2009a159dfff7a9582022f1f0f1560acf3587b6",
+    "AP": "92a969d8a35e35d9f8755982c612e223404ffdf18f43b4b64993c9a5d2027e56",
+    "original": "377ad2e34c8c945d6c6a6e521f4c676d34d9e51c1ffc8b38b31effed175e883a"
+  },
+  "manifest_sha256": "4a06f26996ab3f279052e7c35b45b5db7347aa0e2f1c7ad9efafa73679a39cc0",
+  "no_retuning": true,
+  "uncertainty": "95% Wilson interval, conditional on fixed model and independent test rows; not training-seed variability"
+}

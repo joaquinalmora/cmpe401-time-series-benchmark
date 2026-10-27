@@ -1,0 +1,40 @@
+{
+  "scope": "Selected-source relocation QA, not a complete publication package or fresh dependency installation",
+  "status": "complete",
+  "selected_source_file_count": 93,
+  "selected_source_bytes": 614597,
+  "checks": [
+    {
+      "name": "ts-synthetic-restoration",
+      "returncode": 0,
+      "wall_seconds": 1.0363882922101766,
+      "log": "ts-synthetic-restoration.log"
+    },
+    {
+      "name": "ts-real-cache-restore-verification",
+      "returncode": 0,
+      "wall_seconds": 0.1597425420768559,
+      "log": "ts-real-cache-restore-verification.log"
+    },
+    {
+      "name": "ts-original-offline-audit",
+      "returncode": 0,
+      "wall_seconds": 0.11311575002036989,
+      "log": "ts-original-offline-audit.log"
+    },
+    {
+      "name": "ts-protocol-relocation",
+      "returncode": 0,
+      "wall_seconds": 3.0234447920229286,
+      "log": "ts-protocol-relocation.log"
+    }
+  ],
+  "source_inventory_sha256": "e60a6316309a057029f633ccad364261f371d3a4d36e3152d796152f2962dff8",
+  "full_source_inventory": "../../outputs/reproduction-audit-20261016/receipt.json",
+  "fresh_dependency_install_tested": false,
+  "full_training_tested": false,
+  "models_loaded": 0,
+  "official_final_scoring": false,
+  "real_human_materials_copied": false,
+  "protocol_derivative_matches_retained": true
+}

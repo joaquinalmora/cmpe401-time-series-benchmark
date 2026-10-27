@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "completed_runs_verified": [
+    {
+      "family": "M",
+      "seed": 401,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-study-20261015/M"
+    },
+    {
+      "family": "M",
+      "seed": 402,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-m-402-20261015"
+    },
+    {
+      "family": "M",
+      "seed": 403,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-m-403-20261015"
+    },
+    {
+      "family": "MiniRocket",
+      "seed": 401,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-minirocket-401-20261015"
+    },
+    {
+      "family": "MiniRocket",
+      "seed": 402,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-minirocket-402-20261015"
+    },
+    {
+      "family": "MiniRocket",
+      "seed": 403,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-minirocket-403-20261015"
+    },
+    {
+      "family": "FCN",
+      "seed": 401,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-fcn-401-20261015"
+    },
+    {
+      "family": "FCN",
+      "seed": 402,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-fcn-402-20261015"
+    },
+    {
+      "family": "FCN",
+      "seed": 403,
+      "canonical_ID_labels_verified": true,
+      "independent_counts_confusion_and_metric_verified": true,
+      "selected_model_and_prediction_cache_hashes_verified": true,
+      "source_output": "outputs/forda-fcn-403-20261015"
+    }
+  ],
+  "no_model_fit_or_forward": true,
+  "raw_TRAIN_sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+  "split_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda"
+}

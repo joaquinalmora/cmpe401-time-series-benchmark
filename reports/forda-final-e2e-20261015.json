@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic real-model E2E, no official TEST",
+  "e2e": {
+    "passed": true,
+    "scope": "synthetic QA, real model save/load/inference; no official TEST",
+    "checks": [
+      "all five serialized checkpoints",
+      "preclaim hash checks",
+      "full-precision caches before metric report",
+      "duplicate claim refusal",
+      "cache-only recovery after report failure",
+      "ambiguous started pass not repeated",
+      "corrupt cache rejected",
+      "development candidate remains frozen",
+      "between-pass SIGTERM prevents another model pass",
+      "detached trainer and held training lock block freeze",
+      "known metrics/confusion/paired counts",
+      "different final winner never replaces dev candidate",
+      "missing accounting permits report but blocks more inference",
+      "verified never-started continuation preserves first pass"
+    ]
+  },
+  "supervisor": {
+    "returncode": 0,
+    "termination_reason": null,
+    "wall_seconds": 94.31443179200869,
+    "peak_tree_rss_bytes": 558465024,
+    "cleanup": null,
+    "limits": {
+      "wall_seconds": 600,
+      "memory_bytes": 3000000000,
+      "cpu_threads": 2
+    }
+  }
+}

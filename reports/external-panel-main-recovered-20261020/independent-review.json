@@ -1,0 +1,44 @@
+{
+  "status": "independently_verified",
+  "reviewer": "/root/video_next_research",
+  "model": "gpt-6-astra",
+  "completed_fits": 27,
+  "cached_npz_TRAIN_labels_rows_confusions_metrics_verified": true,
+  "all_18_neural_CE_selections_verified": true,
+  "all_group_means_sample_SD_cost_medians_verified": true,
+  "source_bindings_verified": 27,
+  "retained_prefix_unchanged_and_counted_once": true,
+  "new_scientific_successes": 26,
+  "original_cap_seconds": 7200,
+  "ledger_entries": 34,
+  "ledger_seconds": 2137.77599379234,
+  "screen_passed": true,
+  "overall_FCN_over_MiniRocket_cost_ratio": 8.237192309359836,
+  "per_task": [
+    {
+      "dataset": "FordB",
+      "balanced_accuracy_difference_pp": 4.110788933188347,
+      "cost_ratio": 35.955
+    },
+    {
+      "dataset": "Wafer",
+      "balanced_accuracy_difference_pp": -4.385964912280704,
+      "cost_ratio": 8.237
+    },
+    {
+      "dataset": "ECG200",
+      "balanced_accuracy_difference_pp": 27.77777777777778,
+      "cost_ratio": 0.739
+    }
+  ],
+  "interpretation": "Useful cost\u2013accuracy tradeoff under these fixed recipes, not broad superiority/equivalence/SOTA",
+  "limits": [
+    "Same development split selects epochs and reports outcomes",
+    "ECG200development20rows/6minority and strongly seed-sensitive FCN",
+    "Waferdevelopment19minority; one or two MiniRocket minority errors perseed",
+    "Pooled median is not a per-task speed guarantee",
+    "No further fits justified merely by remaining availability"
+  ],
+  "test_or_final_inference": false,
+  "material_discrepancies": []
+}

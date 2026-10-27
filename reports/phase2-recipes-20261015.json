@@ -1,0 +1,151 @@
+{
+  "scope": "Portableweight-freereciperecord; historicalfinalsclosed; notanexecutioncommand",
+  "seeds": [
+    401,
+    402,
+    403
+  ],
+  "forda_train_rows": 2880,
+  "forda_development_rows": 721,
+  "raw_train_sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+  "split_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda",
+  "minirocket": {
+    "actual_features": 9996,
+    "num_kernels_requested": 10000,
+    "max_dilations": 32,
+    "scaler": "StandardScaler(with_mean=False)",
+    "ridge_alphas": [
+      0.001,
+      0.004641588833612777,
+      0.021544346900318832,
+      0.1,
+      0.46415888336127775,
+      2.1544346900318843,
+      10.0,
+      46.41588833612782,
+      215.44346900318823,
+      1000.0
+    ],
+    "ridge_cv": null,
+    "ridge_scoring": null,
+    "class_weight": null,
+    "versions": {
+      "sktime": "1.2.0",
+      "numba": "0.68.0",
+      "llvmlite": "0.50.0",
+      "numpy": "2.5.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.6.0",
+      "joblib": "1.6.0",
+      "pandas": "3.0.6"
+    }
+  },
+  "FCN": {
+    "recipe": {
+      "batch": 32,
+      "epochs": 100,
+      "patience": 20,
+      "lr_patience": 10,
+      "initial_lr": 0.001,
+      "minimum_lr": 0.0001
+    },
+    "versions": {
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.5.3"
+    }
+  },
+  "MLP": {
+    "recipe": {
+      "batch": 8,
+      "epochs": 50,
+      "patience": 10,
+      "lr_patience": 0,
+      "initial_lr": 0.0001,
+      "minimum_lr": 0.0001
+    },
+    "versions": {
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.5.3"
+    }
+  },
+  "AP_lr_followup": {
+    "recipe": {
+      "batch": 8,
+      "epochs": 50,
+      "patience": 10,
+      "lr_patience": 0,
+      "initial_lr": 0.001,
+      "minimum_lr": 0.001
+    },
+    "seed": 401,
+    "versions": {
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.5.3"
+    },
+    "max_sessions": 2,
+    "aggregate_fit_seconds": 3600
+  },
+  "weather2025": {
+    "features": [
+      "p (mbar)",
+      "T (degC)",
+      "VPmax (mbar)",
+      "VPdef (mbar)",
+      "sh (g/kg)",
+      "rho (g/m**3)",
+      "wv (m/s)"
+    ],
+    "raw_csv_sha256": "65d80ae9492659d62e1f4e2e045d55cffa92f9901fad57c806b7d3f3819f281b",
+    "target_count": 8581,
+    "horizon_hours": 12,
+    "common_context": 168,
+    "target_time_sha256": "8c7305606ed0099b1235e30c81f4c4ee4b80310bbd5d42cfdc4cb1375f96f72f",
+    "ridge_lags": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      12,
+      24,
+      48,
+      71
+    ],
+    "ridge_alpha_grid": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "selected_alpha": 1,
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 419,
+      "calendar_block_days": 14
+    },
+    "model_contexts_and_sha256": [
+      {
+        "variant": "C1",
+        "context": 72,
+        "checkpoint_sha256": "09eedf8987375655f38e1fcb63ce7dada3c66fdbf53ce8b4911db615753a4d4e",
+        "config_sha256": "6e339749e2a6b9d1a8327be28b4f1c98a3ea617609e489c7cc21f511bc783368"
+      },
+      {
+        "variant": "B0",
+        "context": 120,
+        "checkpoint_sha256": "b018c279a61bd6995a212e02b41108ba02538470a4f3f2c4c1266cac315a983d",
+        "config_sha256": "fbf1d45fe5227d302365f7628fbe5b6888dce2e6c4e4b54a37601e2fa7aeed52"
+      }
+    ]
+  },
+  "shared_caps": {
+    "aggregate_seconds": 14400,
+    "cpu_threads": 2,
+    "sampled_tree_bytes": 3000000000,
+    "session_max_seconds": 1800
+  }
+}

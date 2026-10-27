@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "no_model_execution": true,
+  "target_timestamp_alignment_all_five": true,
+  "all_prediction_hashes_verified": true,
+  "config_freeze_sources_verified": true,
+  "prediction_files": {
+    "persistence": {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-transfer-2025-20261015/predictions-persistence.npz",
+      "sha256": "0a7db42b5a75de54f3736e80805154f9a8eaddcc23fb44fedfecec96ed4d22d1",
+      "count": 8581
+    },
+    "daily_seasonal": {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-transfer-2025-20261015/predictions-daily_seasonal.npz",
+      "sha256": "4bfe66383b42bbae0f97397707a128de4b4f04f48b40c85deef931e6b56e5079",
+      "count": 8581
+    },
+    "ridge": {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-transfer-2025-20261015/predictions-ridge.npz",
+      "sha256": "d84c09953e9d9c3f6e51f97cf8710043e482798445524997a25c7a6626beb5f8",
+      "count": 8581
+    },
+    "C1": {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-transfer-2025-20261015/predictions-C1.npz",
+      "sha256": "30e04be870306feeb716e4781373d8d354e09a228c3e3017c4b9a175b75480d1",
+      "count": 8581
+    },
+    "B0": {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-transfer-2025-20261015/predictions-B0.npz",
+      "sha256": "0bd215e2d496966b436b00b2aa1f473814f6be0bf065d005acc5bb5e7f1e8282",
+      "count": 8581
+    }
+  },
+  "targets_sha256": "3a28a7d60a6fff83b63c5c92afc3a0812c750c74b9c03d4c225467464fc5c33a"
+}

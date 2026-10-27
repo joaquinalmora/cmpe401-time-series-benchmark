@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "relocated_source_only_bootstrap": true,
+  "pinned_URLs_and_hashes": true,
+  "one_named_archive_member_only": true,
+  "historical_audit_unchanged": true,
+  "existing_corrupt_bytes_preserved": true,
+  "wrong_download_not_installed": true,
+  "cached_offline_verification_no_network": true,
+  "missing_offline_refused": true,
+  "interrupted_partial_not_retried": true,
+  "models_loaded": 0,
+  "real_datasets_modified": false
+}

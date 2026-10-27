@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "scope": "completed FordA development evidence, not final TEST performance",
+  "output": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014",
+  "completed_epochs": 25,
+  "optimizer_steps": 9000,
+  "selected_epoch": 15,
+  "early_stopped": true,
+  "development_examples": 721,
+  "development_correct": 370,
+  "development_accuracy": 0.5131761442441054,
+  "development_cross_entropy": 0.6927999258041382,
+  "confusion_matrix_rows_true_columns_predicted": [
+    [
+      370,
+      0
+    ],
+    [
+      351,
+      0
+    ]
+  ],
+  "training_label_counts": [
+    1476,
+    1404
+  ],
+  "training_majority_class": 0,
+  "majority_development_accuracy": 0.5131761442441054,
+  "predicted_class_counts": [
+    721,
+    0
+  ],
+  "class0_probability_range": [
+    0.5131986737251282,
+    0.5131989121437073
+  ],
+  "runtime_seconds": 8575.288516583038,
+  "peak_sampled_tree_rss_bytes": 1693974528,
+  "checkpoint_hashes": {
+    "checkpoint-6f83e3be9dec4981932cad8f1a7bbc55.keras": "9bccd7c191e85b912f1292d37e8478f02ccae7f1c80183f1aa37576aae276c82",
+    "checkpoint-6f83e3be9dec4981932cad8f1a7bbc55.npz": "07c33261a7907c30ca0b1c3aab01a24662db2b6c84bb810614d69f9f1d917415"
+  },
+  "config_sha256": "860af16b58d42aecac6065c2515739bff67bc161580cb7b979821b9f2589cc40",
+  "official_test_scored": false,
+  "checks": [
+    "complete non-QA receipt and early-stop state agree",
+    "training and development identities disjoint and source-matched",
+    "development probabilities finite and normalized",
+    "accuracy and cross entropy independently recomputed from saved predictions",
+    "majority reference chosen from training labels only",
+    "frozen model/variables/config hashes match"
+  ]
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sealedbench"
+version = "0.1.0"
+description = "Time-series classification benchmarking that keeps TEST sealed until one recorded final"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+
+[project.scripts]
+sealedbench = "sealedbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

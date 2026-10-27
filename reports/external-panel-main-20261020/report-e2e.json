@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "mode": "synthetic_cached_report_only",
+  "checks": [
+    "known means and sample SD across3seeds",
+    "known balanced-accuracy/cost screen",
+    "partial results cannot pass full-panel screen",
+    "report overwrite refusal"
+  ],
+  "command": ".venv/bin/python -B tests/e2e_external_main_report.py"
+}

@@ -1,0 +1,129 @@
+{
+  "status": "frozen_after_timing_pilots",
+  "frozen_at": "2026-10-15T13:16:01.791406-07:00",
+  "qa": false,
+  "output_root": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015",
+  "arms": [
+    "M",
+    "P",
+    "A",
+    "AP"
+  ],
+  "seed": 401,
+  "epochs": 50,
+  "patience": 10,
+  "batch_size": 8,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "selection": "minimum development cross entropy; strict improvement, earlier epoch retained on tie",
+  "aggregate_seconds": 14400,
+  "arm_budget_seconds": {
+    "M": 600,
+    "P": 2400,
+    "A": 5700,
+    "AP": 5700
+  },
+  "session_seconds": 1800,
+  "cpu_threads": 2,
+  "sampled_memory_bytes": 3000000000,
+  "runner_sha256": "5ac70b28a26a0ab9e0d44c3398b5a9ce5a1519ccb9530e146c3fc08073064a8b",
+  "queue_sha256": "fbdd7f4a19a81680d41b40657d5981b33767d2c7308e4fc179c0ef25239ced5c",
+  "model_builder_sha256": "0f62682e599f1c9bc28034058ba892e050b4b4e4f5733f236eacfaf6e63c939e",
+  "bindings": {
+    "raw_train_sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+    "protocol_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda",
+    "notebook_sha256": "c446607c2101933e4eb2bbc5d321962fd22ab69d735c747e191328794a8045cb",
+    "runner_sha256": "5ac70b28a26a0ab9e0d44c3398b5a9ce5a1519ccb9530e146c3fc08073064a8b",
+    "supervisor_sha256": "80d96af3b5f53bb1db2abd26c1211771d5c23ea3f9a63782de644da7b1878977",
+    "model_builder_sha256": "0f62682e599f1c9bc28034058ba892e050b4b4e4f5733f236eacfaf6e63c939e",
+    "versions": {
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.5.3"
+    }
+  },
+  "pilot_receipt_sha256": "5e273b2dae627490b3221528b7977215b3295675a2a278194319abe357bc5c57",
+  "pilot_timings_sha256": "911633035fcc2e1778b06350ae8737ebfca3f1432f7df8d42ef8b98d96e30a37",
+  "pilot_costs": {
+    "passed": true,
+    "purpose": "cost feasibility only",
+    "arms": [
+      {
+        "arm": "M",
+        "parameters": 64386,
+        "startup_build_data_seconds": 3.9353213750291616,
+        "training64_seconds": 0.4964826670475304,
+        "development721_seconds": 0.07398112490773201,
+        "save_seconds": 0.006731292000040412,
+        "reload_seconds": 0.009919041069224477,
+        "reload_development_seconds": 0.0640305420383811,
+        "worker_wall_seconds": 5.04368904104922,
+        "peak_tree_rss_bytes": 496549888,
+        "projected_epoch_seconds": 2.5915204657441273
+      },
+      {
+        "arm": "P",
+        "parameters": 21570,
+        "startup_build_data_seconds": 4.049647540901788,
+        "training64_seconds": 3.113701459020376,
+        "development721_seconds": 0.8267875830642879,
+        "save_seconds": 0.018861624994315207,
+        "reload_seconds": 0.046913124970160425,
+        "reload_development_seconds": 0.8103694580495358,
+        "worker_wall_seconds": 9.29662533395458,
+        "peak_tree_rss_bytes": 540426240,
+        "projected_epoch_seconds": 18.271355186871784
+      },
+      {
+        "arm": "A",
+        "parameters": 21634,
+        "startup_build_data_seconds": 4.19034004106652,
+        "training64_seconds": 7.046016291948035,
+        "development721_seconds": 2.1513546670321375,
+        "save_seconds": 0.023547915974631906,
+        "reload_seconds": 0.05711170902941376,
+        "reload_development_seconds": 2.095655750017613,
+        "worker_wall_seconds": 16.051469959085807,
+        "peak_tree_rss_bytes": 728481792,
+        "projected_epoch_seconds": 41.65840289640307
+      },
+      {
+        "arm": "AP",
+        "parameters": 21634,
+        "startup_build_data_seconds": 4.2963930839905515,
+        "training64_seconds": 7.1483940000180155,
+        "development721_seconds": 2.1434972080169246,
+        "save_seconds": 0.023806917015463114,
+        "reload_seconds": 0.05819295800756663,
+        "reload_development_seconds": 2.1396152079105377,
+        "worker_wall_seconds": 16.263074958929792,
+        "peak_tree_rss_bytes": 729825280,
+        "projected_epoch_seconds": 42.245745021134745
+      }
+    ],
+    "aggregate20epochs_seconds": 2095.3404714030744,
+    "aggregate50epochs_seconds": 5238.351178507686,
+    "conservative50epochs_2x_plus10minutes_seconds": 11076.702357015372,
+    "recommendation": {
+      "common_ceiling": 50,
+      "patience": 10,
+      "aggregate_budget_seconds": 14400,
+      "session_seconds": 1800,
+      "fresh_initialization_required": true,
+      "basis": "Measured resource cost only; no pilot accuracy or winner comparison"
+    }
+  },
+  "qa_receipts": {
+    "outputs/forda-study-models-qa-20261015T123333828312/e2e-receipt.json": "b6b6513524168d5efe62b9d22ffaebccd02f289dd5e5e3af93f643df40996202",
+    "outputs/forda-study-resume-qa-20261015T201339523661Z/e2e-receipt.json": "4aaf9f378233aa6b42daf1f818cb8b23cfcff9efef7ffac91f37d94b74afaa9c",
+    "outputs/forda-study-recovery-qa-20261015T200914971872Z/e2e-receipt.json": "7760c77ed2024590794c100655c0809d7a759f52d1e93320cc8b3b127ff6c66d",
+    "outputs/forda-study-queue-qa-20261015T201312388365Z/e2e-receipt.json": "d83a0fcde8586f6fdfecb89aed5ff30d6fbd5e26e649771f9abf5990f79bea47",
+    "outputs/forda-study-integration-qa-20261015T201447650056Z/e2e-receipt.json": "41501740a04bef0b67ec0ba612006d8983aa59feba708839fffdb2d05da54f31"
+  },
+  "fresh_initialization": true,
+  "pilot_weight_transfer": false,
+  "official_test_scored": false,
+  "comparison": "single-seed exploratory; AP-A positions conditional on attention, AP-P attention versus specified pointwise replacement; M not capacity matched",
+  "stopping_policy": "Stop on failure/resource limit; no automatic restart. Only normal session-window pauses resume. Partial budgets are not completion. No automatic cap increase.",
+  "authorization": "October15 user keep progressing on these two projects until asked to stop; Astra focused design and safety review approved."
+}

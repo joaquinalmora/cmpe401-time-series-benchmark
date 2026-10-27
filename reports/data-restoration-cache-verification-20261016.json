@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "started_at": "2026-10-17T02:44:22.029300+00:00",
+  "audit_sha256": "f2bf47a2a6523eafc8a89cac2aeb900e3f60f1c3545728d3705e1422ace8b3fb",
+  "script_sha256": "4e22a474a1e909a5c001b582970e230b460fb4be7afb9859c27cd0894989c2cf",
+  "offline": true,
+  "official_test_scored": false,
+  "models_loaded": 0,
+  "upstream_revision_lookup": false,
+  "assets": [
+    {
+      "path": "data/forda/FordA_TRAIN.tsv",
+      "sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+      "bytes": 20094049,
+      "action": "verified cached asset"
+    },
+    {
+      "path": "data/forda/FordA_TEST.tsv",
+      "sha256": "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe",
+      "bytes": 7364408,
+      "action": "verified cached asset"
+    },
+    {
+      "path": "data/jena/jena_climate_2009_2016.csv.zip",
+      "sha256": "63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b",
+      "bytes": 13568290,
+      "action": "verified cached asset"
+    },
+    {
+      "path": "data/jena/jena_climate_2009_2016.csv",
+      "sha256": "9626d3964f7afb3fa94b6f3d3a0e92fe96e4a4477c31ed9875cc64d6717c129f",
+      "bytes": 43164220,
+      "action": "verified cached asset"
+    }
+  ],
+  "historical_audit_unchanged": true,
+  "finished_at": "2026-10-17T02:44:22.110471+00:00"
+}

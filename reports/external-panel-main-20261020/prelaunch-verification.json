@@ -1,0 +1,34 @@
+{
+  "status": "verified_ready_to_launch",
+  "manifest_sha256": "0de279a64cb86c28aae9776343c3e1f6e31f87873416ced876dfde19ac77a2d5",
+  "source_bindings": 22,
+  "input_bindings": 42,
+  "planned_fits": 27,
+  "old_scientific_fits": 0,
+  "new_budget_seconds": 7200,
+  "setup_debit_seconds": 90,
+  "report_reserve_seconds": 90,
+  "conservative_remaining_projection_seconds": 6297.36851231223,
+  "hard_stop_at": "2026-10-21T15:45:00+00:00",
+  "official_TEST_closed": true,
+  "numerical_imports_denied_during_prepare": true,
+  "source_and_runtime_recipe_verified": true,
+  "certificate_only_bridge": [
+    {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/requirements.lock.txt",
+      "archived_lock": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/external-panel-20261018/code-snapshot/07-requirements.lock.txt",
+      "archived_sha256": "b3d24b1415a20f92f3a08d7c11718e545d6cbc5566a288d2fe2f4bf0d94cc6d2",
+      "current_sha256": "8a1d257e8a106049337c38054c68541d437bfa31deb0d2820fa8257ec4c87ec4",
+      "only_changed_package": "certifi",
+      "prior_version": "2026.7.22",
+      "current_version": "2026.10.19",
+      "reason": "Certificate bundle only; fitting is offline and all other pinned bytes plus actual training runtime must match"
+    }
+  ],
+  "checks": {
+    "queue-e2e-stop-fixed.json": "c161d8b8c23b6b0e4cff1e5c1d2312aaaac0c15243528a0466e153dade2de3f0",
+    "prepare-e2e-lock-formats.json": "211ced5937db77ace480db615d70af5759518ba462148c1d42f88471774430c9",
+    "worker-e2e.json": "c43ea7f6eafd648c8828583a464b7a7a7548ca824337ba01dabf985061417074",
+    "report-e2e.json": "8bf79c1bc31cbdb200bff2a5ae398d07033192167b786c28bba49b6adfc91b3d"
+  }
+}

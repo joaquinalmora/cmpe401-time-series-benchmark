@@ -1,0 +1,10 @@
+{
+ "selection": "accuracy",
+ "final_fit": "full_train",
+ "split_seed": 401,
+ "candidates": [
+  {"name": "majority", "model": "builtin:majority", "params": {}},
+  {"name": "1nn-znorm", "model": "builtin:nearest_neighbor", "params": {"znormalize": true}},
+  {"name": "ridge-a10", "model": "builtin:ridge", "params": {"alpha": 10.0}}
+ ]
+}

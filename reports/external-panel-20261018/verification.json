@@ -1,0 +1,12 @@
+{
+  "status": "complete_preflight_scientific_panel_not_started",
+  "feasibility_gate_sha256": "5273b034b916abbf5f1ee1ee7b3498995a8546ccb0c9ed107cbedd12d2a92882",
+  "data_audit_sha256": "058b8f68cc0a563fdaead83cf5a4d7ee0610f852a9b19727741bd338876b6673",
+  "source_manifest_sha256": "4974fdfcfabde4fe984e85eba540d47f4e99a30ac2c300b39855491629ef64e0",
+  "scientific_development_fits_started": 0,
+  "timing_preflights_completed": 9,
+  "latest_synthetic_QA_control_sha256": "a0e404709f75836f912f9f1ddfec16f422df83df845847f210d1705938f9103e",
+  "new_official_TEST_values_read": false,
+  "historical_outputs_preserved": true,
+  "proposal_for_human_decision": "Separate immutable2hour mainfitbatch; reusevalidtimingQA/data, preserve90minpilotending"
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "no_model_execution": true,
+  "checks": [
+    "full2025 :10 instantaneous samples",
+    "8581 exact common168-context targets",
+    "origin+12h and seasonal target-24h",
+    "fixed external means/stds",
+    "single sentinel removes168input windows",
+    "first duplicate retained",
+    "nextyear timestamp excluded",
+    "saved derivative reload identical"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "tool": "sealedbench",
+ "version": "0.1.0",
+ "created": "2026-10-27T22:41:56.396023+00:00",
+ "selection_rule": "accuracy",
+ "final_fit": "full_train",
+ "split_seed": 401,
+ "candidate_base": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/sealedbench/examples",
+ "dataset": {
+  "name": "FordA",
+  "format": "ucr-text",
+  "registered": "2026-10-27T22:41:55.135521+00:00",
+  "train": {
+   "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/forda/FordA_TRAIN.tsv",
+   "sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+   "count": 3601,
+   "length": 500,
+   "classes": [
+    "-1",
+    "1"
+   ]
+  },
+  "test": {
+   "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/forda/FordA_TEST.tsv",
+   "sha256": "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe"
+  }
+ },
+ "development_sha256": "b6dc122d5f6f3719e5fb6d5c252a42bd53e6b9b666bda8dde9a98faced4096c1",
+ "selected": {
+  "name": "1nn-znorm",
+  "model": "builtin:nearest_neighbor",
+  "params": {
+   "znormalize": true
+  },
+  "source_sha256": "a7d63372e19ae8622974513ddffed6346b773f0e333bd9dfaba403fd2a16afe3",
+  "accuracy": 0.665742024965326
+ }
+}

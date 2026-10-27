@@ -1,0 +1,46 @@
+{
+  "split": {
+    "seed": 401,
+    "train": 2880,
+    "development": 721,
+    "development_class_counts": {
+      "-1": 370,
+      "1": 351
+    },
+    "duplicate_groups_kept_together": 0,
+    "indices_sha256": "a7aaea4544a0e605c6d2f61f20490e9aa3df1538578422a662f47f1d5e56f99c"
+  },
+  "results": [
+    {
+      "name": "majority",
+      "accuracy": 0.5131761442441054,
+      "balanced_accuracy": 0.5,
+      "fit_seconds": 0.0013526661787182093,
+      "predict_seconds": 0.00003187498077750206,
+      "peak_rss_bytes": 172294144,
+      "source_sha256": "a7d63372e19ae8622974513ddffed6346b773f0e333bd9dfaba403fd2a16afe3"
+    },
+    {
+      "name": "1nn-znorm",
+      "accuracy": 0.665742024965326,
+      "balanced_accuracy": 0.6643027643027644,
+      "fit_seconds": 0.010492582805454731,
+      "predict_seconds": 0.017254542093724012,
+      "peak_rss_bytes": 216842240,
+      "source_sha256": "a7d63372e19ae8622974513ddffed6346b773f0e333bd9dfaba403fd2a16afe3"
+    },
+    {
+      "name": "ridge-a10",
+      "accuracy": 0.5034674063800277,
+      "balanced_accuracy": 0.502025102025102,
+      "fit_seconds": 0.011345583014190197,
+      "predict_seconds": 0.0008214169647544622,
+      "peak_rss_bytes": 186089472,
+      "source_sha256": "a7d63372e19ae8622974513ddffed6346b773f0e333bd9dfaba403fd2a16afe3"
+    }
+  ],
+  "dataset": {
+    "train": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+    "test": "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe"
+  }
+}

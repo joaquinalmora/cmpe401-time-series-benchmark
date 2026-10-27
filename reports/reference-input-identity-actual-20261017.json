@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "checked_at": "2026-10-18T03:43:13.246067+00:00",
+  "raw_TRAIN_sha256": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+  "split_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda",
+  "frozen_input_hashes_verified": true,
+  "runs": [
+    {
+      "family": "M",
+      "seed": 401,
+      "config_sha256": "b2b6f24c23ce53d0d6b7419d7d0eca05f087071b5073c5b76e606631d4be8864",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "M",
+      "seed": 402,
+      "config_sha256": "05ba9de6d2532c9798d0313b40121025d889675591e4a793f04a271c257fcbb6",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "M",
+      "seed": 403,
+      "config_sha256": "117f03174607a5e4820b3682b4ceb0b4a3eec4a20f7e5a54d7b65c899351fa55",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "MiniRocket",
+      "seed": 401,
+      "config_sha256": "9bbe1188704b8a2f436d318e629b63a2323aab9e35c653b2200ef7bfe29e3988",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "MiniRocket",
+      "seed": 402,
+      "config_sha256": "3fda209a633fd642a08d46a52cb6d2d396479ec69b5a796762bec630eff743b1",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "MiniRocket",
+      "seed": 403,
+      "config_sha256": "c64ed1cfd0571ab4b21d0429986fed7cf3c18761b9f209af355b43a29f06e9dd",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "FCN",
+      "seed": 401,
+      "config_sha256": "05e29ddbbc381f20d9bd4f70368d27f566484408da79ec3aa70d090fda78664d",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "FCN",
+      "seed": 402,
+      "config_sha256": "a93a780db1874556937fe29490131a9c4abe877d862d48725edc9b2f114216eb",
+      "frozen_inputs_match": true
+    },
+    {
+      "family": "FCN",
+      "seed": 403,
+      "config_sha256": "23380b99fcb3dfdb85842704e77c4fe00181b2e05f05bd7fc08f5581be12fef4",
+      "frozen_inputs_match": true
+    }
+  ],
+  "no_model_fit_or_forward": true,
+  "existing_result_reports_not_regenerated": true
+}

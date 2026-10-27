@@ -1,0 +1,21 @@
+{
+  "status": "completed_and_independently_reviewed",
+  "fits": 27,
+  "retained_prefix": 1,
+  "new_scientific_fits": 26,
+  "ledger_seconds": 2167.77599379234,
+  "ledger_entries": 35,
+  "cap_seconds": 7200,
+  "ledger_reconciles": true,
+  "all_owned_processes_ended": true,
+  "test_scored": false,
+  "figure_visual_qa": "passed",
+  "figure_sha256": {
+    "comparison.png": "5edae5f8dda938a2a6b7ce24a22be76cf8e391a1787a4755a40186338c4fdab0",
+    "comparison.pdf": "ed1c6995217f2576414486e72d7b523c869f82594ae9bc648fde0efd71a4b0c7"
+  },
+  "main_verification": "verification.json",
+  "independent_verification": "independent-review.json",
+  "final_ledger_sha256": "8f7827c8a37063ce48b9a29b262f15491348bffca804d0c718230c2ebededc41",
+  "no_followup_TS_training": true
+}

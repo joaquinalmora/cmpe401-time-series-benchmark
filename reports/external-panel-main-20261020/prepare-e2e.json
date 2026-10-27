@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "mode": "synthetic_metadata_only",
+  "checks": [
+    "27fixed recipes prepared without numerical imports",
+    "prior preflight source/control/input hashes required",
+    "new7200sledger not old5400s reset",
+    "activation scope/resources/expiry/hash/consumption refusal"
+  ],
+  "command": ".venv/bin/python -B tests/e2e_external_main_prepare.py"
+}

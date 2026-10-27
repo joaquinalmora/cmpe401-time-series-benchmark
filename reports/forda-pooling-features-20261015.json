@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "run_date": "2026-10-15",
+  "test": "tests/e2e_forda_pooling_features.py",
+  "checks": {
+    "source": {
+      "feature_shape": [
+        2,
+        1
+      ],
+      "between_sequence_max_difference": 0.0
+    },
+    "corrected": {
+      "feature_shape": [
+        2,
+        500
+      ],
+      "between_sequence_max_difference": 2.0
+    }
+  },
+  "inputs": "Two distinct balanced +/-1 sequences: contiguous halves versus alternating; both have exactly zero mean. Actual inference, not AST inspection.",
+  "test_sha256": "66d4c3d3500644992d928d7af11d7d30dc7d1406d065d15d4d49de1fcdef31a8",
+  "builder_sha256": "58679b747cd89d988aa01edcdf746a6a0cdd07805b4b434a8ae9d2439b68c067",
+  "official_test_scored": false
+}

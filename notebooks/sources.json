@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/keras-team/keras-io",
+  "revision": "09fead820fa3aa993a6b49e62f97030a0452ae81",
+  "prepared_date": "2026-09-25",
+  "executed": false,
+  "files": [
+    {
+      "local": "01_forda_transformer.ipynb",
+      "upstream_url": "https://raw.githubusercontent.com/keras-team/keras-io/09fead820fa3aa993a6b49e62f97030a0452ae81/examples/timeseries/ipynb/timeseries_classification_transformer.ipynb",
+      "original_sha256": "11b4e707f218d45b32287ab22e51741b9d5bed9c20b6995f267367a673c4e7be",
+      "prepared_sha256": "c446607c2101933e4eb2bbc5d321962fd22ab69d735c747e191328794a8045cb",
+      "changes": [
+        "Cleared saved code outputs and execution counts",
+        "Added provenance notice and local workspace setup; original cells otherwise unchanged"
+      ]
+    },
+    {
+      "local": "02_weather_lstm.ipynb",
+      "upstream_url": "https://raw.githubusercontent.com/keras-team/keras-io/09fead820fa3aa993a6b49e62f97030a0452ae81/examples/timeseries/ipynb/timeseries_weather_forecasting.ipynb",
+      "original_sha256": "ecfb20278e711945f5fd5eebbe03a0c03b6e60791098205570bbee55c44aff43",
+      "prepared_sha256": "f09eb19648e1119ae82e30b2e866428e4fff6ea45923e4bc5f3c948e4f8cab3e",
+      "changes": [
+        "Cleared saved code outputs and execution counts",
+        "Added provenance notice and local workspace setup; original cells otherwise unchanged"
+      ]
+    }
+  ]
+}

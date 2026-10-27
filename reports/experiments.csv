@@ -1,0 +1,13 @@
+run_id,status,task,change,seed,metric,value,train_seconds,output_path
+forda_baseline,planned,classification,Original example,,,,,
+weather_baseline,planned,forecasting,Original example,,,,,
+weather_context,planned,forecasting,Change input context only,,,,,
+weather_capacity,planned,forecasting,Change LSTM hidden size only,,,,,
+weather_learning_rate,planned,forecasting,Change learning rate only,,,,,
+forda_transformer_smoke,passed,pipeline check,8 train/4 eval; one epoch,401,save_reload_equal,True,4.911,outputs/smoke-20260926T012906940935Z
+weather_lstm_smoke,passed,pipeline check,8 train/4 eval; one epoch,401,save_reload_equal,True,0.832,outputs/smoke-20260926T012906940935Z
+weather-experiments-20261003T034110177251Z-B0,completed development only,forecasting,B0,401,development_mae_celsius,2.0939474924236303,50.01408441699459,outputs/weather-experiments-20261003T034110177251Z/B0
+weather-experiments-20261003T034110177251Z-C1,completed development only,forecasting,C1,401,development_mae_celsius,2.068395623386085,35.21590470899537,outputs/weather-experiments-20261003T034110177251Z/C1
+weather-experiments-20261003T034110177251Z-C2,completed development only,forecasting,C2,401,development_mae_celsius,2.097319946176149,101.60184329201002,outputs/weather-experiments-20261003T034110177251Z/C2
+weather-experiments-20261003T034110177251Z-C3,completed development only,forecasting,C3,401,development_mae_celsius,2.151454940798638,55.08042504200421,outputs/weather-experiments-20261003T034110177251Z/C3
+weather-experiments-20261003T034110177251Z-raw,completed development only,forecasting,raw,401,development_mae_celsius,2.4390460759876187,321.7637925000017,outputs/weather-experiments-20261003T034110177251Z/raw

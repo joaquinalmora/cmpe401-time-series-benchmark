@@ -1,0 +1,90 @@
+{
+  "protocol_version": 1,
+  "seed": 401,
+  "raw_data_modified": false,
+  "official_test_scored": false,
+  "source_hashes": {
+    "data/forda/FordA_TRAIN.tsv": "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+    "data/forda/FordA_TEST.tsv": "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe",
+    "data/jena/jena_climate_2009_2016.csv.zip": "63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b",
+    "data/jena/jena_climate_2009_2016.csv": "9626d3964f7afb3fa94b6f3d3a0e92fe96e4a4477c31ed9875cc64d6717c129f"
+  },
+  "weather": {
+    "feature_names": [
+      "p (mbar)",
+      "T (degC)",
+      "VPmax (mbar)",
+      "VPdef (mbar)",
+      "sh (g/kg)",
+      "rho (g/m**3)",
+      "wv (m/s)"
+    ],
+    "raw_rows": 420551,
+    "duplicate_rows_dropped": 327,
+    "hourly_rows": 70128,
+    "grid_start": "2009-01-01 00:10:00",
+    "grid_end": "2016-12-31 23:10:00",
+    "hourly_rows_with_missing_features": 94,
+    "excluded_common_windows": 787,
+    "forecast_hours": 12,
+    "contexts_observations": [
+      72,
+      120,
+      168
+    ],
+    "target_train_before": "2014-01-01",
+    "target_validation_before": "2015-01-01",
+    "counts": {
+      "train": 43645,
+      "validation": 8396,
+      "test": 17121
+    },
+    "normalization": "per-feature mean/std of finite hourly values strictly before 2014-01-01",
+    "normalization_mean": [
+      988.8214581051524,
+      8.86846864731655,
+      13.178774415845263,
+      3.9106430266520773,
+      5.856299744432293,
+      1218.3012303760333,
+      2.160068912011673
+    ],
+    "normalization_std": [
+      8.426062756190696,
+      8.733570061746416,
+      7.656935739009775,
+      4.754526888910781,
+      2.6636893244245776,
+      41.49363260057423,
+      1.5354306065388814
+    ],
+    "missing_policy": "no imputation; drop windows with incomplete sampled inputs or missing temperature target"
+  },
+  "forda": {
+    "train_count": 2880,
+    "validation_count": 721,
+    "split": "seeded stratified 80/20 from official TRAIN only; sorted original row indices saved"
+  },
+  "notebooks": [
+    {
+      "original": "notebooks/01_forda_transformer.ipynb",
+      "local": "notebooks/local/01_forda_transformer.ipynb",
+      "original_sha256": "c446607c2101933e4eb2bbc5d321962fd22ab69d735c747e191328794a8045cb",
+      "local_sha256": "149b50198450266b525867214dcf0d73718653b7ad9b97c918f6e1166de15490",
+      "modified_cells": [
+        1,
+        4
+      ]
+    },
+    {
+      "original": "notebooks/02_weather_lstm.ipynb",
+      "local": "notebooks/local/02_weather_lstm.ipynb",
+      "original_sha256": "f09eb19648e1119ae82e30b2e866428e4fff6ea45923e4bc5f3c948e4f8cab3e",
+      "local_sha256": "c79e5f94a0ada96ae4f37e3c9fc20ebfa89ab228a4ca41a6c9bdf4b4aca46c55",
+      "modified_cells": [
+        1,
+        6
+      ]
+    }
+  ]
+}

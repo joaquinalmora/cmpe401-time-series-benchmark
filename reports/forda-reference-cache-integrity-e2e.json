@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "historical cache digest rejected without touching source",
+    "minirocket cache digest rejected without touching source",
+    "fcn cache digest rejected without touching source"
+  ],
+  "no_model_execution": true
+}

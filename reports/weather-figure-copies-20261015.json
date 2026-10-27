@@ -1,0 +1,20 @@
+{
+  "purpose": "byte-identical shareable copies; completed weather results untouched",
+  "figures": {
+    "cleaned-learning-curves.png": {
+      "source": "outputs/weather-experiments-20261003T034110177251Z/cleaned-learning-curves.png",
+      "shareable_copy": "reports/figures/weather-cleaned-learning-curves.png",
+      "sha256": "f1177bc970abf1fdeb91bd3ff99f6d8263e27d35f63395d5e2b10c3139cf063d"
+    },
+    "development-comparison.png": {
+      "source": "outputs/weather-experiments-20261003T034110177251Z/development-comparison.png",
+      "shareable_copy": "reports/figures/weather-development-comparison.png",
+      "sha256": "3fadfa95be53d1b8dc5273b930dd3f88d25721fcdce848a56c3e766edeb355eb"
+    },
+    "raw-learning-curves.png": {
+      "source": "outputs/weather-experiments-20261003T034110177251Z/raw-learning-curves.png",
+      "shareable_copy": "reports/figures/weather-raw-learning-curves.png",
+      "sha256": "c26be6fba8b412d09638de4543a15e41d41ad052cab5529a75975cc6305a14ad"
+    }
+  }
+}

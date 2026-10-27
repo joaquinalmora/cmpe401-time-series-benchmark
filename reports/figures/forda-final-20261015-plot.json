@@ -1,0 +1,9 @@
+{
+  "metrics_sha256": "8cf769104e65f2559caf7861d5a6ccb62fd59e1a538417273e4da94292be6d90",
+  "plot_source_sha256": "1e1592418a3c1d2b3c26f1cc3970075d1b3dacda31c7978a138fae5e25946e83",
+  "figures": {
+    "forda-final-20261015.png": "2e53e726eb885bc0f9e34214db1e2f77b87e24b2f5d295bb521e43cf79bef839",
+    "forda-final-20261015.svg": "e0733301683d5aa132ba8e99a118ebee188cdc5f3fffbcfdb900450dc02d22f4"
+  },
+  "model_calls": 0
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "models": [
+    "forda_transformer",
+    "weather_lstm"
+  ],
+  "result": "result.json"
+}

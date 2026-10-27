@@ -1,0 +1,22 @@
+[
+  {
+    "original": "notebooks/01_forda_transformer.ipynb",
+    "local": "notebooks/local/01_forda_transformer.ipynb",
+    "original_sha256": "c446607c2101933e4eb2bbc5d321962fd22ab69d735c747e191328794a8045cb",
+    "local_sha256": "149b50198450266b525867214dcf0d73718653b7ad9b97c918f6e1166de15490",
+    "modified_cells": [
+      1,
+      4
+    ]
+  },
+  {
+    "original": "notebooks/02_weather_lstm.ipynb",
+    "local": "notebooks/local/02_weather_lstm.ipynb",
+    "original_sha256": "f09eb19648e1119ae82e30b2e866428e4fff6ea45923e4bc5f3c948e4f8cab3e",
+    "local_sha256": "c79e5f94a0ada96ae4f37e3c9fc20ebfa89ab228a4ca41a6c9bdf4b4aca46c55",
+    "modified_cells": [
+      1,
+      6
+    ]
+  }
+]

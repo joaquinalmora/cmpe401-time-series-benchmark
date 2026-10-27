@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "stages run sequentially",
+    "failure prevents subsequent stage",
+    "absolute deadline terminates owned stage",
+    "state records each outcome"
+  ]
+}

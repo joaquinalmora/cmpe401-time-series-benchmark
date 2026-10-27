@@ -1,0 +1,146 @@
+{
+  "status": "frozen_before_TEST",
+  "frozen_at": "2026-10-15T15:55:42.831646-07:00",
+  "qa": false,
+  "study": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015",
+  "study_plan_sha256": "69c8324e943cce32012729d1f4ff9561acb8589d433621086086100754fbce65",
+  "queue_state_sha256": "7205210c20cdb758be557085e43db49d6b64ee5a778c8c3bd2b490da50bb8e70",
+  "models": [
+    {
+      "name": "M",
+      "run_status": "complete",
+      "completed_epochs": 50,
+      "selected_epoch": 50,
+      "development_cross_entropy": 0.32223278284072876,
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/checkpoint-f1dd7d6888a644279484288702b3d2fe.keras",
+      "checkpoint_sha256": "3aa560d1d7b0e87f62a6c662f54ad0acc5aebcd8b04071284b967894659e8573",
+      "variables": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/checkpoint-f1dd7d6888a644279484288702b3d2fe.npz",
+      "variables_sha256": "e7f8d945c22dc887852bcd32c831c8f4b95fc0040e0c51f4ecef4a79ee2561d9",
+      "evidence_sha256": {
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/config.json": "b2b6f24c23ce53d0d6b7419d7d0eca05f087071b5073c5b76e606631d4be8864",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/state.json": "884d1bb8418cdbec6a8c3057238f3af2c496287e12847e9abedb460ad8934911",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/result.json": "5d5ad238172f36dfb76f9dd9e8bd19694d037d9c72119c5b469aab3c2d02c1f4",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/selection-freeze.json": "7f2a57803bc6b49f3c47708a5264d5f5948c6d6c218e05b7d4589ae036941d26"
+      }
+    },
+    {
+      "name": "P",
+      "run_status": "complete",
+      "completed_epochs": 18,
+      "selected_epoch": 8,
+      "development_cross_entropy": 0.6926204562187195,
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/checkpoint-bdfdbd9e7fda413f865c1928facff784.keras",
+      "checkpoint_sha256": "161844152bb097ca3eaf40f924a328e9a9ac3e37216907a59e80353bdd06402f",
+      "variables": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/checkpoint-bdfdbd9e7fda413f865c1928facff784.npz",
+      "variables_sha256": "2edad64b22a9aaddfd17106855fa96bdea9a376dc899feffe7fa050a25721444",
+      "evidence_sha256": {
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/config.json": "fd7ef59d2b1599a505398dde89e0688ed53dd3df8d23bc7093a5e9de40002375",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/state.json": "ee62f04307999f99a8ced8b89574817daf4f4dce2ba0ad4e3f884452005269c0",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/result.json": "64824c125770d9bcc42ca8351840b1ebc9df3f92dbb469710bb8441a35a2b560",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/selection-freeze.json": "281e6fd136cb297a67fa410a49fc6ba2d3b1442642615513cbc60831501b3a87"
+      }
+    },
+    {
+      "name": "A",
+      "run_status": "complete",
+      "completed_epochs": 50,
+      "selected_epoch": 49,
+      "development_cross_entropy": 0.6861108541488647,
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/checkpoint-b55a3f242abd4e2b9893226cfad32b51.keras",
+      "checkpoint_sha256": "0481a995520e1ceccc327805edbb877ce98ccd0fbdbeb48545443703779984a2",
+      "variables": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/checkpoint-b55a3f242abd4e2b9893226cfad32b51.npz",
+      "variables_sha256": "05a7057f235cf97061e4c016b2b282bdda5a6ab0c47861b36aa04fde6a3f2b29",
+      "evidence_sha256": {
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/config.json": "e3cd20d364c7d13f0e67d3274c6e92c6edefad34e614bd9d76631bcf6f32c3bc",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/state.json": "959c100163362d97d6eaae650073c9efc47088dee995b800d9dc52a1be65c0c1",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/result.json": "e80b5790096aa3aa9bc79380c87c5a7c6d14409054e0d8461932749633ee87ec",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/selection-freeze.json": "447cb60fedb25a69a2501eb4624e38c2d1a8134da3b901ed494d4b449cf60392"
+      }
+    },
+    {
+      "name": "AP",
+      "run_status": "complete",
+      "completed_epochs": 15,
+      "selected_epoch": 5,
+      "development_cross_entropy": 0.6926654577255249,
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/checkpoint-ea20a3ec897a49b6b934f433d4cbc850.keras",
+      "checkpoint_sha256": "3f0df062c7aa56d367b495c9e875a8294ccd9871a3ab12337a84565daba18234",
+      "variables": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/checkpoint-ea20a3ec897a49b6b934f433d4cbc850.npz",
+      "variables_sha256": "26ce4735ebfccac2b847e6efaa9099c860e3e3fdc31e3fb9d21a37dd488bce16",
+      "evidence_sha256": {
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/config.json": "e56211a394b52230549d3b5398c7f2157d5ebd3d7cb3df52f4fb455eed07b413",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/state.json": "da8a00af28e9dfac95ccbbffe41f5a6776a0a86918c42ec89532a5657284a9b8",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/result.json": "ff8601bac6e5b4b1b01c2e928304d6face9f85e7b08117626c449d29a202fb3a",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/selection-freeze.json": "4969cdaa2518ca1c840b4c0d007d539ba605e54443dd1d58f31a6206e5d3afca"
+      }
+    },
+    {
+      "name": "original",
+      "run_status": "complete",
+      "completed_epochs": 25,
+      "selected_epoch": 15,
+      "development_cross_entropy": 0.6927999258041382,
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014/checkpoint-6f83e3be9dec4981932cad8f1a7bbc55.keras",
+      "checkpoint_sha256": "9bccd7c191e85b912f1292d37e8478f02ccae7f1c80183f1aa37576aae276c82",
+      "variables": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014/checkpoint-6f83e3be9dec4981932cad8f1a7bbc55.npz",
+      "variables_sha256": "07c33261a7907c30ca0b1c3aab01a24662db2b6c84bb810614d69f9f1d917415",
+      "evidence_sha256": {
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014/config.json": "860af16b58d42aecac6065c2515739bff67bc161580cb7b979821b9f2589cc40",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014/state.json": "b1275abcc0e23508b6fdbbc6e2386abc3cb288a5b29ed20d167716d94e29dd83",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014/result.json": "0f4a1f52a892c86bf02f1065a19fe92deeb832434dbe3b46e224bc4b04442326",
+        "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-full-20261014/selection-freeze.json": "346c712c2339992d9b88ef79194b8de987a5f13d1de4fb293587ef6fc4bb2c5b"
+      }
+    }
+  ],
+  "missing": [],
+  "excluded": [
+    {
+      "name": "pooling-only ablation",
+      "reason": "intentionally partial mechanism diagnostic; M supplies the cleaner reference"
+    }
+  ],
+  "candidate": "M",
+  "candidate_rule": "minimum development CE; exact ties M,P,A,AP; original excluded",
+  "data": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/forda/FordA_TEST.tsv",
+  "data_sha256": "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe",
+  "count": 1320,
+  "batch_size": 8,
+  "input": "original row order, float32 (500,1), no new normalization",
+  "labels": "-1 -> 0, +1 -> 1",
+  "inference": "training=False; argmax ties class0; no fitting or threshold choice",
+  "primary_metric": "accuracy correct/count",
+  "secondary_metrics": "clipped CE (1e-7,1), class recall, confusion rows true/columns predicted",
+  "uncertainty": "95% Wilson interval, conditional on fixed model and independent test rows; not training-seed variability",
+  "contrasts": [
+    [
+      "AP",
+      "P"
+    ],
+    [
+      "AP",
+      "A"
+    ],
+    [
+      "AP",
+      "M"
+    ]
+  ],
+  "majority_class_from_TRAIN": 0,
+  "cpu_threads": 2,
+  "sampled_memory_bytes": 3000000000,
+  "aggregate_seconds": 900,
+  "model_seconds": 300,
+  "runtime": {
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.3"
+  },
+  "source_sha256": {
+    "scripts/score_forda_final.py": "1a9f074e6dc3a03d7b908f5507afe25f6c39ab51c25ca3cd092d757415980b75",
+    "scripts/forda_study_models.py": "0f62682e599f1c9bc28034058ba892e050b4b4e4f5733f236eacfaf6e63c939e",
+    "scripts/run_forda_study.py": "5ac70b28a26a0ab9e0d44c3398b5a9ce5a1519ccb9530e146c3fc08073064a8b",
+    "scripts/run_weather.py": "80d96af3b5f53bb1db2abd26c1211771d5c23ea3f9a63782de644da7b1878977"
+  },
+  "development_closed": true,
+  "failure_policy": "Durable claim and per-model started marker; cache-only recovery. Never repeat a started pass with missing cache. No final-score retuning."
+}

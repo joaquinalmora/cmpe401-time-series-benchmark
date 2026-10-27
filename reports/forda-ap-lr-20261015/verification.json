@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "no_model_fit_or_forward": true,
+  "committed_control_config_hashes_verified": true,
+  "checkpoint_and_selected_prediction_verified": true,
+  "canonical_ID_and_labels_verified": true,
+  "independent_metric_verified": true
+}

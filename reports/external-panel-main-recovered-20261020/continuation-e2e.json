@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "mode": "synthetic_owned_process_continuation",
+  "checks": [
+    "retained prefix never respawned or changed",
+    "26new actual subprocesses merge into27results",
+    "same ledger/cap and reconciled accounting",
+    "original order and overwrite refusal"
+  ],
+  "command": ".venv/bin/python -B tests/e2e_external_main_continuation.py"
+}

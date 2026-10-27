@@ -1,0 +1,11 @@
+# Frozen transfer execution details
+
+This implements the unchanged weather-2025-transfer-plan.md. Historical finals and2026 stay closed. Ridge preparation reads existing historical feature/train/development arrays only; normalizedfeature precision matches the original neural worker. Centered normal equations penalize63coefficients, never the intercept. All four developmentMAEs and the smallest-alpha tied winner are recorded without refitting on development.
+
+Real-process QA runs released frozen C1/B0 on synthetic arrays only, verifies batching/serialization/checkpointhashes and ridge against independent augmented leastsquares. It makes zero2025predictions. The production assessment requires unchanged source/data/model hashes, a passing QA receipt and completed ridge preparation. An exclusive one-time claim precedes loading new-period inputs/predicting any model. A failure retains that used claim, model caches, per-batch partial caches and receipts; no automatic repeat.
+
+Common8581timestamps from the datafreeze serve all five recipes. Persistence is originT. Dailyseasonal is target−24h=origin−12h. C1/B0 contexts72/120 are chronological and include the origin. Predictionde-normalization uses originaltemperaturemean/std; no new-period fit or tuning.
+
+Primary paired contrast is C1minusRidgeMAE (negative favorsC1). The prespecified2000noncircular moving-blockbootstrap/seed419 uses14calendar-dayblocks=336hours on the full elapsed hourly targetgrid. Insert missingeligiblehours asNaN rather than concatenating separatedhours; sample fullblocks uniformly from legalhourlystarts, concatenate and truncate to original elapsedgridlength, then average observedpaired differences. Report missinghourcount/interval and method explicitly. This describes uncertainty under within-period blockresampling, not climate causality or cross-station generalization. Other model/metric/month comparisons are descriptive.
+
+OneQA≤120s, ridgeprep≤300s and assessment≤300s under the sharedunchanged14400ledger, CPU2/sampled3GB, endingbefore08:45October16Vancouver. Per-model predictions and per-batch timestamps are retained before final cached reporting. No cap increase/restart; a partial ending is not a completed scientific result. QA is allowed to fail while implementation is repaired before any scientific assessment; all failed receipts remain charged.

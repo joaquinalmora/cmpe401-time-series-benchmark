@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "reviewer": "Astra independent read-only cached audit",
+  "results_sha256": "5209c524de3b37e84027733ee936f376f44b6c1679f5178b1b68f33aa328eda0",
+  "frozen_hashes_verified": 21,
+  "aligned_targets": 8581,
+  "five_prediction_hashes_verified": true,
+  "C1_and_B0_batch_concatenations_verified": 68,
+  "ridge_independent_max_coefficient_difference": 3.4e-09,
+  "ridge_train_count": 43645,
+  "ridge_development_count": 8396,
+  "ridge_selected_alpha_reproduced": 1,
+  "seasonal_origin_minus12hours_verified": true,
+  "primary_C1_minus_ridge_MAE": -0.04964891800590567,
+  "independent_calendar14day_CI95": [
+    -0.1564148089685178,
+    0.05255339576730939
+  ],
+  "no_model_inference": true,
+  "recommendation": "primarysuperiorityinconclusive; retainfrozenrecipes/closed2025; no retuning"
+}

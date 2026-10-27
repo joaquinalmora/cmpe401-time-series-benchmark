@@ -1,0 +1,6 @@
+{
+  "status": "closed",
+  "created": "2026-10-27T22:41:54.862580+00:00",
+  "reason": "FordA TEST scored once on 2026-10-15 (reports/forda-final-2026-10-15.md); closed to repeat scoring",
+  "test_path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/forda/FordA_TEST.tsv"
+}

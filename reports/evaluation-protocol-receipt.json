@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "output": "/Users/joaquinalmora/Desktop/ubc/cmpe_401/time-series-benchmark/outputs/protocol-20260926T181423583378Z",
+  "checks": [
+    "raw hashes unchanged",
+    "hourly grid",
+    "sentinels excluded",
+    "train-only normalization",
+    "all context windows finite",
+    "12-hour horizon",
+    "disjoint target splits",
+    "complete disjoint FordA split",
+    "notebook non-loader cells unchanged"
+  ],
+  "derivative_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda"
+}

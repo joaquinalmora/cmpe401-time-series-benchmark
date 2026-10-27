@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "Relocated actual retained opaque derivative copied/installed; no arrays parsed, raw datasets opened, fits or final scoring",
+  "command": [
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/../video-clarification/outputs/intent-optional-reproduction-20261026/.venv/bin/python",
+    "-I",
+    "-B",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/protocol-install-copied-actual-20261027/source copy/time-series-benchmark/scripts/install_protocol.py",
+    "--source",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/protocol-install-copied-actual-20261027/source copy/time-series-benchmark/outputs/generated-verified-protocol",
+    "--output",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/protocol-install-copied-actual-20261027/source copy/time-series-benchmark/outputs/install-receipt"
+  ],
+  "absent_dependencies": {
+    "numpy": true,
+    "pandas": true,
+    "tensorflow": true,
+    "torch": true,
+    "scipy": true,
+    "psutil": true
+  },
+  "canonical_original_unchanged": true,
+  "installed_file_sha256": {
+    "protocol-data.npz": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda",
+    "protocol.json": "dc292b6314791c933b87f8482e700ed3f717de323f917eeb621eca856fe7d768",
+    "e2e-receipt.json": "98a4c44cfcb01ae398484badeb34ad3f338471fb3009d7744f1dfa2d766710c5"
+  },
+  "models_loaded": 0,
+  "training": false,
+  "final_scoring": false
+}

@@ -1,0 +1,256 @@
+{
+  "transformer": {
+    "result": {
+      "purpose": "local_throughput_only_not_baseline_quality",
+      "model": "transformer",
+      "device": "CPU",
+      "cpu_threads": 2,
+      "seed": 401,
+      "batch_size": 8,
+      "max_planned_steps": 24,
+      "optimizer_steps": 24,
+      "examples_processed": 192,
+      "weights_changed": true,
+      "finite_loss": true,
+      "official_test_scored": false,
+      "parameters": 29258,
+      "input_shape": [
+        500,
+        1
+      ],
+      "warmup_batch_seconds": [
+        2.9901235830038786,
+        0.737205708050169
+      ],
+      "steady_batch_seconds": [
+        0.7438668749528006,
+        0.7237463330384344,
+        0.7842927500023507,
+        0.7846211660071276,
+        0.7232770830160007,
+        0.7618661249871366,
+        0.7368562499759719,
+        0.7340001660049893,
+        0.7284143750439398,
+        0.7376567079918459,
+        0.7331791250035167,
+        0.7432120000012219,
+        0.7529795000446029,
+        0.7728136249934323,
+        0.7487916660029441,
+        0.7433365420438349,
+        0.8444166670087725,
+        0.7313982920022681,
+        0.7303827909636311,
+        0.7782820839784108,
+        0.737059417006094,
+        0.7366241250419989
+      ],
+      "steady_p10_median_p90_seconds": [
+        0.7286112166359089,
+        0.7404343539965339,
+        0.7836916833999567
+      ],
+      "batch_losses": [
+        0.6931473016738892,
+        0.6930655837059021,
+        0.6930135488510132,
+        0.6938819289207458,
+        0.6934666633605957,
+        0.693020761013031,
+        0.6931464672088623,
+        0.6935768723487854,
+        0.6931096315383911,
+        0.6932138204574585,
+        0.693130373954773,
+        0.693206250667572,
+        0.693153977394104,
+        0.6929901242256165,
+        0.6928213238716125,
+        0.6928293704986572,
+        0.6932734251022339,
+        0.6930503845214844,
+        0.693579375743866,
+        0.693266749382019,
+        0.6933117508888245,
+        0.6923141479492188,
+        0.6940672397613525,
+        0.693101167678833
+      ],
+      "train_seconds": 20.238624999998137,
+      "total_seconds_including_imports": 28.43950312497327,
+      "peak_process_rss_bytes": 1192837120,
+      "protocol_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda",
+      "protocol_directory": "/Users/joaquinalmora/Desktop/ubc/cmpe_401/time-series-benchmark/outputs/protocol-20260926T181423583378Z",
+      "measured_recipe": "Original architecture; batch8 measured, upstream batch64 unmeasured. Any batch change must be disclosed in reproduction.",
+      "projection": {
+        "train_examples_per_epoch": 2880,
+        "batches_per_epoch_at_measured_batch": 360,
+        "training_only_seconds_per_epoch_p10_median_p90": [
+          262.3000379889272,
+          266.5563674387522,
+          282.1290060239844
+        ],
+        "maximum_epochs": 150,
+        "training_only_seconds_at_maximum_epochs_p10_median_p90": [
+          39345.00569833908,
+          39983.45511581283,
+          42319.35090359766
+        ],
+        "exclusions": [
+          "validation",
+          "dataset iteration and disk I/O",
+          "startup and tracing",
+          "checkpointing",
+          "thermal slowdown over long runs"
+        ],
+        "warning": "Short CPU sampling; projections are arithmetic estimates, not confidence intervals or measured full epochs."
+      },
+      "versions": {
+        "tensorflow": "2.21.0",
+        "keras": "3.15.1",
+        "numpy": "2.5.3"
+      }
+    },
+    "receipt": {
+      "passed": true,
+      "output": "/Users/joaquinalmora/Desktop/ubc/cmpe_401/time-series-benchmark/outputs/throughput-transformer-20260926T181603935098Z",
+      "result_sha256": "cecc14af2dd457a7483d60b7d1fbdfb0ba443040dbd5019ff1d621daf57fa9af"
+    }
+  },
+  "lstm": {
+    "result": {
+      "purpose": "local_throughput_only_not_baseline_quality",
+      "model": "lstm",
+      "device": "CPU",
+      "cpu_threads": 2,
+      "seed": 401,
+      "batch_size": 256,
+      "max_planned_steps": 32,
+      "optimizer_steps": 32,
+      "examples_processed": 8192,
+      "weights_changed": true,
+      "finite_loss": true,
+      "official_test_scored": false,
+      "parameters": 5153,
+      "input_shape": [
+        120,
+        7
+      ],
+      "warmup_batch_seconds": [
+        0.3025248749763705,
+        0.01368754100985825
+      ],
+      "steady_batch_seconds": [
+        0.013774416001979262,
+        0.01638037496013567,
+        0.021033499971963465,
+        0.01992829202208668,
+        0.018481125007383525,
+        0.017106291954405606,
+        0.01948524999897927,
+        0.020533750008326024,
+        0.020171874959487468,
+        0.01850370899774134,
+        0.019718415976967663,
+        0.018694875005166978,
+        0.014908374985679984,
+        0.013928833999671042,
+        0.014354542014189065,
+        0.014414375007618219,
+        0.014202749996911734,
+        0.014212417008820921,
+        0.014192041999194771,
+        0.014428624999709427,
+        0.014428083028178662,
+        0.014678459032438695,
+        0.014948458003345877,
+        0.015739875030703843,
+        0.0157759579597041,
+        0.01617600000463426,
+        0.0147557919844985,
+        0.01412462501320988,
+        0.014992790995165706,
+        0.01667158299824223
+      ],
+      "steady_p10_median_p90_seconds": [
+        0.014185300300596282,
+        0.015366333012934774,
+        0.01995265031582676
+      ],
+      "batch_losses": [
+        0.9308680295944214,
+        0.8941988945007324,
+        0.8472724556922913,
+        0.7819477319717407,
+        0.6052875518798828,
+        0.5466350317001343,
+        0.53271484375,
+        0.4840472340583801,
+        0.4070405960083008,
+        0.49732235074043274,
+        0.4223391115665436,
+        0.3712039887905121,
+        0.39672258496284485,
+        0.3018430471420288,
+        0.3053085505962372,
+        0.3346623182296753,
+        0.27774637937545776,
+        0.28665024042129517,
+        0.23656806349754333,
+        0.2759805917739868,
+        0.2886665165424347,
+        0.24888373911380768,
+        0.2935329079627991,
+        0.27372443675994873,
+        0.23187994956970215,
+        0.22606360912322998,
+        0.2150227129459381,
+        0.2373221069574356,
+        0.2701202929019928,
+        0.23710910975933075,
+        0.22908887267112732,
+        0.2881707549095154
+      ],
+      "train_seconds": 0.8072435830254108,
+      "total_seconds_including_imports": 3.765792499994859,
+      "peak_process_rss_bytes": 573587456,
+      "protocol_sha256": "b842b7d8eb51f40b8f1d16e3fae98d2bb54469e124350ff1c8ad059587e54fda",
+      "protocol_directory": "/Users/joaquinalmora/Desktop/ubc/cmpe_401/time-series-benchmark/outputs/protocol-20260926T181423583378Z",
+      "measured_recipe": "Original architecture and batch256; cleaned hourly common-target subset, not raw notebook data pipeline.",
+      "projection": {
+        "train_examples_per_epoch": 43645,
+        "batches_per_epoch_at_measured_batch": 171,
+        "training_only_seconds_per_epoch_p10_median_p90": [
+          2.425686351401964,
+          2.6276429452118464,
+          3.411903204006376
+        ],
+        "maximum_epochs": 10,
+        "training_only_seconds_at_maximum_epochs_p10_median_p90": [
+          24.256863514019642,
+          26.276429452118464,
+          34.11903204006376
+        ],
+        "exclusions": [
+          "validation",
+          "dataset iteration and disk I/O",
+          "startup and tracing",
+          "checkpointing",
+          "thermal slowdown over long runs"
+        ],
+        "warning": "Short CPU sampling; projections are arithmetic estimates, not confidence intervals or measured full epochs."
+      },
+      "versions": {
+        "tensorflow": "2.21.0",
+        "keras": "3.15.1",
+        "numpy": "2.5.3"
+      }
+    },
+    "receipt": {
+      "passed": true,
+      "output": "/Users/joaquinalmora/Desktop/ubc/cmpe_401/time-series-benchmark/outputs/throughput-lstm-20260926T181748800735Z",
+      "result_sha256": "27acfd5eba6491ffc24e32922008e0f3dedc7f7b3feaa587a21dc27d888e7f56"
+    }
+  }
+}

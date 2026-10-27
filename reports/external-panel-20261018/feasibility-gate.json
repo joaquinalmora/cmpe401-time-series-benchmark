@@ -1,0 +1,73 @@
+{
+  "conservative_remaining_panel_seconds": 6297.36851231223,
+  "remaining_ts_seconds": 5131.842359919567,
+  "costs": [
+    {
+      "dataset": "FordB",
+      "model": "M",
+      "conservative_per_fit_seconds": 353.0269611706545,
+      "individual_cap_seconds": 600,
+      "individual_pass": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "MiniRocket",
+      "conservative_per_fit_seconds": 41.84926175000146,
+      "individual_cap_seconds": 600,
+      "individual_pass": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "FCN",
+      "conservative_per_fit_seconds": 979.3491648198519,
+      "individual_cap_seconds": 1200,
+      "individual_pass": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "M",
+      "conservative_per_fit_seconds": 166.6080289380625,
+      "individual_cap_seconds": 600,
+      "individual_pass": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "MiniRocket",
+      "conservative_per_fit_seconds": 35.1820827499032,
+      "individual_cap_seconds": 600,
+      "individual_pass": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "FCN",
+      "conservative_per_fit_seconds": 240.33692916622385,
+      "individual_cap_seconds": 1200,
+      "individual_pass": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "M",
+      "conservative_per_fit_seconds": 103.6911761816009,
+      "individual_cap_seconds": 600,
+      "individual_pass": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "MiniRocket",
+      "conservative_per_fit_seconds": 35.930804499890655,
+      "individual_cap_seconds": 600,
+      "individual_pass": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "FCN",
+      "conservative_per_fit_seconds": 113.14842816122109,
+      "individual_cap_seconds": 1200,
+      "individual_pass": true
+    }
+  ],
+  "all_individual_fit_caps_pass": true,
+  "remaining_reporting_and_QA_reserve_seconds": 90,
+  "official_TEST_closed": true,
+  "pass": false
+}

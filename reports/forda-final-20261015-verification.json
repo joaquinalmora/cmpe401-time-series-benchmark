@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "scope": "completed official TEST assessment; cached-only independent verification, no new model calls",
+  "candidate": "M",
+  "count": 1320,
+  "models": [
+    "M",
+    "P",
+    "A",
+    "AP",
+    "original"
+  ],
+  "manifest_sha256": "4a06f26996ab3f279052e7c35b45b5db7347aa0e2f1c7ad9efafa73679a39cc0",
+  "metrics_sha256": "8cf769104e65f2559caf7861d5a6ccb62fd59e1a538417273e4da94292be6d90",
+  "claim_sha256": "9aad409680bed3a1f88ced9b61d91c2ab417c0c67dc71d90591862903f7b2c1b",
+  "all_owned_workers_exited": true,
+  "total_model_process_seconds": 78.23440808302257,
+  "peak_sampled_tree_rss_bytes": 662388736,
+  "controls": {
+    "M": {
+      "status": "complete",
+      "termination_reason": null,
+      "returncode": 0,
+      "wall_seconds": 5.248966041021049,
+      "peak_tree_rss_bytes": 477118464,
+      "limits": {
+        "cumulative_wall_seconds": 300,
+        "memory_mb": 3000,
+        "cpu_threads": 2,
+        "poll_seconds": 0.1,
+        "grace_seconds": 15
+      },
+      "compute": "local CPU only; no paid compute"
+    },
+    "P": {
+      "status": "complete",
+      "termination_reason": null,
+      "returncode": 0,
+      "wall_seconds": 6.918446957948618,
+      "peak_tree_rss_bytes": 455294976,
+      "limits": {
+        "cumulative_wall_seconds": 300,
+        "memory_mb": 3000,
+        "cpu_threads": 2,
+        "poll_seconds": 0.1,
+        "grace_seconds": 15
+      },
+      "compute": "local CPU only; no paid compute"
+    },
+    "A": {
+      "status": "complete",
+      "termination_reason": null,
+      "returncode": 0,
+      "wall_seconds": 8.283014000044204,
+      "peak_tree_rss_bytes": 516128768,
+      "limits": {
+        "cumulative_wall_seconds": 300,
+        "memory_mb": 3000,
+        "cpu_threads": 2,
+        "poll_seconds": 0.1,
+        "grace_seconds": 15
+      },
+      "compute": "local CPU only; no paid compute"
+    },
+    "AP": {
+      "status": "complete",
+      "termination_reason": null,
+      "returncode": 0,
+      "wall_seconds": 8.734069459023885,
+      "peak_tree_rss_bytes": 517914624,
+      "limits": {
+        "cumulative_wall_seconds": 300,
+        "memory_mb": 3000,
+        "cpu_threads": 2,
+        "poll_seconds": 0.1,
+        "grace_seconds": 15
+      },
+      "compute": "local CPU only; no paid compute"
+    },
+    "original": {
+      "status": "complete",
+      "termination_reason": null,
+      "returncode": 0,
+      "wall_seconds": 49.049911624984816,
+      "peak_tree_rss_bytes": 662388736,
+      "limits": {
+        "cumulative_wall_seconds": 300,
+        "memory_mb": 3000,
+        "cpu_threads": 2,
+        "poll_seconds": 0.1,
+        "grace_seconds": 15
+      },
+      "compute": "local CPU only; no paid compute"
+    }
+  },
+  "wilson_verification": "Independent algebraic form (2k+z\u00b2 \u00b1 z sqrt(z\u00b2+4k(n-k)/n))/(2(n+z\u00b2)); z=statistics.NormalDist().inv_cdf(.975). SciPy unavailable; no dependency installed.",
+  "checks": [
+    "frozen claim/manifest/checkpoint binding",
+    "all 1320 row identities and labels match original TEST",
+    "full-precision cache hashes agree",
+    "correct/CE/confusion/recall independently recomputed",
+    "Wilson intervals independently recomputed using alternate algebra",
+    "paired counts and deltas independently recomputed",
+    "development candidate retained",
+    "all passes complete with no resource stop; owned workers exited"
+  ],
+  "no_retuning": true
+}

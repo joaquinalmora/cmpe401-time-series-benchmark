@@ -1,0 +1,13 @@
+{
+  "scope": "interim completed M arm only; family still running, not final TEST",
+  "correct": 628,
+  "development_count": 721,
+  "accuracy": 0.871012482662968,
+  "cross_entropy": 0.32223278284072876,
+  "selected_epoch": 50,
+  "completed_epochs": 50,
+  "wall_seconds": 181.96216637501493,
+  "peak_tree_rss_bytes": 497778688,
+  "checkpoint_sha256": "3aa560d1d7b0e87f62a6c662f54ad0acc5aebcd8b04071284b967894659e8573",
+  "official_test_scored": false
+}

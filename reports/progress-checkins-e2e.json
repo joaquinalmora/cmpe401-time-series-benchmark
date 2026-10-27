@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "real subprocess timed repeats and deadline",
+    "nonblocking duplicate lock",
+    "stop sentinel",
+    "queue failure ends without retry loop",
+    "no models or actual messages"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "engineering_checks_passed_awaiting_research_review",
+  "created_at": "2026-10-21T05:28:39.326608+00:00",
+  "checks": {
+    "queue-e2e.json": "c161d8b8c23b6b0e4cff1e5c1d2312aaaac0c15243528a0466e153dade2de3f0",
+    "prepare-e2e-lock-formats.json": "211ced5937db77ace480db615d70af5759518ba462148c1d42f88471774430c9",
+    "worker-e2e.json": "c43ea7f6eafd648c8828583a464b7a7a7548ca824337ba01dabf985061417074",
+    "report-e2e.json": "8bf79c1bc31cbdb200bff2a5ae398d07033192167b786c28bba49b6adfc91b3d"
+  },
+  "new_fit_count": 27,
+  "old_pilot_fit_count": 0,
+  "new_seconds_cap": 7200,
+  "old_pilot_seconds_cap": 5400,
+  "hard_stop_at": "2026-10-21T15:45:00+00:00",
+  "cpu_threads": 2,
+  "sampled_memory_bytes": 3000000000,
+  "actual_metadata_preflight": {
+    "source_bindings": 22,
+    "input_bindings": 42,
+    "neural_locked_packages": 122,
+    "minirocket_locked_packages": 15,
+    "certificate_only_bridge": true,
+    "numerical_imports_blocked": true
+  },
+  "scientific_fits_started": false,
+  "notes": [
+    "full original fitting QA reused after source/runtime checks",
+    "only certificate bundle changed in neural lock; all other lines and actual installed versions match",
+    "new wrapper cache is inside each new fit output; no old cache writes",
+    "source freeze and single-use activation follow Astra review"
+  ]
+}

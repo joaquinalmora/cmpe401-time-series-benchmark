@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "control_sha256": "659910b2323ef8801fafd97162f6d005ec41ec25c8af22bac4176fe079024c31",
+  "config_sha256": "6c229a5a14b02ff003051ecacbb4f065f8ea27f660a4fad963e7242cea7f1dff",
+  "balanced_32_unique_original_train_rows_verified": true,
+  "shared_initial_trainable_hash": "4361e34e7fc4d26bd47f4073965325baa485a7bd3171f48e013d785cf63f6160",
+  "cells": [
+    {
+      "cell": "lr0.0001-dropout-on",
+      "independent_training_accuracy": 0.6875,
+      "independent_cross_entropy": 0.6759670972824097,
+      "checkpoint_and_cache_hashes": true
+    },
+    {
+      "cell": "lr0.0001-dropout-off",
+      "independent_training_accuracy": 0.78125,
+      "independent_cross_entropy": 0.6599516868591309,
+      "checkpoint_and_cache_hashes": true
+    },
+    {
+      "cell": "lr0.001-dropout-on",
+      "independent_training_accuracy": 1.0,
+      "independent_cross_entropy": 0.05018458142876625,
+      "checkpoint_and_cache_hashes": true
+    },
+    {
+      "cell": "lr0.001-dropout-off",
+      "independent_training_accuracy": 0.96875,
+      "independent_cross_entropy": 0.1643686443567276,
+      "checkpoint_and_cache_hashes": true
+    }
+  ],
+  "development_or_official_test_scored": false,
+  "owned_supervisor_and_worker_exited": "verified separately using launch PID/create-time receipts",
+  "wall_seconds": 286.8471740420209,
+  "peak_tree_rss_bytes": 694124544
+}

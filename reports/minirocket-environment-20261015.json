@@ -1,0 +1,22 @@
+{
+  "python": "3.12.15",
+  "machine": "arm64",
+  "versions": {
+    "sktime": "1.2.0",
+    "numba": "0.68.0",
+    "llvmlite": "0.50.0",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0",
+    "joblib": "1.6.0",
+    "pandas": "3.0.6"
+  },
+  "lock_sha256": "d6b893fcbb4fc67edd10b5e498c95dbfcec7ec777538cba851f69e8adfb50d0e",
+  "library_source_sha256": {
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/.venv-minirocket/lib/python3.12/site-packages/sktime/transformations/rocket/_minirocket.py": "834385f3c3a8b7b7900bb64578dfd3933dd886e14a2792587b87a4f9e027d5f6",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/.venv-minirocket/lib/python3.12/site-packages/sktime/transformations/rocket/_minirocket_numba.py": "cc87cec4106efa5b406cf34cbae5e11d5ce27a7de35be4605a268f510c837e73",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/.venv-minirocket/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py": "dc0e50f313834c8ea00213d9f86a6e29849df0c557260bdae72c8399b0170a86"
+  },
+  "installation": "public PyPI binary wheels only, required hashes, isolated environment; historical TensorFlow runtime untouched"
+}

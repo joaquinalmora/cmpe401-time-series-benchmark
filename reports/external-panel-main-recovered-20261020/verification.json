@@ -1,0 +1,620 @@
+{
+  "retained_first_fit_unchanged": true,
+  "new_scientific_workers": 26,
+  "original_cap_and_ledger_preserved": true,
+  "status": "complete_verified_cached_only",
+  "completed_fits": 27,
+  "checks": [
+    {
+      "dataset": "FordB",
+      "model": "M",
+      "seed": 401,
+      "balanced_accuracy": 0.882551045064637,
+      "accuracy": 0.8832417582417582,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "MiniRocket",
+      "seed": 401,
+      "balanced_accuracy": 0.958590068865531,
+      "accuracy": 0.9587912087912088,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "FCN",
+      "seed": 401,
+      "balanced_accuracy": 0.930303854053401,
+      "accuracy": 0.929945054945055,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "M",
+      "seed": 401,
+      "balanced_accuracy": 0.9446059901134051,
+      "accuracy": 0.985,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "MiniRocket",
+      "seed": 401,
+      "balanced_accuracy": 0.9473684210526316,
+      "accuracy": 0.99,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "FCN",
+      "seed": 401,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "M",
+      "seed": 401,
+      "balanced_accuracy": 0.8095238095238095,
+      "accuracy": 0.8,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "MiniRocket",
+      "seed": 401,
+      "balanced_accuracy": 0.8928571428571428,
+      "accuracy": 0.85,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "FCN",
+      "seed": 401,
+      "balanced_accuracy": 0.5,
+      "accuracy": 0.7,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "M",
+      "seed": 402,
+      "balanced_accuracy": 0.9061254077564335,
+      "accuracy": 0.9065934065934066,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "MiniRocket",
+      "seed": 402,
+      "balanced_accuracy": 0.9531533164189925,
+      "accuracy": 0.9532967032967034,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "FCN",
+      "seed": 402,
+      "balanced_accuracy": 0.8973359913011961,
+      "accuracy": 0.8983516483516484,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "M",
+      "seed": 402,
+      "balanced_accuracy": 0.9446059901134051,
+      "accuracy": 0.985,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "MiniRocket",
+      "seed": 402,
+      "balanced_accuracy": 0.9736842105263157,
+      "accuracy": 0.995,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "FCN",
+      "seed": 402,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "M",
+      "seed": 402,
+      "balanced_accuracy": 0.8095238095238095,
+      "accuracy": 0.8,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "MiniRocket",
+      "seed": 402,
+      "balanced_accuracy": 0.8928571428571428,
+      "accuracy": 0.85,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "FCN",
+      "seed": 402,
+      "balanced_accuracy": 0.8333333333333333,
+      "accuracy": 0.9,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "M",
+      "seed": 403,
+      "balanced_accuracy": 0.9057629575933309,
+      "accuracy": 0.9065934065934066,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "MiniRocket",
+      "seed": 403,
+      "balanced_accuracy": 0.9654917240546091,
+      "accuracy": 0.9656593406593407,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "FordB",
+      "model": "FCN",
+      "seed": 403,
+      "balanced_accuracy": 0.9262715959888849,
+      "accuracy": 0.9258241758241759,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "M",
+      "seed": 403,
+      "balanced_accuracy": 0.9709217795870893,
+      "accuracy": 0.99,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "MiniRocket",
+      "seed": 403,
+      "balanced_accuracy": 0.9473684210526316,
+      "accuracy": 0.99,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "Wafer",
+      "model": "FCN",
+      "seed": 403,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "M",
+      "seed": 403,
+      "balanced_accuracy": 0.8928571428571428,
+      "accuracy": 0.85,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "MiniRocket",
+      "seed": 403,
+      "balanced_accuracy": 0.8928571428571428,
+      "accuracy": 0.85,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": false,
+      "no_model_loaded": true
+    },
+    {
+      "dataset": "ECG200",
+      "model": "FCN",
+      "seed": 403,
+      "balanced_accuracy": 0.5119047619047619,
+      "accuracy": 0.45,
+      "cached_prediction_metrics_verified": true,
+      "split_and_TRAIN_labels_verified": true,
+      "selected_epoch_verified": true,
+      "no_model_loaded": true
+    }
+  ],
+  "report_means_sd_screen_reproduced": true,
+  "within_margin_tasks": 2,
+  "median_cost_ratio": 8.237192309359836,
+  "screen_passed": true,
+  "full_model_inference_or_fit": false,
+  "official_TEST_scored": false,
+  "source_input_bindings_unchanged": true,
+  "certificate_bridge": [
+    {
+      "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/requirements.lock.txt",
+      "archived_lock": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/external-panel-20261018/code-snapshot/07-requirements.lock.txt",
+      "archived_sha256": "b3d24b1415a20f92f3a08d7c11718e545d6cbc5566a288d2fe2f4bf0d94cc6d2",
+      "current_sha256": "8a1d257e8a106049337c38054c68541d437bfa31deb0d2820fa8257ec4c87ec4",
+      "only_changed_package": "certifi",
+      "prior_version": "2026.7.22",
+      "current_version": "2026.10.19",
+      "reason": "Certificate bundle only; fitting is offline and all other pinned bytes plus actual training runtime must match"
+    }
+  ],
+  "charged_seconds_before_audit": 2137.77599379234,
+  "all_owned_identities_ended": [
+    {
+      "role": "controller",
+      "pid": 49024,
+      "create_time": 1792561697.904084,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "sleep_guard",
+      "pid": 49035,
+      "create_time": 1792561698.041834,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-FordB-M",
+      "pid": 48204,
+      "create_time": 1792560730.397461,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-FordB-MiniRocket",
+      "pid": 49036,
+      "create_time": 1792561698.046911,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-FordB-FCN",
+      "pid": 49082,
+      "create_time": 1792561709.903802,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-Wafer-M",
+      "pid": 49773,
+      "create_time": 1792562139.77541,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-Wafer-MiniRocket",
+      "pid": 49822,
+      "create_time": 1792562182.149951,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-Wafer-FCN",
+      "pid": 49832,
+      "create_time": 1792562191.471358,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-ECG200-M",
+      "pid": 49900,
+      "create_time": 1792562266.023815,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-ECG200-MiniRocket",
+      "pid": 49907,
+      "create_time": 1792562273.029897,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "401-ECG200-FCN",
+      "pid": 49908,
+      "create_time": 1792562282.091368,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-FordB-M",
+      "pid": 49923,
+      "create_time": 1792562288.925743,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-FordB-MiniRocket",
+      "pid": 50258,
+      "create_time": 1792562430.110283,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-FordB-FCN",
+      "pid": 50277,
+      "create_time": 1792562442.412782,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-Wafer-M",
+      "pid": 50813,
+      "create_time": 1792562686.650409,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-Wafer-MiniRocket",
+      "pid": 50878,
+      "create_time": 1792562729.820738,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-Wafer-FCN",
+      "pid": 50915,
+      "create_time": 1792562739.225134,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-ECG200-M",
+      "pid": 50959,
+      "create_time": 1792562814.170404,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-ECG200-MiniRocket",
+      "pid": 50991,
+      "create_time": 1792562821.630753,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "402-ECG200-FCN",
+      "pid": 50992,
+      "create_time": 1792562830.655114,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-FordB-M",
+      "pid": 50994,
+      "create_time": 1792562837.182064,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-FordB-MiniRocket",
+      "pid": 51150,
+      "create_time": 1792562979.369071,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-FordB-FCN",
+      "pid": 51203,
+      "create_time": 1792562991.662427,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-Wafer-M",
+      "pid": 51497,
+      "create_time": 1792563421.90951,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-Wafer-MiniRocket",
+      "pid": 51509,
+      "create_time": 1792563464.788782,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-Wafer-FCN",
+      "pid": 51532,
+      "create_time": 1792563474.401018,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-ECG200-M",
+      "pid": 51567,
+      "create_time": 1792563549.731779,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-ECG200-MiniRocket",
+      "pid": 51592,
+      "create_time": 1792563556.82499,
+      "owned_identity_alive": false
+    },
+    {
+      "role": "403-ECG200-FCN",
+      "pid": 51605,
+      "create_time": 1792563566.061823,
+      "owned_identity_alive": false
+    }
+  ],
+  "prediction_config_receipt_hashes": {
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-M/config.json": "49203054da168e4696d6672cec1eea3c78376bf649c28f269457c8e0c227c184",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-M/control.json": "414810b26f4064d7608916148858459a3a9ce8e0f15415020c610699124ecd4b",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-M/fit/result.json": "a25c6bdeb15e2e5d8a2fc8ec111661334afc7b685486111b88ae789704ceff7e",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-M/fit/development-predictions.npz": "cff2a24120d0415babd11cb8320cb78e2540af102e50735a1cf79e8bc13a0abe",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-MiniRocket/config.json": "e7f27dd3c5914066d835c80d3eca90cef0bdda3d7303c00df23f8ab341ede51c",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-MiniRocket/control.json": "b2f2642fe102303e609eb55892117450073498d769d1f794c5cc511c8ea6ab97",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-MiniRocket/fit/result.json": "e387c241e3ebd2c25ea19e42b9736f22f31560be6f1e0fe911c30dd3d62bfaaf",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-MiniRocket/fit/development-predictions.npz": "b740f7f0f4c5a3a12d5a7af17f2b97c0d937ac344c7fe993c34c346230f128d4",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-FCN/config.json": "af15d12b47368554c1cb5e026212871259c20aaf43702f22098dbb29c1762d3b",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-FCN/control.json": "0c277426575a2bbd7086d495c3d1e2f05e9f9baf697d8971ea810983b6970642",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-FCN/fit/result.json": "06faf8b2fcc1c3a5c3e9b679a2d7b4161a0c6613b1c2c2043d0cbffd01ecc82d",
+    "outputs/external-panel-main-continuation-20261020/fits/401-FordB-FCN/fit/development-predictions.npz": "838794a8acad7491cb6295f2b560acc50200d7cef4a685fc1d114108dcd469a8",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-M/config.json": "fe75b9a1f00494f6f9cba8abcae7e89b84a6736ad09b104171209545a051ad9c",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-M/control.json": "882150c480fa71a226146411e6b8a2c8a12dc30f98bc2f612d108edce5f01e98",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-M/fit/result.json": "fc3a8b6163e0e96b717bbd729ce82f035032b26cc36b4308284b21b261d65158",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-M/fit/development-predictions.npz": "4ca5d0b03a67f3d36758f1fbe9665695e32b242163a3561237821f436a3285b5",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-MiniRocket/config.json": "4e223664d8c4ca30657f9d2f2c2075a8cde6f71cd85ba43021967e7fa795e183",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-MiniRocket/control.json": "dee48050ca7cbc5e3040df5cbebfbdab23e9b3e0eebc6af184297a3f162148ac",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-MiniRocket/fit/result.json": "61111141794c5ee3c72921d0ebb806618626ac28164dcae7cef3dd40cde959c4",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-MiniRocket/fit/development-predictions.npz": "a4a1d56eb4bb8f482700adac5d925fc67874d7382c5faf66978e903f4ced8430",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-FCN/config.json": "f7aae1533fca2d7b1e1f78d4a0cb1c0c6320d04247f8df6d65388dae059bbdf0",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-FCN/control.json": "ee015207e83d5c90c563f60f077a770db918760a7f54674bbb87288cbdc47eac",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-FCN/fit/result.json": "e314b629af5008678fc0c8cde43183228ba4ad4675ee55fc950198430f1c3f1c",
+    "outputs/external-panel-main-continuation-20261020/fits/401-Wafer-FCN/fit/development-predictions.npz": "785e47bdc817859d17cf5b069e436620686775951701f89911724dbff26fb20d",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-M/config.json": "f61f6cd5805919ab567f33fa94f28bff4fabaca4f531c7d79b57bd61a505a0bc",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-M/control.json": "38344b318bd4032eed86c6c44c144757fd63a134b61cfba3911ccdb6c825765f",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-M/fit/result.json": "eb9e0c9c344eb029497fe4d68ca31b4d58ae910082a05936cc6759b4c3c29d53",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-M/fit/development-predictions.npz": "25c20eab7c6f3d07e3937bf133b39b47aa1f54a9bb05d61d2381627f6f0efb04",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-MiniRocket/config.json": "d07183ba4e73a95ebbc084f45f9ec721bc373db782003ed1ec22dc9af0c416c1",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-MiniRocket/control.json": "742d4e38eb8655771fc26c50742f3152ba32d5dfa68b90440391114ad3a335ac",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-MiniRocket/fit/result.json": "d3b6405ef3aaaf45d68ff665e85d65ab7e57299f9350735a764dabf911a7b89c",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-MiniRocket/fit/development-predictions.npz": "76f9ce606986b5b8ed51880f8e957d2281d1516bdf21958a423efb3c4b70c31e",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-FCN/config.json": "75c1936c89073e1b5bf14f0bcc2cee826aa30fa96c16d2990f5bcdfd56136e81",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-FCN/control.json": "58323f1db6b3ff08acde8cb2dc5d5a59e5e72ae8e2a43a735652bfa9807c77b4",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-FCN/fit/result.json": "4393bb58a0de6ee555d0d770bd59fc7f0c3437507ea53ea1f0b65a8a8dc3d225",
+    "outputs/external-panel-main-continuation-20261020/fits/401-ECG200-FCN/fit/development-predictions.npz": "9eb17de8e6c2a58a8491a5c94fd20834a07c55e1795fcd853164698a9c49ae40",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-M/config.json": "0db07464663db300cfa3a8672dd7f988bd52226ba10765a8aca9dac0e945600f",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-M/control.json": "94f6d3fbfdc06950dd8ca4356891b2c9bc3e398a26685dddb386435f70986639",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-M/fit/result.json": "4726a054b27bbb35e4193254d92945eb7ac87336a6f3a53d4deadfdb0cc455bf",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-M/fit/development-predictions.npz": "268edc710e725244833f98033e4343727293b67021962e8fadf1fd0d0a8e59e6",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-MiniRocket/config.json": "f39e735a8e8748a1bc53a82c7ff823af25ada64aadfdba90dc561df48fc123e5",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-MiniRocket/control.json": "682b22c0ed6e014b266b98a56e0133d761201010f18767019a09d0af9b686f39",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-MiniRocket/fit/result.json": "ce8adb5123ea095b5d9e3132d45bd18f01a47887b221f764d916c438af96e080",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-MiniRocket/fit/development-predictions.npz": "7eaa71c8d307ee4b8dd8f4a909e65856f8aeb257cb7db4be925e780cb46c38cd",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-FCN/config.json": "161a77fa0874da6dee499cf8fe81bdc98da66c1f4eb6061c5be29c02ddcfe421",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-FCN/control.json": "20ac829d9be4b4ae88b168f4a929f9f34c0142d44c3613ede3304671d7b02acb",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-FCN/fit/result.json": "c3809797d78387a1b1cdaa9149d09d17eb24fede4dd563648b85e0f1c103b8f7",
+    "outputs/external-panel-main-continuation-20261020/fits/402-FordB-FCN/fit/development-predictions.npz": "d051c4aa9f4373c397699c120845746224b6393c316347f4262f4a4ff7a29db3",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-M/config.json": "675b820c08cefd98e20ffeb8de889a463b00ac627c2541bf02538aec4c0918c3",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-M/control.json": "1ded28fbff9c77f4cd706c1c474985444bbcdb783e66bca9208174b69cd91015",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-M/fit/result.json": "6b640b042469776b200df1898ae9387ba29b26570ac677cd660f6f571187a11a",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-M/fit/development-predictions.npz": "1fce6b237bf0d97585534b42aedc1073fa760101d30c7a4b0e58994c8031f458",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-MiniRocket/config.json": "9c48e5e9e09304fd04daa69ab3202ac101bbf983f2ab74e68f55a356fe2764d1",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-MiniRocket/control.json": "e4867d69344afd1891284666b40c33cf8faa08d084ae7670c71fafd76384d1e6",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-MiniRocket/fit/result.json": "9bedbb1a512ffab46914ffbd475dee6c46124691b45d35509997a7020f21d0e6",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-MiniRocket/fit/development-predictions.npz": "6f74689f248be21ceae8e94b5a00d82b220cc72cb0dca77aaf18dcfddb23ab14",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-FCN/config.json": "f5d4d05de5221ddee7f6f30e3336016b128ae35e3aae0bcb59115c57c66ef714",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-FCN/control.json": "e85d1d04335181c2e624a3bda3e7804d3445ffd26f89d857be8a73cc23844788",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-FCN/fit/result.json": "e5ea854ed1981d52faebdb5e995e9b2a09c55ad2e20f18da823b22654c97b016",
+    "outputs/external-panel-main-continuation-20261020/fits/402-Wafer-FCN/fit/development-predictions.npz": "0ed0697c9d7a9a47498b4a988479b8f9970f12d21853eba2de48a9795a92e1d6",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-M/config.json": "438d0d8cef15749e8999154496b51923ffa11b6700276ac39f82035eb6bb1c65",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-M/control.json": "970d867be6eb34639a8ece6decd9da16bcc7a32a23a6a314ef34dcbd58f6e291",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-M/fit/result.json": "0dabe3dd1d39244e65d2c36e73e354e7f49bc5b1641d8b143ddc24f87e753dda",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-M/fit/development-predictions.npz": "763f458e695f5ebd6c590bce8fc17026985574c94bc054cad42dbaefae1f30e1",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-MiniRocket/config.json": "9269f77d03528f7c10a338694fb720b1f9528e81c2563d1423984c05709f4ac9",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-MiniRocket/control.json": "953619a776f3db866c4e545ac15e23fc1d9b4a3f90c00acf7b03408c50ca3232",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-MiniRocket/fit/result.json": "14e2896183aac93c9baf949950b812ec32b6067a4a756aa709f2f84d7e065be3",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-MiniRocket/fit/development-predictions.npz": "5e4de108101ec99f3a4f79e1774a6ed1962ab1a50fe9c8343f944c02e61d4268",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-FCN/config.json": "62ac5096bb3b0918e997a64ea0e698c657ef3e83d878cf414cdbafd9969c1be2",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-FCN/control.json": "d5a94cc72952ec1871984fc2b5ea9b079d982f86fb7ca051a0e880738cfbe9e2",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-FCN/fit/result.json": "7451a4296253559437157b7490df41692e2c0c7cb3e843850a95fe80ea4c50e3",
+    "outputs/external-panel-main-continuation-20261020/fits/402-ECG200-FCN/fit/development-predictions.npz": "591a22c3b41ba2af17f8d878bb15259de4e19ed87b67ce122aa688a4ee083ba4",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-M/config.json": "9f76ba0e096db1eef10bd3d7fad78fe96ae05902643dff7c68533573236518e3",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-M/control.json": "6f9ec20217e4a577414316624c562a75b7196f14a9f8f5accebb83cf51c46d84",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-M/fit/result.json": "d71f05d0c5e59969df888b5d2dba596f36b6c253e1f9fd4be5a478d2fa9d8d59",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-M/fit/development-predictions.npz": "e704c27f7f6f20759638fad707b8f824c61940c69ea4efc7b7c055fcba236b84",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-MiniRocket/config.json": "ecbb2b16544660bf7fbf9c30fac91aa8c0b8b8d2ded344f16e505afb0bded3cb",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-MiniRocket/control.json": "a0c6c40b909a7ddab78517b92a14d1fc45302026c969d91df4def20a9d7987be",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-MiniRocket/fit/result.json": "e893e2cbf9d96533b8d8f68be5cfcef9f7e79825937ba6325182215d4dcb4866",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-MiniRocket/fit/development-predictions.npz": "c7c67c4d75fff8ee8578b5425ca352e89914e2803bb4abbcb56ae40c5834067d",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-FCN/config.json": "4ab1e2a2f74da0a907e62fe5cc780844e3d08ab6dddcf3b9ed416d743ac8a54d",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-FCN/control.json": "7bbd4e9e6b490208fc4e0de63a46ea6247b536a09b6db9125e7b73791b7b0710",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-FCN/fit/result.json": "5a73d217aa73c17c4cac205515a8a620531b672e51a8e3a2e62c56e232f965da",
+    "outputs/external-panel-main-continuation-20261020/fits/403-FordB-FCN/fit/development-predictions.npz": "444a48dcf389a243274157c06aa46a3dd5ca3812eb14943c2c2cf3fb810d3f22",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-M/config.json": "8467d4e49b2b6150d4a80a5b031b9f2fd0f35e07564a0b9a887bd69ec9bfd355",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-M/control.json": "160e019cbf9db1fe2097a2df218c6444851c57ccaf141f4b707c180e15edc1ab",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-M/fit/result.json": "f3454e14804cd3ca61e1f373e87c3d079a095285a587394184cc770c8bdda836",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-M/fit/development-predictions.npz": "c0f5ab2a634ec332d4b6355b494efca93964f11372d59ce971108d9212a22414",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-MiniRocket/config.json": "5ebb68eee8c453a9ebffb747abc054d622f474badd67a38199ed3a8ea404d984",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-MiniRocket/control.json": "24e827f251d3177ac9aa63d78900e3fad5447d7d921188d78d79ab40c0a17d6d",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-MiniRocket/fit/result.json": "a490fe3942d49328ee9e602be9ab40798bec2e56b67803a193bc310687ab33de",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-MiniRocket/fit/development-predictions.npz": "e7ce70a5946c9c3e28e51c023fefa1788e0dfa4e3b4494d3d525829a88e6633a",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-FCN/config.json": "5944489a503a4d943be4a0fb6de6347025d972c449941803e1780e7a488c52ac",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-FCN/control.json": "1635fecdaecf5c6d16d0c7b6259341bcc5fdcbe6424e3f863348320789af06f6",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-FCN/fit/result.json": "b8d812edde18f916427da5271893a33ebd94c5681530ee9a57f55c9247efc6a3",
+    "outputs/external-panel-main-continuation-20261020/fits/403-Wafer-FCN/fit/development-predictions.npz": "e7a6b3e8af443d4b810388c18a6e41c949b5ba5a1d2d96651c38e9780bb71dbf",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-M/config.json": "4c99a392a50b2b477b2dbcb37b97fc632dd6cdbfac11edfd59092e68d295aec5",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-M/control.json": "81d7e23c5758871071819a23688806ab573836d1be9268157789e94c9a25401c",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-M/fit/result.json": "d0111bec21cdee18894b87fd1946dd744bd8c7f3f3cb827b95f872f84ea0c301",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-M/fit/development-predictions.npz": "00e7d40a9f10f276a66261578b68eb0bd83ab0a2cf999a70d31ac7f8a496c4a4",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-MiniRocket/config.json": "a81e50d329a541d3637840cf9b6a715bccaba7caf175597f0edf71eb255a244b",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-MiniRocket/control.json": "90d6feaf7a1df38e764ac7a411b565b3f2b0932a83215f8bcf942d4f08575b07",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-MiniRocket/fit/result.json": "ec20bfa3843bf589982f2ab69212c330fb52f779996be9d8089ea5566a007f3a",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-MiniRocket/fit/development-predictions.npz": "73cfcd0bf79856fece8ada615412411e291c8fbddca65053d681b8dffd760645",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-FCN/config.json": "7027ce08fb82b2f963fb8a3151bf2a6292fd111bde1d8e23d2734013d8711324",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-FCN/control.json": "874e08a1c299412916237b823d82367d3487da51fd95f5900354abda03b6608d",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-FCN/fit/result.json": "6fd7c166101975bf6fbc728f545cae3e13c510ed01a0ce4dd669e5f20df68b71",
+    "outputs/external-panel-main-continuation-20261020/fits/403-ECG200-FCN/fit/development-predictions.npz": "edf2ddc3a5a3a089ec5c4b5a6eb0a04f5f07fd0ab41c2d4eb0f5c285b903fb6e"
+  },
+  "manifest_sha256": "dd749fd726743873f5ec99569fd1acbbeec8d423c3b33a62b87dfac2180cb31b",
+  "result_sha256": "e0643c65e9ac1d07f211a89b761f16028c359eac7fce813107a2f782fe6fdca2",
+  "ending_sha256": "b9a4054e22595aa96207941dcc01552552a83bf40c157e9eef40272317427aa3",
+  "old_phase2_state_sha256": "48640c2b7f42ecc40ef977f63d1f8a4b6d719a35885e5c8231b0c506dd9bb729",
+  "limits": [
+    "Development only, no subject-level independence or TEST claim",
+    "MiniRocket reload probe covers first8development rows; all saved predictions/metrics verified here without reloading models"
+  ]
+}

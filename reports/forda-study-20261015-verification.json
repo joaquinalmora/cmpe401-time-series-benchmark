@@ -1,0 +1,956 @@
+{
+  "passed": true,
+  "qa": false,
+  "scope": "TRAIN-derived development only; no official TEST or model calls",
+  "queue_status": "complete",
+  "aggregate_wall_seconds": 3289.097084000008,
+  "plan_sha256": "69c8324e943cce32012729d1f4ff9561acb8589d433621086086100754fbce65",
+  "analyzer_sha256": "c14d339212e0981cf6a4170814a113569eb4893df7765bd6add874c85655ecd6",
+  "development_count": 721,
+  "training_majority_class": 0,
+  "majority_accuracy": 0.5131761442441054,
+  "arms": [
+    {
+      "arm": "M",
+      "status": "complete",
+      "completed_epochs": 50,
+      "partial_epoch_examples": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "training_cross_entropy": 0.8796133987605572,
+          "development_cross_entropy": 0.6573095321655273,
+          "development_accuracy": 0.6282940360610264
+        },
+        {
+          "epoch": 2,
+          "training_cross_entropy": 0.7058968362708886,
+          "development_cross_entropy": 0.5992794036865234,
+          "development_accuracy": 0.6865464632454924
+        },
+        {
+          "epoch": 3,
+          "training_cross_entropy": 0.6368439109789,
+          "development_cross_entropy": 0.5766898989677429,
+          "development_accuracy": 0.7045769764216366
+        },
+        {
+          "epoch": 4,
+          "training_cross_entropy": 0.5882426077293025,
+          "development_cross_entropy": 0.5480892062187195,
+          "development_accuracy": 0.7198335644937587
+        },
+        {
+          "epoch": 5,
+          "training_cross_entropy": 0.5414850009812249,
+          "development_cross_entropy": 0.5388258695602417,
+          "development_accuracy": 0.7323162274618585
+        },
+        {
+          "epoch": 6,
+          "training_cross_entropy": 0.5186088072343005,
+          "development_cross_entropy": 0.5158835649490356,
+          "development_accuracy": 0.7642163661581137
+        },
+        {
+          "epoch": 7,
+          "training_cross_entropy": 0.504516665927238,
+          "development_cross_entropy": 0.5024188756942749,
+          "development_accuracy": 0.7447988904299584
+        },
+        {
+          "epoch": 8,
+          "training_cross_entropy": 0.4732754478438033,
+          "development_cross_entropy": 0.4981696307659149,
+          "development_accuracy": 0.7669902912621359
+        },
+        {
+          "epoch": 9,
+          "training_cross_entropy": 0.4400190247636702,
+          "development_cross_entropy": 0.4902581572532654,
+          "development_accuracy": 0.7808599167822469
+        },
+        {
+          "epoch": 10,
+          "training_cross_entropy": 0.4381400051423245,
+          "development_cross_entropy": 0.48223063349723816,
+          "development_accuracy": 0.7808599167822469
+        },
+        {
+          "epoch": 11,
+          "training_cross_entropy": 0.41581193388750154,
+          "development_cross_entropy": 0.4681399166584015,
+          "development_accuracy": 0.7933425797503467
+        },
+        {
+          "epoch": 12,
+          "training_cross_entropy": 0.39250922180298303,
+          "development_cross_entropy": 0.46133914589881897,
+          "development_accuracy": 0.8044382801664355
+        },
+        {
+          "epoch": 13,
+          "training_cross_entropy": 0.4023169199004769,
+          "development_cross_entropy": 0.44816455245018005,
+          "development_accuracy": 0.8183079056865464
+        },
+        {
+          "epoch": 14,
+          "training_cross_entropy": 0.3754325380341874,
+          "development_cross_entropy": 0.44419461488723755,
+          "development_accuracy": 0.8141470180305131
+        },
+        {
+          "epoch": 15,
+          "training_cross_entropy": 0.3643283166922629,
+          "development_cross_entropy": 0.4332810342311859,
+          "development_accuracy": 0.8141470180305131
+        },
+        {
+          "epoch": 16,
+          "training_cross_entropy": 0.35655379518866537,
+          "development_cross_entropy": 0.43098947405815125,
+          "development_accuracy": 0.8280166435506241
+        },
+        {
+          "epoch": 17,
+          "training_cross_entropy": 0.3415712956339121,
+          "development_cross_entropy": 0.42190781235694885,
+          "development_accuracy": 0.826629680998613
+        },
+        {
+          "epoch": 18,
+          "training_cross_entropy": 0.33793091972668965,
+          "development_cross_entropy": 0.4165988564491272,
+          "development_accuracy": 0.8294036061026352
+        },
+        {
+          "epoch": 19,
+          "training_cross_entropy": 0.34335581010414495,
+          "development_cross_entropy": 0.41359445452690125,
+          "development_accuracy": 0.826629680998613
+        },
+        {
+          "epoch": 20,
+          "training_cross_entropy": 0.32650682368419237,
+          "development_cross_entropy": 0.40630409121513367,
+          "development_accuracy": 0.8238557558945908
+        },
+        {
+          "epoch": 21,
+          "training_cross_entropy": 0.32934591884000436,
+          "development_cross_entropy": 0.40143799781799316,
+          "development_accuracy": 0.8446601941747572
+        },
+        {
+          "epoch": 22,
+          "training_cross_entropy": 0.3109406200858454,
+          "development_cross_entropy": 0.39648064970970154,
+          "development_accuracy": 0.8391123439667129
+        },
+        {
+          "epoch": 23,
+          "training_cross_entropy": 0.31580860695491236,
+          "development_cross_entropy": 0.39361757040023804,
+          "development_accuracy": 0.8349514563106796
+        },
+        {
+          "epoch": 24,
+          "training_cross_entropy": 0.30283348364755514,
+          "development_cross_entropy": 0.39089876413345337,
+          "development_accuracy": 0.8391123439667129
+        },
+        {
+          "epoch": 25,
+          "training_cross_entropy": 0.2860766422417429,
+          "development_cross_entropy": 0.38496583700180054,
+          "development_accuracy": 0.8335644937586685
+        },
+        {
+          "epoch": 26,
+          "training_cross_entropy": 0.2854220672821005,
+          "development_cross_entropy": 0.38774535059928894,
+          "development_accuracy": 0.840499306518724
+        },
+        {
+          "epoch": 27,
+          "training_cross_entropy": 0.27815061926117374,
+          "development_cross_entropy": 0.3790283501148224,
+          "development_accuracy": 0.8515950069348127
+        },
+        {
+          "epoch": 28,
+          "training_cross_entropy": 0.28698136457242074,
+          "development_cross_entropy": 0.3801589012145996,
+          "development_accuracy": 0.8377253814147018
+        },
+        {
+          "epoch": 29,
+          "training_cross_entropy": 0.27533722209433714,
+          "development_cross_entropy": 0.37378764152526855,
+          "development_accuracy": 0.8391123439667129
+        },
+        {
+          "epoch": 30,
+          "training_cross_entropy": 0.2682209495455027,
+          "development_cross_entropy": 0.36399030685424805,
+          "development_accuracy": 0.8474341192787794
+        },
+        {
+          "epoch": 31,
+          "training_cross_entropy": 0.26503682265886,
+          "development_cross_entropy": 0.363356351852417,
+          "development_accuracy": 0.841886269070735
+        },
+        {
+          "epoch": 32,
+          "training_cross_entropy": 0.26036591133516696,
+          "development_cross_entropy": 0.36127445101737976,
+          "development_accuracy": 0.8502080443828016
+        },
+        {
+          "epoch": 33,
+          "training_cross_entropy": 0.2524678602193793,
+          "development_cross_entropy": 0.356469988822937,
+          "development_accuracy": 0.8460471567267683
+        },
+        {
+          "epoch": 34,
+          "training_cross_entropy": 0.2474371830156694,
+          "development_cross_entropy": 0.35945022106170654,
+          "development_accuracy": 0.8502080443828016
+        },
+        {
+          "epoch": 35,
+          "training_cross_entropy": 0.24457649593758915,
+          "development_cross_entropy": 0.3534907102584839,
+          "development_accuracy": 0.855755894590846
+        },
+        {
+          "epoch": 36,
+          "training_cross_entropy": 0.24291430599987507,
+          "development_cross_entropy": 0.3529050052165985,
+          "development_accuracy": 0.8571428571428571
+        },
+        {
+          "epoch": 37,
+          "training_cross_entropy": 0.24623835190302795,
+          "development_cross_entropy": 0.34455606341362,
+          "development_accuracy": 0.8585298196948682
+        },
+        {
+          "epoch": 38,
+          "training_cross_entropy": 0.23740719810335173,
+          "development_cross_entropy": 0.3477165997028351,
+          "development_accuracy": 0.8529819694868238
+        },
+        {
+          "epoch": 39,
+          "training_cross_entropy": 0.22624550938813223,
+          "development_cross_entropy": 0.34195229411125183,
+          "development_accuracy": 0.8585298196948682
+        },
+        {
+          "epoch": 40,
+          "training_cross_entropy": 0.2397160803899169,
+          "development_cross_entropy": 0.34392058849334717,
+          "development_accuracy": 0.8599167822468793
+        },
+        {
+          "epoch": 41,
+          "training_cross_entropy": 0.22751472101857265,
+          "development_cross_entropy": 0.3414960205554962,
+          "development_accuracy": 0.8543689320388349
+        },
+        {
+          "epoch": 42,
+          "training_cross_entropy": 0.22033824333921076,
+          "development_cross_entropy": 0.32940560579299927,
+          "development_accuracy": 0.8654646324549237
+        },
+        {
+          "epoch": 43,
+          "training_cross_entropy": 0.22134784853810238,
+          "development_cross_entropy": 0.3363895118236542,
+          "development_accuracy": 0.8599167822468793
+        },
+        {
+          "epoch": 44,
+          "training_cross_entropy": 0.21050508136654067,
+          "development_cross_entropy": 0.3417244553565979,
+          "development_accuracy": 0.8640776699029126
+        },
+        {
+          "epoch": 45,
+          "training_cross_entropy": 0.21290899059321317,
+          "development_cross_entropy": 0.33297038078308105,
+          "development_accuracy": 0.8668515950069348
+        },
+        {
+          "epoch": 46,
+          "training_cross_entropy": 0.21347839606718885,
+          "development_cross_entropy": 0.3396802842617035,
+          "development_accuracy": 0.8599167822468793
+        },
+        {
+          "epoch": 47,
+          "training_cross_entropy": 0.21258001312768707,
+          "development_cross_entropy": 0.3270271420478821,
+          "development_accuracy": 0.869625520110957
+        },
+        {
+          "epoch": 48,
+          "training_cross_entropy": 0.20214379855379877,
+          "development_cross_entropy": 0.3322279751300812,
+          "development_accuracy": 0.869625520110957
+        },
+        {
+          "epoch": 49,
+          "training_cross_entropy": 0.1940049425465986,
+          "development_cross_entropy": 0.32900041341781616,
+          "development_accuracy": 0.869625520110957
+        },
+        {
+          "epoch": 50,
+          "training_cross_entropy": 0.19727669627302222,
+          "development_cross_entropy": 0.32223278284072876,
+          "development_accuracy": 0.871012482662968
+        }
+      ],
+      "best_epoch": 50,
+      "cross_entropy": 0.32223278284072876,
+      "accuracy": 0.871012482662968,
+      "balanced_accuracy": 0.8707399707399708,
+      "confusion_matrix": [
+        [
+          326,
+          44
+        ],
+        [
+          49,
+          302
+        ]
+      ],
+      "parameters": 64386,
+      "wall_seconds": 181.96216637501493,
+      "peak_tree_rss_bytes": 497778688,
+      "early_stopped": false,
+      "checkpoint_sha256": "3aa560d1d7b0e87f62a6c662f54ad0acc5aebcd8b04071284b967894659e8573",
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/checkpoint-f1dd7d6888a644279484288702b3d2fe.keras"
+    },
+    {
+      "arm": "P",
+      "status": "complete",
+      "completed_epochs": 18,
+      "partial_epoch_examples": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "training_cross_entropy": 0.7208057545953327,
+          "development_cross_entropy": 0.6958334445953369,
+          "development_accuracy": 0.4868238557558946
+        },
+        {
+          "epoch": 2,
+          "training_cross_entropy": 0.7043409595886866,
+          "development_cross_entropy": 0.6940382719039917,
+          "development_accuracy": 0.4868238557558946
+        },
+        {
+          "epoch": 3,
+          "training_cross_entropy": 0.699518932070997,
+          "development_cross_entropy": 0.6928331851959229,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 4,
+          "training_cross_entropy": 0.6981798307763205,
+          "development_cross_entropy": 0.6930886507034302,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 5,
+          "training_cross_entropy": 0.6979297146201133,
+          "development_cross_entropy": 0.6927591562271118,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 6,
+          "training_cross_entropy": 0.697832612031036,
+          "development_cross_entropy": 0.6933124661445618,
+          "development_accuracy": 0.49653259361997226
+        },
+        {
+          "epoch": 7,
+          "training_cross_entropy": 0.6964219717515839,
+          "development_cross_entropy": 0.6933124661445618,
+          "development_accuracy": 0.4882108183079057
+        },
+        {
+          "epoch": 8,
+          "training_cross_entropy": 0.6935659365521537,
+          "development_cross_entropy": 0.6926204562187195,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 9,
+          "training_cross_entropy": 0.6949937817123201,
+          "development_cross_entropy": 0.6929271221160889,
+          "development_accuracy": 0.49653259361997226
+        },
+        {
+          "epoch": 10,
+          "training_cross_entropy": 0.6955867184533013,
+          "development_cross_entropy": 0.6927453279495239,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 11,
+          "training_cross_entropy": 0.6947010858191385,
+          "development_cross_entropy": 0.7026927471160889,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 12,
+          "training_cross_entropy": 0.6956234362390307,
+          "development_cross_entropy": 0.6931789517402649,
+          "development_accuracy": 0.49375866851595007
+        },
+        {
+          "epoch": 13,
+          "training_cross_entropy": 0.6952444596423043,
+          "development_cross_entropy": 0.6934947967529297,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 14,
+          "training_cross_entropy": 0.6959964869750871,
+          "development_cross_entropy": 0.6929119229316711,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 15,
+          "training_cross_entropy": 0.6934037066168255,
+          "development_cross_entropy": 0.6947005391120911,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 16,
+          "training_cross_entropy": 0.6949552314149009,
+          "development_cross_entropy": 0.694249153137207,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 17,
+          "training_cross_entropy": 0.6949553650286463,
+          "development_cross_entropy": 0.6927399635314941,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 18,
+          "training_cross_entropy": 0.6944694270690283,
+          "development_cross_entropy": 0.6929357051849365,
+          "development_accuracy": 0.5048543689320388
+        }
+      ],
+      "best_epoch": 8,
+      "cross_entropy": 0.6926204562187195,
+      "accuracy": 0.5131761442441054,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": [
+        [
+          370,
+          0
+        ],
+        [
+          351,
+          0
+        ]
+      ],
+      "parameters": 21570,
+      "wall_seconds": 360.4632923329482,
+      "peak_tree_rss_bytes": 532086784,
+      "early_stopped": true,
+      "checkpoint_sha256": "161844152bb097ca3eaf40f924a328e9a9ac3e37216907a59e80353bdd06402f",
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/checkpoint-bdfdbd9e7fda413f865c1928facff784.keras"
+    },
+    {
+      "arm": "A",
+      "status": "complete",
+      "completed_epochs": 50,
+      "partial_epoch_examples": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "training_cross_entropy": 0.7061424470610089,
+          "development_cross_entropy": 0.694053053855896,
+          "development_accuracy": 0.4854368932038835
+        },
+        {
+          "epoch": 2,
+          "training_cross_entropy": 0.6999553503261672,
+          "development_cross_entropy": 0.6935160160064697,
+          "development_accuracy": 0.4895977808599168
+        },
+        {
+          "epoch": 3,
+          "training_cross_entropy": 0.6959887390335401,
+          "development_cross_entropy": 0.6920868754386902,
+          "development_accuracy": 0.536754507628294
+        },
+        {
+          "epoch": 4,
+          "training_cross_entropy": 0.6961989892853631,
+          "development_cross_entropy": 0.6928869485855103,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 5,
+          "training_cross_entropy": 0.6961506709456444,
+          "development_cross_entropy": 0.6923561692237854,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 6,
+          "training_cross_entropy": 0.6949070791403452,
+          "development_cross_entropy": 0.692891001701355,
+          "development_accuracy": 0.4868238557558946
+        },
+        {
+          "epoch": 7,
+          "training_cross_entropy": 0.694972693754567,
+          "development_cross_entropy": 0.6914393901824951,
+          "development_accuracy": 0.5353675450762829
+        },
+        {
+          "epoch": 8,
+          "training_cross_entropy": 0.6935681528515286,
+          "development_cross_entropy": 0.6908857822418213,
+          "development_accuracy": 0.5325936199722607
+        },
+        {
+          "epoch": 9,
+          "training_cross_entropy": 0.6940712051259147,
+          "development_cross_entropy": 0.6914865970611572,
+          "development_accuracy": 0.5409153952843273
+        },
+        {
+          "epoch": 10,
+          "training_cross_entropy": 0.6923449370596144,
+          "development_cross_entropy": 0.6904226541519165,
+          "development_accuracy": 0.5464632454923717
+        },
+        {
+          "epoch": 11,
+          "training_cross_entropy": 0.6923952324522866,
+          "development_cross_entropy": 0.6951544284820557,
+          "development_accuracy": 0.5145631067961165
+        },
+        {
+          "epoch": 12,
+          "training_cross_entropy": 0.6938253657685386,
+          "development_cross_entropy": 0.6908406019210815,
+          "development_accuracy": 0.5436893203883495
+        },
+        {
+          "epoch": 13,
+          "training_cross_entropy": 0.6944209171666039,
+          "development_cross_entropy": 0.6910409927368164,
+          "development_accuracy": 0.5325936199722607
+        },
+        {
+          "epoch": 14,
+          "training_cross_entropy": 0.6929472746120559,
+          "development_cross_entropy": 0.6899363994598389,
+          "development_accuracy": 0.5478502080443828
+        },
+        {
+          "epoch": 15,
+          "training_cross_entropy": 0.6910263755255275,
+          "development_cross_entropy": 0.690951943397522,
+          "development_accuracy": 0.5409153952843273
+        },
+        {
+          "epoch": 16,
+          "training_cross_entropy": 0.6930257798896895,
+          "development_cross_entropy": 0.6905974745750427,
+          "development_accuracy": 0.5450762829403606
+        },
+        {
+          "epoch": 17,
+          "training_cross_entropy": 0.6916816863748763,
+          "development_cross_entropy": 0.6901085376739502,
+          "development_accuracy": 0.5547850208044383
+        },
+        {
+          "epoch": 18,
+          "training_cross_entropy": 0.6910955917504099,
+          "development_cross_entropy": 0.6898235082626343,
+          "development_accuracy": 0.5409153952843273
+        },
+        {
+          "epoch": 19,
+          "training_cross_entropy": 0.6935093854864438,
+          "development_cross_entropy": 0.6911717653274536,
+          "development_accuracy": 0.5270457697642164
+        },
+        {
+          "epoch": 20,
+          "training_cross_entropy": 0.6918267402384016,
+          "development_cross_entropy": 0.6962838172912598,
+          "development_accuracy": 0.5145631067961165
+        },
+        {
+          "epoch": 21,
+          "training_cross_entropy": 0.6928598056236903,
+          "development_cross_entropy": 0.6898934245109558,
+          "development_accuracy": 0.5395284327323162
+        },
+        {
+          "epoch": 22,
+          "training_cross_entropy": 0.6930691430966059,
+          "development_cross_entropy": 0.6921471953392029,
+          "development_accuracy": 0.5034674063800277
+        },
+        {
+          "epoch": 23,
+          "training_cross_entropy": 0.6925969998041789,
+          "development_cross_entropy": 0.6890643239021301,
+          "development_accuracy": 0.5533980582524272
+        },
+        {
+          "epoch": 24,
+          "training_cross_entropy": 0.6917986916171179,
+          "development_cross_entropy": 0.6898177266120911,
+          "development_accuracy": 0.5520110957004161
+        },
+        {
+          "epoch": 25,
+          "training_cross_entropy": 0.6924729829033216,
+          "development_cross_entropy": 0.6889628767967224,
+          "development_accuracy": 0.5395284327323162
+        },
+        {
+          "epoch": 26,
+          "training_cross_entropy": 0.690950353609191,
+          "development_cross_entropy": 0.6894221305847168,
+          "development_accuracy": 0.5339805825242718
+        },
+        {
+          "epoch": 27,
+          "training_cross_entropy": 0.6908536276883549,
+          "development_cross_entropy": 0.6875829696655273,
+          "development_accuracy": 0.5395284327323162
+        },
+        {
+          "epoch": 28,
+          "training_cross_entropy": 0.6928124798668756,
+          "development_cross_entropy": 0.6900143027305603,
+          "development_accuracy": 0.5242718446601942
+        },
+        {
+          "epoch": 29,
+          "training_cross_entropy": 0.6921982230411635,
+          "development_cross_entropy": 0.6889511942863464,
+          "development_accuracy": 0.5492371705963939
+        },
+        {
+          "epoch": 30,
+          "training_cross_entropy": 0.6911871613727676,
+          "development_cross_entropy": 0.6887485384941101,
+          "development_accuracy": 0.5409153952843273
+        },
+        {
+          "epoch": 31,
+          "training_cross_entropy": 0.6921198849876722,
+          "development_cross_entropy": 0.6885133981704712,
+          "development_accuracy": 0.5381414701803051
+        },
+        {
+          "epoch": 32,
+          "training_cross_entropy": 0.6917168031136195,
+          "development_cross_entropy": 0.6881638765335083,
+          "development_accuracy": 0.5533980582524272
+        },
+        {
+          "epoch": 33,
+          "training_cross_entropy": 0.6918700004617373,
+          "development_cross_entropy": 0.6869796514511108,
+          "development_accuracy": 0.5478502080443828
+        },
+        {
+          "epoch": 34,
+          "training_cross_entropy": 0.6920904537041982,
+          "development_cross_entropy": 0.6893070340156555,
+          "development_accuracy": 0.5395284327323162
+        },
+        {
+          "epoch": 35,
+          "training_cross_entropy": 0.6909191578626632,
+          "development_cross_entropy": 0.6902487277984619,
+          "development_accuracy": 0.5187239944521498
+        },
+        {
+          "epoch": 36,
+          "training_cross_entropy": 0.6905633519093196,
+          "development_cross_entropy": 0.6884826421737671,
+          "development_accuracy": 0.5409153952843273
+        },
+        {
+          "epoch": 37,
+          "training_cross_entropy": 0.6907463161481752,
+          "development_cross_entropy": 0.6892328858375549,
+          "development_accuracy": 0.5381414701803051
+        },
+        {
+          "epoch": 38,
+          "training_cross_entropy": 0.6915165980656942,
+          "development_cross_entropy": 0.6866896748542786,
+          "development_accuracy": 0.5464632454923717
+        },
+        {
+          "epoch": 39,
+          "training_cross_entropy": 0.6916283748216099,
+          "development_cross_entropy": 0.688606858253479,
+          "development_accuracy": 0.5381414701803051
+        },
+        {
+          "epoch": 40,
+          "training_cross_entropy": 0.6910994278060065,
+          "development_cross_entropy": 0.6889162659645081,
+          "development_accuracy": 0.5395284327323162
+        },
+        {
+          "epoch": 41,
+          "training_cross_entropy": 0.6909476828243998,
+          "development_cross_entropy": 0.6877923011779785,
+          "development_accuracy": 0.5353675450762829
+        },
+        {
+          "epoch": 42,
+          "training_cross_entropy": 0.6912877586152818,
+          "development_cross_entropy": 0.688583493232727,
+          "development_accuracy": 0.5423023578363384
+        },
+        {
+          "epoch": 43,
+          "training_cross_entropy": 0.6902849637799793,
+          "development_cross_entropy": 0.6866427063941956,
+          "development_accuracy": 0.5520110957004161
+        },
+        {
+          "epoch": 44,
+          "training_cross_entropy": 0.6898979077736537,
+          "development_cross_entropy": 0.687046229839325,
+          "development_accuracy": 0.5492371705963939
+        },
+        {
+          "epoch": 45,
+          "training_cross_entropy": 0.690814935002062,
+          "development_cross_entropy": 0.686765193939209,
+          "development_accuracy": 0.5520110957004161
+        },
+        {
+          "epoch": 46,
+          "training_cross_entropy": 0.690654507279396,
+          "development_cross_entropy": 0.6868202090263367,
+          "development_accuracy": 0.5395284327323162
+        },
+        {
+          "epoch": 47,
+          "training_cross_entropy": 0.6920242697000504,
+          "development_cross_entropy": 0.6875841617584229,
+          "development_accuracy": 0.5436893203883495
+        },
+        {
+          "epoch": 48,
+          "training_cross_entropy": 0.6895429895983802,
+          "development_cross_entropy": 0.6873524785041809,
+          "development_accuracy": 0.5381414701803051
+        },
+        {
+          "epoch": 49,
+          "training_cross_entropy": 0.6903809979557991,
+          "development_cross_entropy": 0.6861108541488647,
+          "development_accuracy": 0.5450762829403606
+        },
+        {
+          "epoch": 50,
+          "training_cross_entropy": 0.6900810713569323,
+          "development_cross_entropy": 0.6863105893135071,
+          "development_accuracy": 0.5409153952843273
+        }
+      ],
+      "best_epoch": 49,
+      "cross_entropy": 0.6861108541488647,
+      "accuracy": 0.5450762829403606,
+      "balanced_accuracy": 0.5436628936628937,
+      "confusion_matrix": [
+        [
+          221,
+          149
+        ],
+        [
+          179,
+          172
+        ]
+      ],
+      "parameters": 21634,
+      "wall_seconds": 2096.671260374016,
+      "peak_tree_rss_bytes": 724779008,
+      "early_stopped": false,
+      "checkpoint_sha256": "0481a995520e1ceccc327805edbb877ce98ccd0fbdbeb48545443703779984a2",
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/checkpoint-b55a3f242abd4e2b9893226cfad32b51.keras"
+    },
+    {
+      "arm": "AP",
+      "status": "complete",
+      "completed_epochs": 15,
+      "partial_epoch_examples": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "training_cross_entropy": 0.714760540260209,
+          "development_cross_entropy": 0.6950545907020569,
+          "development_accuracy": 0.4868238557558946
+        },
+        {
+          "epoch": 2,
+          "training_cross_entropy": 0.7044135567214754,
+          "development_cross_entropy": 0.6935102939605713,
+          "development_accuracy": 0.4826629680998613
+        },
+        {
+          "epoch": 3,
+          "training_cross_entropy": 0.6991437175207668,
+          "development_cross_entropy": 0.6935032606124878,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 4,
+          "training_cross_entropy": 0.6977838420205646,
+          "development_cross_entropy": 0.6927717924118042,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 5,
+          "training_cross_entropy": 0.6970848321914673,
+          "development_cross_entropy": 0.6926654577255249,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 6,
+          "training_cross_entropy": 0.696393834385607,
+          "development_cross_entropy": 0.6937084794044495,
+          "development_accuracy": 0.4868238557558946
+        },
+        {
+          "epoch": 7,
+          "training_cross_entropy": 0.696617552306917,
+          "development_cross_entropy": 0.6933978199958801,
+          "development_accuracy": 0.4868238557558946
+        },
+        {
+          "epoch": 8,
+          "training_cross_entropy": 0.6932587462994787,
+          "development_cross_entropy": 0.6929779052734375,
+          "development_accuracy": 0.5117891816920943
+        },
+        {
+          "epoch": 9,
+          "training_cross_entropy": 0.6949995319048564,
+          "development_cross_entropy": 0.6932069063186646,
+          "development_accuracy": 0.47018030513176146
+        },
+        {
+          "epoch": 10,
+          "training_cross_entropy": 0.6953003744284312,
+          "development_cross_entropy": 0.6927895545959473,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 11,
+          "training_cross_entropy": 0.6941310427255101,
+          "development_cross_entropy": 0.6964911222457886,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 12,
+          "training_cross_entropy": 0.6939660241206487,
+          "development_cross_entropy": 0.6928642392158508,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 13,
+          "training_cross_entropy": 0.6955149090952344,
+          "development_cross_entropy": 0.6938385963439941,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 14,
+          "training_cross_entropy": 0.6947545491986804,
+          "development_cross_entropy": 0.6928426623344421,
+          "development_accuracy": 0.5131761442441054
+        },
+        {
+          "epoch": 15,
+          "training_cross_entropy": 0.69260895980729,
+          "development_cross_entropy": 0.693264901638031,
+          "development_accuracy": 0.5131761442441054
+        }
+      ],
+      "best_epoch": 5,
+      "cross_entropy": 0.6926654577255249,
+      "accuracy": 0.5131761442441054,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": [
+        [
+          370,
+          0
+        ],
+        [
+          351,
+          0
+        ]
+      ],
+      "parameters": 21634,
+      "wall_seconds": 648.650979082915,
+      "peak_tree_rss_bytes": 728285184,
+      "early_stopped": true,
+      "checkpoint_sha256": "3f0df062c7aa56d367b495c9e875a8294ccd9871a3ab12337a84565daba18234",
+      "checkpoint": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/checkpoint-ea20a3ec897a49b6b934f433d4cbc850.keras"
+    }
+  ],
+  "development_candidate": "M",
+  "candidate_is_final_test_freeze": false,
+  "evidence_sha256": {
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/config.json": "b2b6f24c23ce53d0d6b7419d7d0eca05f087071b5073c5b76e606631d4be8864",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/state.json": "884d1bb8418cdbec6a8c3057238f3af2c496287e12847e9abedb460ad8934911",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/result.json": "5d5ad238172f36dfb76f9dd9e8bd19694d037d9c72119c5b469aab3c2d02c1f4",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/selection-freeze.json": "7f2a57803bc6b49f3c47708a5264d5f5948c6d6c218e05b7d4589ae036941d26",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/M/development-predictions.npz": "f35d3ec85b58c1cbdf6661ef31acf98b3d3b341e3db81db08ce758c5e42c47be",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/config.json": "fd7ef59d2b1599a505398dde89e0688ed53dd3df8d23bc7093a5e9de40002375",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/state.json": "ee62f04307999f99a8ced8b89574817daf4f4dce2ba0ad4e3f884452005269c0",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/result.json": "64824c125770d9bcc42ca8351840b1ebc9df3f92dbb469710bb8441a35a2b560",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/selection-freeze.json": "281e6fd136cb297a67fa410a49fc6ba2d3b1442642615513cbc60831501b3a87",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/P/development-predictions.npz": "8f4dfea698ea9c19e9840f4c10c157988079e5000343b72f8ab748673efc5175",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/config.json": "e3cd20d364c7d13f0e67d3274c6e92c6edefad34e614bd9d76631bcf6f32c3bc",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/state.json": "959c100163362d97d6eaae650073c9efc47088dee995b800d9dc52a1be65c0c1",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/result.json": "e80b5790096aa3aa9bc79380c87c5a7c6d14409054e0d8461932749633ee87ec",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/selection-freeze.json": "447cb60fedb25a69a2501eb4624e38c2d1a8134da3b901ed494d4b449cf60392",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/A/development-predictions.npz": "19ba2f3f38dba25858eda0b1f4136bce9b400150d92bd06838308b6982cc7eac",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/config.json": "e56211a394b52230549d3b5398c7f2157d5ebd3d7cb3df52f4fb455eed07b413",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/state.json": "da8a00af28e9dfac95ccbbffe41f5a6776a0a86918c42ec89532a5657284a9b8",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/result.json": "ff8601bac6e5b4b1b01c2e928304d6face9f85e7b08117626c449d29a202fb3a",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/selection-freeze.json": "4969cdaa2518ca1c840b4c0d007d539ba605e54443dd1d58f31a6206e5d3afca",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-study-20261015/AP/development-predictions.npz": "59a99fcc48f61327c17747e95aacc891f2a44b4a6599392cea86bc2ed6eff3c1"
+  },
+  "figure_sha256": {
+    "learning-curves.png": "abcce5d802529ad4de70890c0683609a3ac19afe51f40f1edf01142ebcb004b0",
+    "learning-curves.svg": "f9286898b0d76bb53a29f386ad467dc72c560f80499fa193d39e62ffcd5a7af9"
+  },
+  "shareable_figure_sha256": {
+    "forda-study-learning-curves-20261015.svg": "f9286898b0d76bb53a29f386ad467dc72c560f80499fa193d39e62ffcd5a7af9",
+    "forda-study-learning-curves-20261015.png": "abcce5d802529ad4de70890c0683609a3ac19afe51f40f1edf01142ebcb004b0"
+  }
+}
