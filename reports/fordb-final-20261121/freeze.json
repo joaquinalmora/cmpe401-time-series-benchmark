@@ -1,0 +1,60 @@
+{
+ "tool": "sealedbench",
+ "version": "0.3.0",
+ "created": "2026-11-21T23:12:29.569735+00:00",
+ "dataset": {
+  "name": "FordB",
+  "format": "ucr-text",
+  "registered": "2026-11-21T23:12:16.684353+00:00",
+  "train": {
+   "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/external-panel-20261018/FordB_TRAIN.tsv",
+   "sha256": "365aa641ee4ae93b9a37dd75217d51aaf28107d99c4540e7dae102d02da5da0c",
+   "count": 3636,
+   "length": 500,
+   "classes": [
+    "-1",
+    "1"
+   ]
+  },
+  "test": {
+   "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/external-panel-20261018/FordB_TEST.tsv",
+   "sha256": "3c025c25e0097acb91dc4279eeae574107d08ac3930dd8ec2c3d306311b282e2"
+  }
+ },
+ "selected": {
+  "name": "MiniRocket-seed-401",
+  "artifact": {
+   "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/external-panel-main-continuation-20261020/fits/401-FordB-MiniRocket/fit/model.joblib",
+   "sha256": "6d68cccdc6e09c97091a849de92c2325d5bb52b67df2b89f14cc719358a7b1fc",
+   "model": "MiniRocket",
+   "seed": 401,
+   "classes": [
+    "-1",
+    "1"
+   ],
+   "length": 500,
+   "package_versions": {
+    "cloudpickle": "3.1.2",
+    "joblib": "1.6.0",
+    "llvmlite": "0.50.0",
+    "narwhals": "2.27.1",
+    "numba": "0.68.0",
+    "numpy": "2.5.3",
+    "packaging": "26.3",
+    "pandas": "3.0.6",
+    "python-dateutil": "2.9.0.post0",
+    "scikit-base": "1.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "six": "1.17.0",
+    "sktime": "1.2.0",
+    "threadpoolctl": "3.6.0"
+   },
+   "python": "3.12.16",
+   "adapter_sha256": "4ec5a7051a8bc51997da8a732bec1cff10abc425720fc2d5e1fce874340a2234",
+   "fit_record_sha256": "e387c241e3ebd2c25ea19e42b9736f22f31560be6f1e0fe911c30dd3d62bfaaf"
+  }
+ },
+ "final_fit": "saved_panel",
+ "development_replayed": 728
+}

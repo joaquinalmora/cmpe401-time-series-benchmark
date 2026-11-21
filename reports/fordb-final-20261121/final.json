@@ -1,0 +1,37 @@
+{
+ "tool": "sealedbench",
+ "version": "0.3.0",
+ "created": "2026-11-21T23:12:30.936069+00:00",
+ "dataset": "FordB",
+ "test_sha256": "3c025c25e0097acb91dc4279eeae574107d08ac3930dd8ec2c3d306311b282e2",
+ "freeze_sha256": "1b40fef6b584f438d52c3b33219cd007c3179cc373a02e29410b77b0d25fc6c2",
+ "candidate": "MiniRocket-seed-401",
+ "final_fit": "saved_panel",
+ "fit_rows": 0,
+ "fit_seconds": 0.0,
+ "predict_seconds": 0.39963962500041816,
+ "peak_rss_bytes": 288636928,
+ "wilson_95": [
+  0.7930906848151794,
+  0.8458544000831886
+ ],
+ "correct": 665,
+ "count": 810,
+ "accuracy": 0.8209876543209876,
+ "balanced_accuracy": 0.8210799407349596,
+ "confusion": [
+  [
+   333,
+   68
+  ],
+  [
+   77,
+   332
+  ]
+ ],
+ "class_recall": [
+  0.830423940149626,
+  0.8117359413202934
+ ],
+ "artifact_sha256": "6d68cccdc6e09c97091a849de92c2325d5bb52b67df2b89f14cc719358a7b1fc"
+}

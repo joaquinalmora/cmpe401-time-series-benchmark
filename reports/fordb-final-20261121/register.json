@@ -1,0 +1,19 @@
+{
+ "name": "FordB",
+ "format": "ucr-text",
+ "registered": "2026-11-21T23:12:16.684353+00:00",
+ "train": {
+  "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/external-panel-20261018/FordB_TRAIN.tsv",
+  "sha256": "365aa641ee4ae93b9a37dd75217d51aaf28107d99c4540e7dae102d02da5da0c",
+  "count": 3636,
+  "length": 500,
+  "classes": [
+   "-1",
+   "1"
+  ]
+ },
+ "test": {
+  "path": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/data/external-panel-20261018/FordB_TEST.tsv",
+  "sha256": "3c025c25e0097acb91dc4279eeae574107d08ac3930dd8ec2c3d306311b282e2"
+ }
+}

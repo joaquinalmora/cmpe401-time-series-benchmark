@@ -1,0 +1,9 @@
+{
+ "status": "scored",
+ "created": "2026-11-21T23:12:29.648784+00:00",
+ "dataset": "FordB",
+ "freeze_sha256": "1b40fef6b584f438d52c3b33219cd007c3179cc373a02e29410b77b0d25fc6c2",
+ "output": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/fordb-final-20261121/final",
+ "scored": "2026-11-21T23:12:30.936309+00:00",
+ "final_sha256": "d2d72e90822620cbb592663bc4ed5afb48494b9b9726d4b9f1654009e426e250"
+}

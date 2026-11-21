@@ -40,7 +40,7 @@ The expected receipt has `passed: true`, source feature shape `[2, 1]` with diff
 
 ## Findings
 
-The [27-fit external development panel](reports/external-panel-main-recovered-20261020/interpretation.md) is complete and independently audited: FordB/Wafer/ECG200 × M/MiniRocket/FCN × three seeds. MiniRocket passed the prespecified descriptive accuracy/cost screen; FCN won Wafer and ECG200 is small/seed-sensitive. This does not establish universal superiority, equivalence or SOTA. FordB/Wafer/ECG200 TEST remains archived and unread.
+The [27-fit external development panel](reports/external-panel-main-recovered-20261020/interpretation.md) is complete and independently audited: FordB/Wafer/ECG200 × M/MiniRocket/FCN × three seeds. MiniRocket passed the prespecified descriptive accuracy/cost screen; FCN won Wafer and ECG200 is small/seed-sensitive. This does not establish universal superiority, equivalence or SOTA. Wafer and ECG200 TEST remain archived and unread. **FordB TEST was then used once (November 21):** the MiniRocket fit selected on development data scored 82.1% (Wilson 95%: 79.3–84.6%) against 95.9% on development. [FordB final](reports/fordb-final-20261121/summary.md)
 
 [Three-seed FordA references](reports/forda-references-20261015/summary.md) and the [negative AP learning-rate follow-up](reports/forda-ap-lr-20261015/summary.md) are complete; no further AP fit is implied. The [2025 weather transfer](reports/weather-transfer-2025-20261015/interpretation.md) found C1−ridge MAE −0.04965°C with a 14-day 95% interval crossing zero. FordA TEST, historical weather finals and 2025 have been assessed and are closed to retuning/repeat scoring; 2026 weather is reserved for the [proposed full-year comparison](docs/weather-2026-transfer.md).
 
