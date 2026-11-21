@@ -1,5 +1,7 @@
 # Time-series assignment readiness
 
+In the shared course workspace, use the [submission to-do](../../HANDOFF.md#submission-to-do) for open actions, owners and deadlines. This checklist records the evidence for this project.
+
 The brief requires both supplied examples, at least three meaningful changes to one, a benchmark summary and reflection. Lecture recap page 12 requires a complete documented GitHub repository with source, trained models **or reproduction instructions**, experimental results and a comprehensive README. A separate paper/video requirement was not found for these two instructor-defined projects. Both are required, worth 30% combined and due December 13.
 
 | Requirement | Evidence | State |
@@ -33,7 +35,7 @@ Phase2 improves the evidence; it does not establish SOTA. The official FordA TES
 Remaining human steps:
 
 - [ ] Review conclusions/reflection/authorship and the explicit single-seed, reproduction and evaluation limitations.
-- [ ] Choose repository destination/visibility, review source/artifact file list, and separately authorize publication.
+- [ ] Review the files for grading, package the selected local changes in the course repository and verify grader access.
 - [ ] Submit both instructor-defined projects through the course's GitHub/Canvas workflow by December13 and verify links.
 
 No full clean-clone retraining has been claimed. Local `outputs/` links are inspection evidence on this machine, not uploaded assets. Source/report files remain uncommitted; no GitHub publication or Canvas submission has occurred.

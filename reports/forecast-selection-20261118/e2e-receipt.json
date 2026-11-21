@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checks": [
+    "known history-dependent choice reversal",
+    "same deployment inputs and target",
+    "exact ties prefer persistence",
+    "missing edition refused",
+    "unavailable previous third refused"
+  ]
+}

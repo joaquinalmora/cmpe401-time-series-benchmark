@@ -1,0 +1,90 @@
+{
+  "schema": "sealedbench.forecast-audit.v1",
+  "inputs": {
+    "series_file": "observations.csv",
+    "series_sha256": "ad461b77e42f336c626c8965515112eaa3372b446a442ee164b5edb3f99fbb09",
+    "pipeline_file": "adapters.py",
+    "function": "full_mean",
+    "pipeline_sha256": "1ee0c9932973fb47e97a41f8bb37b2d6e523d1ee835d99fa967d656bbc632848"
+  },
+  "horizon": 1,
+  "unit": "hour",
+  "atol": 1e-09,
+  "rtol": 1e-09,
+  "repeats_per_view": 2,
+  "archive_rows": 9,
+  "origins": [
+    {
+      "origin": 2,
+      "target_time": 3,
+      "available_rows": 4,
+      "unavailable_rows": 5,
+      "hidden_by_kind": {
+        "future_observation": 3,
+        "late_release": 1,
+        "late_revision": 1
+      },
+      "full": 27.428571428571427,
+      "as_of": 12.0,
+      "future_observation": 10.714285714285714,
+      "late_release": 27.428571428571427,
+      "late_revision": -1.0,
+      "changed_interventions": [
+        "as_of",
+        "future_observation",
+        "late_revision"
+      ],
+      "errors": {},
+      "status": "changed"
+    },
+    {
+      "origin": 3,
+      "target_time": 4,
+      "available_rows": 5,
+      "unavailable_rows": 4,
+      "hidden_by_kind": {
+        "future_observation": 2,
+        "late_release": 1,
+        "late_revision": 1
+      },
+      "full": 27.428571428571427,
+      "as_of": 12.75,
+      "future_observation": 15.142857142857142,
+      "late_release": 27.428571428571427,
+      "late_revision": -1.0,
+      "changed_interventions": [
+        "as_of",
+        "future_observation",
+        "late_revision"
+      ],
+      "errors": {},
+      "status": "changed"
+    },
+    {
+      "origin": 4,
+      "target_time": 5,
+      "available_rows": 7,
+      "unavailable_rows": 2,
+      "hidden_by_kind": {
+        "future_observation": 1,
+        "late_release": 0,
+        "late_revision": 1
+      },
+      "full": 27.428571428571427,
+      "as_of": 14.2,
+      "future_observation": 21.0,
+      "late_revision": -1.0,
+      "changed_interventions": [
+        "as_of",
+        "future_observation",
+        "late_revision"
+      ],
+      "errors": {},
+      "status": "changed"
+    }
+  ],
+  "status": "changed",
+  "first_affected_origin": 2,
+  "inconclusive_origins": [],
+  "unexercised_origins": []
+}

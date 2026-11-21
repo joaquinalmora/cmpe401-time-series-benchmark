@@ -1,2 +1,2 @@
-"""Leakage-resistant time-series classification benchmarking."""
-__version__ = '0.1.0'
+"""Leakage-resistant time-series benchmarking and forecast audits."""
+__version__ = '0.3.0'

@@ -49,8 +49,12 @@ def peak_rss_bytes():
 
 def main():
     job = json.loads(sys.stdin.read())
-    if job['mode'] == 'development':
+    if job['mode'] in ('development', 'panel_replay'):
         seal(job['test_path'])
+    if job['mode'] in ('panel_replay', 'panel_final'):
+        from .panel import evaluate
+        print(json.dumps(evaluate(job)))
+        return
     import numpy as np
     from .core import load_ucr, development_split
     from .models import build

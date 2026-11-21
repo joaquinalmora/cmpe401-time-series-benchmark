@@ -12,6 +12,40 @@ This ablation changes only that pooling argument to `channels_first`. Although t
 
 The actual inference regression uses two distinct exactly zero-mean signals. Original pooling produces identical one-wide features; corrected pooling produces 500-wide features differing by 2.0. [Feature receipt](../reports/forda-pooling-features-20261015.json).
 
+## Reproduce the mechanism with two signals
+
+The synthetic check isolates feature preservation before the classification head. Each input contains 250 values of +1 and 250 values of −1. Their ordering differs.
+
+```text
+Time index       0                  249 250                  499
+Signal A         +1 +1 +1 ········· +1  −1 −1 −1 ········· −1
+Signal B         +1 −1 +1 −1 ··························· +1 −1
+Mean             A = 0                  B = 0
+
+Actual input batch                          (2, 500, 1)
+                                                   │
+Singleton-channel normalized residual blocks      │
+preserve each input sequence plus constants         │
+                              ┌────────────────────┴───────────────────┐
+                              ▼                                        ▼
+Pooling axis                  time (500 steps)                         channel (1 value)
+data_format                   channels_last                            channels_first
+Feature batch                 (2, 1)                                   (2, 500)
+Maximum A/B difference        0.0                                      2.0
+```
+
+The differences above come from actual inference through the two models built by the existing [regression](../tests/e2e_forda_pooling_features.py), with seed 401 and dropout disabled for inference. The diagram's intermediate sequence-plus-constants description follows singleton-channel normalization and the residual additions. Learned normalization offsets can change the common pooled value while preserving the collapse for equal-mean inputs.
+
+With the locked project environment installed, run from the project root. This check reads the pinned notebook, constructs the models and uses the two synthetic inputs.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tests/e2e_forda_pooling_features.py
+```
+
+Expected JSON includes `passed: true`, `checks.source.feature_shape: [2, 1]`, `checks.corrected.feature_shape: [2, 500]`, and maximum between-sequence differences `0.0` and `2.0`. The [October 15 receipt](../reports/forda-pooling-features-20261015.json) retains those values and source hashes.
+
+The separate [M/P/A/AP comparison](forda-attention-study.md) selected the MLP M, whose frozen final assessment was **86.0606% accuracy (1,136/1,320)**. The pooling-only ablation's latest complete epoch reached **75.4508% development accuracy** and its run remains partial. These results belong to different experiments and evaluation splits. The synthetic feature check establishes the pooling mechanism; the M/P/A/AP study measures the separately defined model alternatives.
+
 Source: [official Keras example](https://keras.io/examples/timeseries/timeseries_classification_transformer/), pinned revision `09fead820fa3aa993a6b49e62f97030a0452ae81`. Exact fetched source bytes and hashes remain in `reports/forda-pooling-investigation-20261015/`; original prepared notebooks and `notebooks/sources.json` are unchanged.
 
 ## Training protocol

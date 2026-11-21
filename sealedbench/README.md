@@ -47,3 +47,55 @@ PYTHONDONTWRITEBYTECODE=1 python -B tests/e2e_sealedbench.py --output /tmp/seale
 ```
 
 On the real FordA data, a TRAIN-only development run of the three built-in references took about 1.2 s. The selected 1-NN scored 66.6% on the 721-series development split, and `final` refused because FordA TEST was already used on October 15. These are development numbers for the reference models, not a new FordA result. See [the report](../reports/sealedbench-20261027/summary.md).
+
+## Score a previously fitted panel model
+
+The external-panel runner saves a selected Keras checkpoint for M or FCN and a fitted transform, scaler and ridge classifier for MiniRocket. For one prospectively chosen model and seed, `freeze-panel` checks the original training identity, numeric class order, input width, checkpoint digest and recorded development predictions. The final worker loads those same weights and records zero new fit rows. Its existing per-TEST ledger still applies. This path imports one already selected fit. A comparison of several models on the same reserved set needs its own reviewed paired protocol.
+
+Use a trusted local fit directory and a SHA-256 digest taken from its verified inventory. A joblib checkpoint contains executable Python objects. Use the original model's numerical environment on both commands, with this version of sealedbench installed. The freeze binds the adapter source and runtime versions. Registering a dataset hashes the TEST file. Only use these commands with a dataset already approved for final assessment.
+
+```sh
+sealedbench freeze-panel --dataset toy.json --fit path/to/fit \
+  --artifact-sha256 "$CHECKPOINT_SHA256" --output frozen-model
+sealedbench final --freeze frozen-model --ledger ledger --output final-model
+```
+
+For synthetic verification from the time-series repository, run one example per environment. Each creates its own model and data. The tests compare reloaded predictions with the fixture, refuse changed evidence or checkpoint bytes, and confirm a successful final consumes exactly one claim.
+
+```sh
+.venv/bin/python -B sealedbench/tests/e2e_panel_artifact.py --model M --output /tmp/sealed-panel-keras-new
+.venv-minirocket/bin/python -B sealedbench/tests/e2e_panel_artifact.py --model MiniRocket --output /tmp/sealed-panel-rocket-new
+```
+
+[Recorded synthetic results](../reports/sealed-panel-artifacts-20261117/summary.md)
+
+## Audit a forecasting pipeline for look-ahead
+
+At hour 2, a demand reading of 12 was public. It was corrected to 99 at hour 5. Can an hour-2 forecast change because of that correction? `audit-forecast` replays a user-supplied pipeline on a full archive and on the subset of rows available at each forecast origin. It then changes one class of unavailable values at a time to localize any dependence. The setup combines rolling forecast origins with publication timestamps of the kind used for economic-data revisions. [Rolling-origin evaluation](https://otexts.com/fpp3/tscv.html) · [FRED and ALFRED real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html)
+
+Run from this directory after installing the package. The example intentionally produces exit code 1 and writes a report.
+
+```bash
+sealedbench audit-forecast \
+  --series examples/forecast/observations.csv \
+  --pipeline examples/forecast/adapters.py:latest_revision \
+  --origins 2 3 4 --horizon 1 --unit hour --output revision.json
+```
+
+The CSV columns are `series,event_time,available_at,value`. Express both timestamps, origins and horizon as integer ticks on the same clock. Give each revision its own release time. Rows published exactly at the origin are available, including schedules for future events. For a feed with end-of-day publication, encode the actual publication tick. If the source overwrites releases in place, reconstruct its revision history before interpreting the audit.
+
+The trusted adapter is a Python function `forecast(rows, origin, horizon)` returning one finite scalar forecast for `origin + horizon`. Rows are dictionaries ordered by release time, series and event time. Include every transformation and fit you want to test inside the adapter. If the production code collapses successive revisions to the latest known vintage, reproduce that choice in the adapter. Dependencies must be installed in the Python environment running the CLI. The adapter runs as ordinary local code.
+
+Each origin's JSON record includes the full-archive forecast, the forecast with all unavailable rows removed (`as_of`), and forecasts obtained after changing only one group of unavailable values. Future events comprise the first group. For current and historical events, an unpublished initial reading is a late release and subsequent unpublished readings are late revisions. Values within each group are replaced with opposite-sign probes. The two prefix views also detect dependencies on row existence or count.
+
+- Exit 0 means every exercised comparison agreed within the specified absolute and relative tolerances. Defaults are both `1e-9`.
+- Exit 1 means at least one stable forecast changed. Inspect the first affected origin and the individual interventions to identify the input dependency.
+- Exit 2 indicates incomplete evidence, an adapter error, invalid input or an existing output file. Each comparison runs twice in fresh Python processes with a fixed standard-library random seed. Seed other libraries inside the adapter. A timeout, domain error on a probe or disagreement between replays is reported in the JSON. An origin with no unavailable rows supplies no evidence of invariance.
+
+Sampling a few origins and probes can miss dependencies that cancel out or do not affect those particular forecasts. A pretrained artifact or precomputed feature can already contain information from the future. Replays cannot diagnose that information without its underlying inputs and fit or construction step. Source publication timestamps and revisions must reflect what the forecasting system actually received. Use `--atol` and `--rtol` in line with the model's numerical precision.
+
+```bash
+python tests/e2e_forecast_audit.py --output /tmp/forecast-audit-example
+```
+
+The E2E produces JSON forecasts and a receipt using a nine-row synthetic archive. Four adapters use unavailable information, while the historical mean and preannounced schedule are causal controls.

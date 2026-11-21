@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "checks": [
+    "advance-known future covariate retained at actual forecast target",
+    "full-sample mean uses unavailable observations",
+    "isolated late-revision dependency with archived and available forecasts",
+    "causal history passes",
+    "centered window flagged",
+    "late release stops triggering on publication",
+    "unstable pipeline inconclusive",
+    "unavailable required input inconclusive",
+    "previous report preserved",
+    "all information released at origin yields insufficient evidence"
+  ]
+}

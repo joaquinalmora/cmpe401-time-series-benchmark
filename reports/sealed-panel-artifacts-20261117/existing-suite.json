@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": [
+    "registration binds TRAIN/TEST bytes; TEST is hashed, never parsed",
+    "deterministic stratified TRAIN-only split keeps duplicates together; candidates scored with cost",
+    "development refuses TEST access directly, by symlink and by hard link, and refuses network use",
+    "freeze applies the declared rule and tie order and refuses an edited development record",
+    "one final per TEST set: verified before claiming, Wilson interval exact, repeat refused",
+    "a candidate that fails in development is recorded and cannot be selected",
+    "a crash during final still consumes the TEST claim; retry refused",
+    "historical closures registered with close are enforced like harness finals",
+    "paired exact McNemar test matches the binomial computation",
+    "inputs unchanged; existing outputs are never overwritten"
+  ],
+  "synthetic_data": true,
+  "python": "3.12.16",
+  "command": [
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/.venv/bin/python",
+    "-B",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/sealedbench/tests/e2e_sealedbench.py",
+    "--output",
+    "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/sealedbench-0.2.0-20261117"
+  ]
+}

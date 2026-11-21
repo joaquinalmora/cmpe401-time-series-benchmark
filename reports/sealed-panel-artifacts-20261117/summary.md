@@ -1,0 +1,7 @@
+# Saved-model verification
+
+On synthetic two-class series, both the saved Keras M checkpoint and the fitted MiniRocket transform/scaler/ridge bundle reproduced the six development predictions and all eight independent fixture predictions. Both final workers reported zero rows fitted. A mismatched original package version and deliberately incorrect development predictions both failed before freezing. The test also supplied an invalid ambient Keras backend to verify that the panel worker explicitly selects the original TensorFlow backend. Changing the checkpoint after freezing failed before the TEST claim. After successful scoring, a repeat was refused. No official dataset was registered or scored. [Keras receipt](keras.json) · [MiniRocket receipt](minirocket.json) · [Repeatable E2E](../../sealedbench/tests/e2e_panel_artifact.py)
+
+The fixtures exercise the real serializers and prediction backends. The Keras fixture uses the M architecture interface. FCN shares the same checkpoint loader with its original batch size and has no separate FCN fixture in this run. The MiniRocket test used the installed pinned project packages with a temporary Python 3.12.16 venv, because the historical venv's interpreter link is broken. These results cover the synthetic fixtures only.
+
+The 0.2.0 wheel built offline from a source copy, installed in a fresh virtual environment and exposed the new command via its console entry point. The original synthetic harness passed all ten process-test groups. [Existing suite receipt](existing-suite.json)

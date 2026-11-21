@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sealedbench"
-version = "0.1.0"
-description = "Time-series classification benchmarking that keeps TEST sealed until one recorded final"
+dynamic = ["version"]
+description = "Time-series classification benchmarking and as-of forecast audits"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26"]
 
@@ -14,3 +14,6 @@ sealedbench = "sealedbench.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sealedbench.__version__"}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "model": "MiniRocket",
+  "fit_rows_during_final": 0,
+  "development_replayed": 6,
+  "final_rows": 8,
+  "predictions": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+  ],
+  "checks": [
+    "original runtime mismatch refused",
+    "mismatched development replay refused",
+    "changed artifact refused before claim",
+    "saved predictions reproduced",
+    "repeat final refused"
+  ]
+}

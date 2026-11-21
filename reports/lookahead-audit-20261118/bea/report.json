@@ -1,0 +1,60 @@
+{
+  "schema": "sealedbench.forecast-audit.v1",
+  "inputs": {
+    "series_file": "gdp.csv",
+    "series_sha256": "f124000415f147631566a5ae74d7021032a12169e09c43779c9693d97665bd66",
+    "pipeline_file": "persistence.py",
+    "function": "forecast",
+    "pipeline_sha256": "b4c94b7b91d0c7addda48274ac8ea10377390a8c9e2d4b4c5424c4a388e5599b"
+  },
+  "horizon": 1,
+  "unit": "day",
+  "atol": 1e-09,
+  "rtol": 1e-09,
+  "repeats_per_view": 2,
+  "archive_rows": 3,
+  "origins": [
+    {
+      "origin": 26,
+      "target_time": 27,
+      "available_rows": 1,
+      "unavailable_rows": 2,
+      "hidden_by_kind": {
+        "future_observation": 0,
+        "late_release": 0,
+        "late_revision": 2
+      },
+      "full": 1.4,
+      "as_of": 1.6,
+      "late_revision": -2.4,
+      "changed_interventions": [
+        "as_of",
+        "late_revision"
+      ],
+      "errors": {},
+      "status": "changed"
+    },
+    {
+      "origin": 89,
+      "target_time": 90,
+      "available_rows": 3,
+      "unavailable_rows": 0,
+      "hidden_by_kind": {
+        "future_observation": 0,
+        "late_release": 0,
+        "late_revision": 0
+      },
+      "full": 1.4,
+      "as_of": 1.4,
+      "changed_interventions": [],
+      "errors": {},
+      "status": "unexercised"
+    }
+  ],
+  "status": "changed",
+  "first_affected_origin": 26,
+  "inconclusive_origins": [],
+  "unexercised_origins": [
+    89
+  ]
+}

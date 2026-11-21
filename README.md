@@ -2,11 +2,47 @@
 
 FordA sensor classification and Jena weather forecasting from the supplied Keras examples, with controlled weather changes, architecture diagnosis and stronger temporal references. Both adapted supplied-model runs and the required experimental cycle are complete. For continuation and execution boundaries, start with [the course handoff](../HANDOFF.md); [the checklist](docs/submission-checklist.md) tracks deliverables.
 
+## Could the forecaster have known that number yet?
+
+`sealedbench audit-forecast` replays a forecast using only observations published by its issue time. It then tests which kinds of unavailable values change the prediction. In a replay using three published U.S. GDP estimates, an April 26 persistence forecast used 1.6% with the data available that day and 1.4% with hindsight. Across three issue times, the audit detected each of four deliberately leaky adapters and left both causal controls clear. [GDP case study and source releases](reports/lookahead-audit-20261118/bea/README.md) · [Synthetic controls and reproduction](reports/lookahead-audit-20261118/README.md) · [Use the CLI with a forecasting adapter](sealedbench/README.md#audit-a-forecasting-pipeline-for-look-ahead)
+
+Across 24 BEA releases spanning 2022–2024, later revisions improved apparent historical MAE by 0.040 percentage points for persistence and 0.070 for a two-quarter mean over 10 forecasts. Both backtests selected persistence at all seven eligible model-selection dates, giving the same deployed MAE of 1.257 points. [Release ledger, rolling decisions and replay CLI](reports/forecast-selection-20261118/README.md)
+
+## Why did the Transformer predict one class 721 times?
+
+The adapted FordA reproduction predicted class 0 for every development example. A synthetic inference check exposed the representation collapse behind that result. Two different signals, each with 500 values and mean zero, become identical after the supplied model's pooling.
+
+```text
+                         Two synthetic inputs, shape (2, 500, 1)
+                         A = 250 × (+1), then 250 × (−1)
+                         B = (+1, −1) repeated 250 times
+                                           │
+                         Singleton-channel normalization
+                         leaves each sequence plus constants
+                                           │
+                         ┌─────────────────┴─────────────────┐
+                         ▼                                   ▼
+                Average 500 time steps              Average the one channel
+                supplied pooling                     pooling ablation
+                         │                                   │
+                         ▼                                   ▼
+                Features (2, 1)                      Features (2, 500)
+                A and B identical                   Maximum A/B difference 2.0
+```
+
+Reproduce this inference-only check from the project root with the [locked environment](#environment-and-reproduction) installed. It constructs both models from the pinned notebook and supplies only the two synthetic signals.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tests/e2e_forda_pooling_features.py
+```
+
+The expected receipt has `passed: true`, source feature shape `[2, 1]` with difference `0.0`, and ablation shape `[2, 500]` with difference `2.0`. The separate M/P/A/AP experiment selected an MLP that achieved **86.1% FordA TEST accuracy**. The pooling-only ablation remains partial at 75.45% development accuracy; retaining temporal values alone leaves the singleton-channel normalization in place. [Mechanism, experiment boundaries and evidence](docs/forda-pooling-ablation.md) · [Retained synthetic receipt](reports/forda-pooling-features-20261015.json) · [Separate MLP final assessment](reports/forda-final-2026-10-15.md).
+
 ## Findings
 
 The [27-fit external development panel](reports/external-panel-main-recovered-20261020/interpretation.md) is complete and independently audited: FordB/Wafer/ECG200 × M/MiniRocket/FCN × three seeds. MiniRocket passed the prespecified descriptive accuracy/cost screen; FCN won Wafer and ECG200 is small/seed-sensitive. This does not establish universal superiority, equivalence or SOTA. FordB/Wafer/ECG200 TEST remains archived and unread.
 
-[Three-seed FordA references](reports/forda-references-20261015/summary.md) and the [negative AP learning-rate follow-up](reports/forda-ap-lr-20261015/summary.md) are complete; no further AP fit is implied. The [2025 weather transfer](reports/weather-transfer-2025-20261015/interpretation.md) found C1−ridge MAE −0.04965°C with a 14-day 95% interval crossing zero. FordA TEST, historical weather finals and 2025 have been assessed and are closed to retuning/repeat scoring; 2026 weather is reserved.
+[Three-seed FordA references](reports/forda-references-20261015/summary.md) and the [negative AP learning-rate follow-up](reports/forda-ap-lr-20261015/summary.md) are complete; no further AP fit is implied. The [2025 weather transfer](reports/weather-transfer-2025-20261015/interpretation.md) found C1−ridge MAE −0.04965°C with a 14-day 95% interval crossing zero. FordA TEST, historical weather finals and 2025 have been assessed and are closed to retuning/repeat scoring; 2026 weather is reserved for the [proposed full-year comparison](docs/weather-2026-transfer.md).
 
 Earlier benchmark outcomes:
 
@@ -27,6 +63,8 @@ C1 was selected from development data before final evaluation. Its final gain ov
 ## Reusable evaluation harness
 
 [`sealedbench`](sealedbench/README.md) packages this project's leakage rules as an installable tool. Development runs see a TRAIN-only split, while an audit hook refuses TEST access (including via symlinks and hard links) and network use. Selection follows a rule declared in advance. The ledger permits one final per TEST set, claimed before TEST is read; earlier closures such as FordA's are recorded too. [Verified report](reports/sealedbench-20261027/summary.md): 10 process groups, an offline wheel install, and a FordA TRAIN-only demonstration in which the closed TEST set was refused. No TEST set was scored and no historical runner changed.
+
+The [saved-model path](sealedbench/README.md#score-a-previously-fitted-panel-model) loads a preselected panel checkpoint, reproduces its recorded development predictions and scores without refitting. [Keras and MiniRocket verification](reports/sealed-panel-artifacts-20261117/summary.md) used synthetic data.
 
 ## Models, data and adaptations
 

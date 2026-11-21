@@ -8,11 +8,14 @@ import argparse
 from datetime import datetime, timezone
 import json
 import os
+import platform
 from pathlib import Path
 import subprocess
 import sys
 
 from . import __version__
+from . import panel
+from .forecast_audit import add_command as add_forecast_command, audit_forecast
 from .core import (classification_metrics, development_split, exact_mcnemar, file_sha256, json_sha256, load_ucr,
                    wilson_95)
 from .models import source_path
@@ -61,6 +64,12 @@ def run_worker(job):
     for key in ['OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS']:
         env.setdefault(key, '2')
     env['PYTHONDONTWRITEBYTECODE'] = '1'
+    if job['mode'] in ('panel_replay', 'panel_final'):
+        # Match run_external_panel.setup before the child imports numerical packages.
+        env.update(KERAS_BACKEND='tensorflow', CUDA_VISIBLE_DEVICES='-1', TF_DETERMINISTIC_OPS='1',
+                   TF_ENABLE_ONEDNN_OPTS='0', TF_NUM_INTRAOP_THREADS='2', TF_NUM_INTEROP_THREADS='2',
+                   OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2', MKL_NUM_THREADS='2',
+                   VECLIB_MAXIMUM_THREADS='2', NUMBA_NUM_THREADS='2')
     return subprocess.run([sys.executable, '-I', '-B', '-c', bootstrap], input=json.dumps(job), capture_output=True,
                           text=True, env=env)
 
@@ -141,6 +150,45 @@ def claim_path(ledger, test_sha):
     return Path(ledger) / (test_sha + '.json')
 
 
+def freeze_panel(args):
+    """Replay the recorded development predictions of an externally selected checkpoint."""
+    dataset = read(args.dataset)
+    fit = Path(args.fit).resolve()
+    record = read(fit / 'result.json')
+    train = dataset['train']
+    if (record['status'] != 'complete' or record['test_scored'] or record['dataset'] != dataset['name']
+            or record['train_sha256'] != train['sha256'] or record['input_shape'] != [train['length'], 1]
+            or record['classes'] != [float(c) for c in train['classes']]):
+        raise SystemExit('Fit record does not match this registered TRAIN dataset')
+    if file_sha256(train['path']) != train['sha256']:
+        raise SystemExit('TRAIN file changed after registration')
+    rows = record['development_ids']
+    if (not rows or len(set(rows)) != len(rows) or min(rows) < 0 or max(rows) >= train['count']
+            or len(rows) + record['train_count'] != train['count']):
+        raise SystemExit('Invalid panel development partition')
+    model = record['model']
+    path = fit / panel.FILENAMES[model]
+    artifact = dict(path=str(path), sha256=args.artifact_sha256, model=model, seed=record['seed'],
+                    classes=train['classes'], length=train['length'], package_versions=record['config']['versions'],
+                    python=platform.python_version(),
+                    adapter_sha256=file_sha256(panel.__file__), fit_record_sha256=file_sha256(fit / 'result.json'))
+    panel.check_identity(artifact)
+    proc = run_worker(dict(mode='panel_replay', artifact=artifact, evaluate_path=train['path'],
+                           test_path=dataset['test']['path'], development_ids=rows))
+    if proc.returncode:
+        raise SystemExit('Development replay failed: ' + proc.stderr)
+    predictions = json.loads(proc.stdout)['predicted']
+    if predictions != record['development_predictions']:
+        raise SystemExit('Saved model did not reproduce the recorded development predictions')
+    output = fresh(args.output)
+    selected = dict(name='%s-seed-%s' % (model, record['seed']), artifact=artifact)
+    frozen = dict(tool='sealedbench', version=__version__, created=now(), dataset=dataset, selected=selected,
+                  final_fit='saved_panel', development_replayed=len(rows))
+    digest = write(output / 'freeze.json', frozen)
+    write(output / 'receipt.json', dict(freeze_sha256=digest))
+    print(json.dumps(dict(status='frozen', selected=selected['name'], development_replayed=len(rows))))
+
+
 def create_claim(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -158,11 +206,21 @@ def final(args):
     frozen = read(directory / 'freeze.json')
     dataset, selected = frozen['dataset'], frozen['selected']
     verify_dataset(dataset)
-    base = frozen['candidate_base']
-    source = source_path(selected['model'], base)
-    if file_sha256(source) != selected['source_sha256']:
-        raise SystemExit('Candidate source changed after freeze: ' + str(source))
     freeze_sha = file_sha256(directory / 'freeze.json')
+    if (directory / 'receipt.json').exists() or frozen['final_fit'] == 'saved_panel':
+        if read(directory / 'receipt.json')['freeze_sha256'] != freeze_sha:
+            raise SystemExit('Freeze record differs from its receipt')
+    if frozen['final_fit'] == 'saved_panel':
+        panel.check_identity(selected['artifact'])
+        job = dict(mode='panel_final', artifact=selected['artifact'], evaluate_path=dataset['test']['path'])
+    else:
+        base = frozen['candidate_base']
+        source = source_path(selected['model'], base)
+        if file_sha256(source) != selected['source_sha256']:
+            raise SystemExit('Candidate source changed after freeze: ' + str(source))
+        job = dict(mode='final', train_path=dataset['train']['path'], test_path=dataset['test']['path'],
+                   split_seed=frozen['split_seed'], fit_rows=frozen['final_fit'], model=selected['model'],
+                   params=selected['params'], base=base)
     claim = claim_path(args.ledger, dataset['test']['sha256'])
     if claim.exists():  # friendly early refusal; create_claim's exclusive create is the real guard
         existing = read(claim)
@@ -171,9 +229,7 @@ def final(args):
     output = fresh(args.output)
     create_claim(claim, dict(status='claimed', created=now(), dataset=dataset['name'],
                              freeze_sha256=freeze_sha, output=str(output)))
-    proc = run_worker(dict(mode='final', train_path=dataset['train']['path'], test_path=dataset['test']['path'],
-                           split_seed=frozen['split_seed'], fit_rows=frozen['final_fit'], model=selected['model'],
-                           params=selected['params'], base=base))
+    proc = run_worker(job)
     (output / 'worker.log').write_text(proc.stderr)
     if proc.returncode:
         sys.stderr.write('Final failed after the TEST claim; the claim stands.\n' + proc.stderr)
@@ -187,6 +243,8 @@ def final(args):
                   final_fit=frozen['final_fit'], fit_rows=run['fit_rows'], fit_seconds=run['fit_seconds'],
                   predict_seconds=run['predict_seconds'], peak_rss_bytes=run['peak_rss_bytes'],
                   wilson_95=wilson_95(metrics['correct'], metrics['count'])) | metrics
+    if frozen['final_fit'] == 'saved_panel':
+        result['artifact_sha256'] = selected['artifact']['sha256']
     write(output / 'final.json', result)
     os.chmod(claim, 0o644)
     write(claim, read(claim) | dict(status='scored', scored=now(), final_sha256=file_sha256(output / 'final.json')),
@@ -232,11 +290,15 @@ def main():
     command = commands.add_parser('final', help='score the frozen candidate on TEST, once')
     for flag in ['--freeze', '--ledger', '--output']:
         command.add_argument(flag, required=True)
+    command = commands.add_parser('freeze-panel', help='verify and freeze one preselected saved panel model')
+    for flag in ['--dataset', '--fit', '--artifact-sha256', '--output']:
+        command.add_argument(flag, required=True)
     command = commands.add_parser('close', help='record a TEST set already used outside the harness')
     for flag in ['--ledger', '--test', '--reason']:
         command.add_argument(flag, required=True)
     command = commands.add_parser('compare', help='paired exact McNemar test of two finals')
     for flag in ['--a', '--b']:
         command.add_argument(flag, required=True)
+    add_forecast_command(commands)
     args = parser.parse_args()
-    globals()[args.command](args)
+    globals()[args.command.replace('-', '_')](args)
