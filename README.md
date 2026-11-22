@@ -2,6 +2,13 @@
 
 FordA sensor classification and Jena weather forecasting from the supplied Keras examples, with controlled weather changes, architecture diagnosis and stronger temporal references. Both adapted supplied-model runs and the required experimental cycle are complete. For continuation and execution boundaries, start with [the course handoff](../HANDOFF.md); [the checklist](docs/submission-checklist.md) tracks deliverables.
 
+## At a glance
+
+- **[sealedbench](sealedbench/README.md)**, an installable CLI (v0.3.0) that enforces test-set discipline: each TEST file is registered by hash, claimed in a ledger before any scoring, and scored once. A repeat is refused.
+- **Look-ahead audit for forecasts.** It replays a pipeline using only data published by each forecast's issue time and flags hidden dependence on later revisions or releases. It caught all four deliberately leaky pipelines, cleared both causal controls, and was applied to real U.S. GDP releases.
+- **Held-out results, each scored once:** 86.1% on FordA (MLP) and 82.1% on FordB (MiniRocket, chosen on development data under a reviewed protocol; 95.9% on development).
+- **Root cause found** for the supplied Transformer predicting one class on every example: its pooling makes different signals identical.
+
 ## Could the forecaster have known that number yet?
 
 `sealedbench audit-forecast` replays a forecast using only observations published by its issue time. It then tests which kinds of unavailable values change the prediction. In a replay using three published U.S. GDP estimates, an April 26 persistence forecast used 1.6% with the data available that day and 1.4% with hindsight. Across three issue times, the audit detected each of four deliberately leaky adapters and left both causal controls clear. [GDP case study and source releases](reports/lookahead-audit-20261118/bea/README.md) · [Synthetic controls and reproduction](reports/lookahead-audit-20261118/README.md) · [Use the CLI with a forecasting adapter](sealedbench/README.md#audit-a-forecasting-pipeline-for-look-ahead)
