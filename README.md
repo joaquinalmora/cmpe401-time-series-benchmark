@@ -10,7 +10,7 @@ FordA sensor classification and Jena weather forecasting from the supplied Keras
 | 2. At least three modifications to one baseline (LSTM) | [Three changes](reports/benchmark-reflection-2026-10-15.md#three-changes-and-what-they-teach) | Input length 120→72 (final MAE 2.137 °C vs 2.145 for the baseline), 64 LSTM units (2.167), learning rate 0.0003 (2.220). Persistence scores 4.517. |
 | 3. Benchmark-style summary | [Benchmark and reflection](reports/benchmark-reflection-2026-10-15.md) | Controlled weather benchmark, stronger references, FordA study (MLP 86.1% TEST) |
 | 4. Which model was easier to understand? | [Answer](reports/benchmark-reflection-2026-10-15.md#which-example-is-easier-to-understand-and-why) | The LSTM: its window, target and error in °C have direct physical meaning. The Transformer's normalization and pooling hid a failure that correct tensor shapes did not reveal. |
-| 4. What improvement did you try, and what did you learn? | [Answer](reports/benchmark-reflection-2026-10-15.md#three-changes-and-what-they-teach) | A shorter input window helped slightly. More capacity and a lower learning rate did not, so not every reasonable change improves a model, and a strong cheap reference matters as much as the architecture. |
+| 4. What improvement did you try, and what did you learn? | [Answer](reports/benchmark-reflection-2026-10-15.md#what-improvement-did-you-try-and-what-did-you-learn) | A shorter input window helped slightly. More capacity and a lower learning rate did not, so not every reasonable change improves a model, and a strong cheap reference matters as much as the architecture. |
 
 ## Beyond the brief
 

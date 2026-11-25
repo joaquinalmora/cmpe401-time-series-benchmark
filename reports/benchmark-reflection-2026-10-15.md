@@ -1,62 +1,55 @@
-# Time-series benchmark and reflection — October 15, 2026
+# Time-series benchmark and reflection
 
-The weather experiment is complete. The supplied FordA architecture completed training but failed to beat its majority reference; a separately identified pooling ablation is intentionally paused, and the new M/P/A/AP attention/control study and one frozen official TEST assessment are complete. These form the first research phase, not a SOTA claim. These tasks measure different targets, so their numerical scores cannot establish Transformer-versus-LSTM superiority.
-
-## Stronger temporal references and optimizer follow-up
-
-The second phase compares three declared seeds401/402/403 on the same2,880/721TRAIN-derived split. MLP median development accuracy is87.10% (87.10–88.07%), MiniRocket93.07% (93.07–93.20%), FCN95.56% (90.85–96.53%). Recorded median supervised times are152.56s,6.44s and428.26s respectively. MiniRocket's compilation cache was warm and its peak memory was higher; these are whole-recipe costs on this Mac, not hardware-independent algorithm timings. FCN has the highest median but substantial seed variation: its402run loses to MiniRocket402. Two FCN runs reached100epochs, while one early-stopped at58; convergence is not established uniformly. [Verified nine-run comparison](forda-references-20261015/summary.md).
-
-MiniRocket uses a TRAIN-fitted convolutional transform, scaling and ridge classifier with TRAIN-side analytic regularization selection; development data never fit these components. FCN adds local temporal convolutions and time pooling. Optimizer/batch/stopping recipes differ across model families, so the result compares declared recipes rather than isolating architecture. Three seeds describe sensitivity on this exposed split; they are not independent sampling uncertainty or new final performance. Existing official FordA TEST remains closed.
-
-The32-example diagnostic showed AP can fit a tiny TRAIN subset at a higher learning rate. One fresh full-data follow-up changed only Adam1e-4→1e-3, retaining architecture/dropout/seed/batch/selection. It stopped20epochs, selected10, still predictedclass0 for all721development examples and changed zero decisions versus original AP. CE worsened0.692665→0.692800. The predictions vary slightly near the class prior, rather than being exactly constant. Thus tiny-subset trainability did not transfer to useful development learning under this frozen recipe. This does not prove attention cannot work; it does end this planned AP experiment. [Result, common-epoch contrasts and histories](forda-ap-lr-20261015/summary.md).
-
-The reflection changes accordingly: diagnosing information loss is necessary, but a functioning representation and nonzero gradients do not guarantee effective optimization or useful generalization. Strong cheap temporal references expose how much the earlier comparison left unexplored. Further claims require a separately frozen new assessment, rather than repeatedly tuning on the already exposed FordA TEST.
-
-## Prospective later-period weather evidence
-
-The unchanged historicalC1/B0checkpoints and normalization were assessed once on8,581fresh2025same-station targets, after a source/schema/target freeze. The63-feature ridge reference was fitted only on historicalTRAIN and selected from four declared alphas on2014development. C1MAE2.3034°C, ridge2.3530°C, B02.3636°C, dailyseasonal2.6155°C and persistence5.0031°C demonstrate the value of a stronger cheap reference: C1's large persistence advantage shrinks to a0.04965°C point-estimate advantage over ridge. The prespecified14-day time-block95%interval[−0.15641,+0.05255]°C crosseszero, so superiority is inconclusive. The lower C1 point estimate versusB0 is descriptive; monthly rankings vary. [Frozen assessment](weather-transfer-2025-20261015/summary.md) · [Interpretation](weather-transfer-2025-20261015/interpretation.md).
-
-This changes the conclusion from “the chosen neural model beats persistence” to “a frozen compact neural recipe transfers usefully later, but its advantage over a competent linear lag reference is unresolved.” Baseline quality matters as much as architecture complexity. Same-station temporal evidence does not isolate climate change, unchanged instrumentation or cross-station generalization. No2025retuning follows;2026remainsreserved and the historicalweatherresults remainintact.
+This report covers both Keras examples from the brief: the Transformer that classifies FordA engine-sensor series, and the LSTM that forecasts Jena temperature. The two tasks measure different things, so their scores cannot say whether a Transformer or an LSTM is better in general.
 
 ## What was trained?
 
 | Track | Input and target | Training and selection | Result |
 | --- | --- | --- | --- |
-| Supplied weather reproduction | Seven weather features; 120 observations sampled every 6 raw rows; temperature forecast, nominally 13 hours after final observation | Original data/window/normalization recipe, adapted bounded training loop; 6 epochs, best 1 | Validation MAE 2.4390°C; raw-data anomalies retained |
-| Cleaned weather benchmark | Same 7 features; hourly grid; exact 12-hour horizon; chronological target splits and training-only normalization | B0 and three independent modifications; common 43,645 train / 8,396 development / 17,121 final targets | C1 final MAE 2.1368°C; B0 2.1452°C; persistence 4.5173°C |
-| Supplied FordA architecture | 500 sensor values; binary classification | Official TRAIN split 2,880/721, batch 8, seed 401; 25 epochs with patience 10, selected 15 | Development370/721=51.3176%; all class0; official TEST681/1320=51.5909% |
-| New M/P/A/AP family | Same disjoint TRAIN-only split; width32 projected controls, shared corresponding initializations, plus MLP reference | M/A50epochs, P18/AP15 normal early stopping; devCE selects M | M dev87.1012%, official TEST86.0606%; A TEST53.8636%, P/AP51.5909% |
-| FordA pooling ablation | Same FordA data; preserve 500 temporal values in pooled features | Separate fresh run; same adapted training recipe; checkpointed short windows | Partial: seven complete epochs; epoch 7 development accuracy 75.4508%, CE 0.5042354; no final claim |
+| Supplied weather reproduction | Seven weather features; 120 observations sampled every 6 raw rows; temperature about 13 hours after the last observation | The example's data, window and normalization, with a bounded training loop; 6 epochs, best at epoch 1 | Validation MAE 2.4390 °C |
+| Cleaned weather benchmark (B0) | Same 7 features on an hourly grid; exactly 12 hours ahead; chronological splits; normalization fitted on training data only | B0 and three single changes on 43,645 training, 8,396 development and 17,121 final targets | B0 final MAE 2.1452 °C; persistence 4.5173 °C |
+| Supplied FordA Transformer | 500 sensor values; two classes | Official TRAIN split into 2,880 training and 721 development series; batch 8, seed 401; 25 epochs with patience 10, best at epoch 15 | Predicted one class for every example: 51.32% development, 51.59% official TEST (681/1,320) |
+| New FordA family (M, P, A, AP) | Same data and split; an MLP (M), plus small models adding temporal projection (P), attention (A) or both (AP), with matched initializations | M and A 50 epochs; P and AP stopped early; development loss chose M | M: 87.10% development, **86.06% official TEST**; A 53.86%; P and AP 51.59% |
+| FordA pooling ablation | Same data; keeps all 500 time steps through pooling | Separate run, same training recipe | Stopped after 7 epochs at 75.45% development accuracy; no final claim |
 
-[Weather development evidence](weather-experiments-20261003T034110177251Z.md) · [weather final evaluation](final-weather-and-forda-pilot-2026-10-09.md) · [full FordA negative result](forda-full-2026-10-14.md) · [pooling method and limits](../docs/forda-pooling-ablation.md).
-
-## Which example is easier to understand, and why?
-
-The LSTM example is easier to trace in this benchmark: its window has a direct temporal meaning, its output is a temperature forecast, and error in degrees Celsius can be compared with a last-observation reference. The indexing still needs care: the supplied example's actual last-observation-to-target offset is nominally 13 hours. The cleaned experiment explicitly fixes 12 hours and uses target timestamps to define splits.
-
-The Transformer example requires tracking attention head dimensions, channel dimensions, normalization and pooling through residual blocks. Shape correctness alone is insufficient: normalization over one channel and pooling over the time axis can remove the information the classifier needs. The negative FordA result and feature regression expose that distinction. The pooling correction recovers temporal features but leaves the degenerate attention branches, so it should be interpreted as a pooling/MLP ablation rather than proof of attention's value.
+[Weather development evidence](weather-experiments-20261003T034110177251Z.md) · [Weather final evaluation](final-weather-and-forda-pilot-2026-10-09.md) · [Full FordA negative result](forda-full-2026-10-14.md) · [Pooling method and limits](../docs/forda-pooling-ablation.md)
 
 ## Three changes and what they teach
 
-Each weather change modifies one setting relative to B0: 120 observations, 32 LSTM units, learning rate 0.001. Identical target anchors, horizon, seed and preprocessing make the controlled comparison interpretable.
+I changed one setting at a time relative to B0 (120 observations, 32 LSTM units, learning rate 0.001), keeping the targets, horizon, seed and preprocessing fixed so each comparison isolates one change.
 
-| Change | Development MAE °C | Final MAE °C | Interpretation |
+| Change | Development MAE °C | Final MAE °C | What it shows |
 | --- | ---: | ---: | --- |
 | B0 reference | 2.0939 | 2.1452 | Reference |
-| C1: 72 observations | 2.0684 | 2.1368 | Shorter context gives a small improvement and lower measured training time |
-| C2: 64 units | 2.0973 | 2.1665 | More capacity does not guarantee lower error under this budget |
-| C3: learning rate 0.0003 | 2.1515 | 2.2197 | A lower rate does not guarantee better performance within ten epochs |
+| C1: 72 observations | 2.0684 | 2.1368 | A shorter input window helped slightly and trained faster |
+| C2: 64 units | 2.0973 | 2.1665 | More capacity did not lower error within this budget |
+| C3: learning rate 0.0003 | 2.1515 | 2.2197 | A lower rate did not help within ten epochs |
 
-C1 was selected on development MAE before final scoring. Its final 0.0084°C improvement over B0 is small; a single seed supplies no statistical significance claim. The larger improvement versus persistence shows predictive value under this protocol, but not that every modification helps. C2/C3 are retained negative results, not discarded trials.
+C1 was chosen on development MAE before the final scores were opened. Its final gain over B0 (0.0084 °C) is small and comes from one seed, so it is not a significant improvement. All three models beat persistence by a wide margin, which shows real predictive value, but not every reasonable change helps. C2 and C3 are kept as negative results.
 
-## Evaluation limitations
+## Benchmark beyond the examples
 
-Original raw weather validation exposed 17,002 of the 17,121 cleaned final timestamps. The controlled configurations were fixed independently and were not retuned after final scores, but those dates are not wholly blind across both tracks. Raw versus cleaned scores also differ in horizon/data protocol and must not be presented as architecture-only gains.
+**Stronger FordA references.** Three seeds of each on the same split gave median development accuracy of 87.10% for the MLP, 93.07% for MiniRocket and 95.56% for a fully convolutional network (FCN), with median training times of 152.6 s, 6.4 s and 428.3 s on this Mac. FCN varied most across seeds: one FCN run lost to MiniRocket. [Nine-run comparison](forda-references-20261015/summary.md)
 
-FordA batch 8 and stratified TRAIN-only development data differ from upstream batch 64/validation_split. Its historical early stopping does not imply useful classification; every development prediction was the training-majority class. The partial pooling ablation preserves this evidence and does not retroactively repair the supplied-example result. The new M/P/A/AP family separates temporal projection/positions from attention using shared initializations and a common development-only protocol; it remains a single-seed exploratory comparison, not a complete factorial or proof of general architectural superiority. Official TEST was scored once under the frozen protocol. M remains the development-selected candidate; its conditional95% Wilson interval is84.09–87.82%.
+**Can attention be rescued with a higher learning rate?** A 32-example check showed the attention-plus-projection model (AP) can fit a tiny training set at a higher learning rate. On the full data, raising Adam's learning rate from 1e-4 to 1e-3 and changing nothing else still predicted one class for all 721 development series. Being able to fit a tiny subset did not lead to useful learning. [Result and histories](forda-ap-lr-20261015/summary.md)
 
-## Remaining work
+**Weather one year later.** The unchanged C1 and B0 models were scored once on 8,581 targets from 2025 at the same station. C1 reached 2.3034 °C MAE, a ridge regression on lagged features 2.3530 °C, B0 2.3636 °C, a daily seasonal reference 2.6155 °C and persistence 5.0031 °C. C1's lead over ridge (0.0497 °C) has a 95% interval of −0.1564 to +0.0526 °C, which crosses zero. The neural model still transfers well, but it is not clearly better than a good linear reference. [Frozen assessment](weather-transfer-2025-20261015/summary.md) · [Interpretation](weather-transfer-2025-20261015/interpretation.md)
 
-The four-arm family and final assessment are complete: [development histories and equal-epoch comparison](forda-study-2026-10-15.md), [frozen official TEST results](forda-final-2026-10-15.md). M already leads at the common epoch15, but differs in capacity and temporal readout; this is no general proof that MLPs beat attention. P/AP probabilities vary weakly despite majority decisions, so their poor learning does not reproduce the original exact singleton-normalization collapse. Gradients and valid shapes are necessary checks, not evidence of useful task learning.
+**A second held-out dataset.** In November, a MiniRocket model chosen on development data scored 82.1% on the official FordB TEST set (95% interval 79.3–84.6%), against 95.9% on development. [FordB final](fordb-final-20261121/summary.md)
 
-The user has requested a more ambitious phase across all three projects before December. Stronger cheap baselines, falsifiable mechanism/optimization questions, fresh chronological/domain evidence and robust clarification utility are being assessed. New protocols must preserve completed results and distinguish exploratory resampling from independent unseen evaluation. No claim of SOTA or an absolute performance ceiling is supported. The lecture recap's page 12 deliverable table requires source, trained models or reproduction instructions, experimental results and a comprehensive README. No additional report/video requirement is present for these two projects in the supplied sources. Remote publication and Canvas submission remain human actions.
+## Which example is easier to understand, and why?
+
+The LSTM was easier for me to follow. Its input window has a direct meaning in time, its output is a temperature, and its error in degrees can be compared with simply repeating the last observation. It still needed care: the supplied example's forecast is about 13 hours after the last observation, not 12, so my cleaned version fixes the horizon at exactly 12 hours and splits the data by target time.
+
+The Transformer was harder because I had to track head, channel, normalization and pooling dimensions through every block, and correct shapes did not mean the model could learn. Normalizing a single channel and then averaging over time made two different signals identical before the classifier saw them, which explains why it predicted one class for everything. Keeping the time steps through pooling partly fixed that, but the attention branches still did not help, so that fix is evidence about pooling, not about attention.
+
+## What improvement did you try, and what did you learn?
+
+For the LSTM I tried a shorter input window, a larger hidden size and a lower learning rate. Only the shorter window helped, and only slightly. The bigger lessons came from the references. Persistence made the LSTM look excellent, but a simple ridge regression on lagged features was almost as good a year later. On FordA, an MLP and MiniRocket beat the supplied Transformer easily. I learned that checking shapes and gradients is necessary but not enough, and that a strong cheap baseline tells you more about a model than a weak one.
+
+## Limitations
+
+- The original weather validation period overlaps 17,002 of the 17,121 cleaned final timestamps. The configurations were fixed in advance and not retuned, but those dates were not fully blind across both tracks.
+- My FordA runs used batch 8 and a stratified development split, unlike the example's batch 64 and validation split, so they are not an exact reproduction of its training run.
+- The M, P, A and AP comparison uses one seed and is exploratory. M's official TEST accuracy has a 95% Wilson interval of 84.09–87.82%.
+- Results are single runs unless stated otherwise, and none is a state-of-the-art claim.
