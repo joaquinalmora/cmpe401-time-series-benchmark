@@ -1,6 +1,6 @@
 # CMPE 401 — Time-series benchmark
 
-FordA sensor classification and Jena weather forecasting from the supplied Keras examples, with controlled weather changes, architecture diagnosis and stronger temporal references. Both adapted supplied-model runs and the required experimental cycle are complete. For continuation and execution boundaries, start with [the course handoff](../HANDOFF.md); [the checklist](docs/submission-checklist.md) tracks deliverables.
+FordA sensor classification and Jena weather forecasting from the two Keras examples in the brief, with controlled changes, a diagnosis of the Transformer's failure and stronger references. CMPE 401 instructor-defined project 2. [Checklist](docs/submission-checklist.md)
 
 ## Course requirements at a glance
 
@@ -55,47 +55,36 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tests/e2e_forda_pooling_features.p
 
 The expected receipt has `passed: true`, source feature shape `[2, 1]` with difference `0.0`, and ablation shape `[2, 500]` with difference `2.0`. The separate M/P/A/AP experiment selected an MLP that achieved **86.1% FordA TEST accuracy**. The pooling-only ablation remains partial at 75.45% development accuracy; retaining temporal values alone leaves the singleton-channel normalization in place. [Mechanism, experiment boundaries and evidence](docs/forda-pooling-ablation.md) · [Retained synthetic receipt](reports/forda-pooling-features-20261015.json) · [Separate MLP final assessment](reports/forda-final-2026-10-15.md).
 
-## Findings
+## Results
 
-The [27-fit external development panel](reports/external-panel-main-recovered-20261020/interpretation.md) is complete and independently audited: FordB/Wafer/ECG200 × M/MiniRocket/FCN × three seeds. MiniRocket passed the prespecified descriptive accuracy/cost screen; FCN won Wafer and ECG200 is small/seed-sensitive. This does not establish universal superiority, equivalence or SOTA. Wafer and ECG200 TEST remain archived and unread. **FordB TEST was then used once (November 21):** the MiniRocket fit selected on development data scored 82.1% (Wilson 95%: 79.3–84.6%) against 95.9% on development. [FordB final](reports/fordb-final-20261121/summary.md)
-
-[Three-seed FordA references](reports/forda-references-20261015/summary.md) and the [negative AP learning-rate follow-up](reports/forda-ap-lr-20261015/summary.md) are complete; no further AP fit is implied. The [2025 weather transfer](reports/weather-transfer-2025-20261015/interpretation.md) found C1−ridge MAE −0.04965°C with a 14-day 95% interval crossing zero. FordA TEST, historical weather finals and 2025 have been assessed and are closed to retuning/repeat scoring; 2026 weather is reserved for the [proposed full-year comparison](docs/weather-2026-transfer.md).
-
-Earlier benchmark outcomes:
-
-| Experiment | Development result | Final result |
+| Experiment | Development | Final |
 | --- | --- | --- |
-| Supplied FordA architecture, selected epoch 15 of 25 | 51.3176% accuracy; all 721 predictions class 0, equal to majority reference | Official TEST51.5909% accuracy |
-| Fresh M/P/A/AP study, development-selected MLP M | 87.1012% accuracy, epoch50 | Official TEST86.0606% (1136/1320); conditional95% Wilson84.09–87.82% |
-| Cleaned weather B0: 120 observations, 32 units, learning rate 0.001 | MAE 2.0939°C | MAE 2.1452°C |
-| C1: 72 observations only | MAE 2.0684°C | MAE 2.1368°C |
-| C2: 64 units only | MAE 2.0973°C | MAE 2.1665°C |
-| C3: learning rate 0.0003 only | MAE 2.1515°C | MAE 2.2197°C |
-| Weather persistence reference | MAE 4.4467°C | MAE 4.5173°C |
+| Supplied FordA Transformer, epoch 15 of 25 | 51.32%, every prediction class 0 | 51.59% official TEST |
+| MLP selected from the M/P/A/AP study | 87.10% | 86.06% official TEST (Wilson 95%: 84.09–87.82%) |
+| Weather B0: 120 observations, 32 units, learning rate 0.001 | MAE 2.0939 °C | MAE 2.1452 °C |
+| C1: 72 observations | MAE 2.0684 °C | MAE 2.1368 °C |
+| C2: 64 units | MAE 2.0973 °C | MAE 2.1665 °C |
+| C3: learning rate 0.0003 | MAE 2.1515 °C | MAE 2.2197 °C |
+| Weather persistence | MAE 4.4467 °C | MAE 4.5173 °C |
+| MiniRocket on FordB (external panel) | 95.9% | 82.1% official TEST (Wilson 95%: 79.3–84.6%) |
 
-C1 was selected from development data before final evaluation. Its final gain over B0 is small and descriptive. Raw-example weather validation overlaps 17,002 of 17,121 cleaned final timestamps, so those dates are not wholly blind across both tracks. No retuning followed final weather scores. FordA and weather measure different tasks; their scores do not rank Transformer versus LSTM architectures.
+C1 was chosen on development data before the final scores were opened; its gain over B0 is small. The raw example's validation period overlaps 17,002 of the 17,121 cleaned final timestamps, so those dates were not fully blind. FordA and weather measure different tasks, so their scores do not rank Transformers against LSTMs. One year later, C1 still beat persistence on 2025 data but not clearly a lagged ridge regression ([2025 transfer](reports/weather-transfer-2025-20261015/interpretation.md)).
 
-[Frozen FordA final assessment](reports/forda-final-2026-10-15.md) · [Four-arm development study](reports/forda-study-2026-10-15.md) · [Benchmark and required reflection](reports/benchmark-reflection-2026-10-15.md) · [weather development results](reports/weather-experiments-20261003T034110177251Z.md) · [weather final results](reports/final-weather-and-forda-pilot-2026-10-09.md) · [FordA negative baseline](reports/forda-full-2026-10-14.md).
+[Benchmark and reflection](reports/benchmark-reflection-2026-10-15.md) · [FordA final](reports/forda-final-2026-10-15.md) · [Four-arm study](reports/forda-study-2026-10-15.md) · [Three-seed references](reports/forda-references-20261015/summary.md) · [External panel](reports/external-panel-main-recovered-20261020/interpretation.md) · [FordB final](reports/fordb-final-20261121/summary.md) · [Weather development](reports/weather-experiments-20261003T034110177251Z.md) · [Weather final](reports/final-weather-and-forda-pilot-2026-10-09.md)
 
-## Reusable evaluation harness
+## sealedbench
 
-[`sealedbench`](sealedbench/README.md) packages this project's leakage rules as an installable tool. Development runs see a TRAIN-only split, while an audit hook refuses TEST access (including via symlinks and hard links) and network use. Selection follows a rule declared in advance. The ledger permits one final per TEST set, claimed before TEST is read; earlier closures such as FordA's are recorded too. [Verified report](reports/sealedbench-20261027/summary.md): 10 process groups, an offline wheel install, and a FordA TRAIN-only demonstration in which the closed TEST set was refused. No TEST set was scored and no historical runner changed.
+[`sealedbench`](sealedbench/README.md) packages this project's leakage rules as an installable tool. Development runs see only TRAIN data, an audit hook refuses TEST and network access, selection follows a rule declared in advance, and a ledger allows one final per TEST set, claimed before TEST is read. It can also score a saved checkpoint without refitting, and audit forecasts for look-ahead. [Verification](reports/sealedbench-20261027/summary.md) · [Saved-model scoring](reports/sealed-panel-artifacts-20261117/summary.md)
 
-The [saved-model path](sealedbench/README.md#score-a-previously-fitted-panel-model) loads a preselected panel checkpoint, reproduces its recorded development predictions and scores without refitting. [Keras and MiniRocket verification](reports/sealed-panel-artifacts-20261117/summary.md) used synthetic data.
+## Models and data
 
-## Models, data and adaptations
+FordA has 3,601 official TRAIN and 1,320 TEST series of 500 values with two classes; TRAIN alone supplies a stratified 2,880/721 training and development split. The reproduction uses batch 8 rather than the example's 64, seed 401, Adam at 0.0001 and four Transformer blocks, so it is not an untouched notebook run. The new M/P/A/AP study compares an MLP, position-aware pointwise blocks, attention without positions and attention with positions ([design](docs/forda-attention-study.md)).
 
-FordA contains 3,601 official TRAIN and 1,320 TEST sequences of 500 values with a binary target. TRAIN alone supplies a stratified 2,880/721 training/development split. The adapted reproduction uses batch 8 rather than upstream batch 64, seed 401, Adam 0.0001, four Transformer blocks and development-cross-entropy early stopping. The completed run took 2 h 22 min 55 s and selected epoch 15 after 25 epochs. Source architecture is pinned, but this is not an untouched notebook execution.
-
-Static diagnosis and actual inference show that singleton-channel normalization followed by time averaging collapses the supplied FordA representation. Both exact upstream code files contain that pooling choice; the published model summary instead displays a 500-wide pooled vector. The new ablation changes pooling to retain 500 temporal features. It leaves singleton-channel normalization unchanged, so it cannot establish learned attention. Original source, weights and negative results remain intact. See [pooling investigation and continuation](docs/forda-pooling-ablation.md). Its latest complete development epoch reached 75.4508% accuracy, but the run is partial and automatic continuation is disabled. The new [M/P/A/AP study](docs/forda-attention-study.md) compares an MLP, position-aware pointwise blocks, attention without positions, and attention with positions; the [resource pilots](docs/forda-study-pilots.md) determine its fixed budget without using pilot accuracy.
-
-The raw supplied weather track uses seven features, 120 observations sampled every six rows, a 32-unit LSTM and a nominal 13-hour target separation. It completed six epochs, selected epoch 1, with validation MAE 2.4390°C. The cleaned benchmark independently fixes an hourly grid, an exact 12-hour horizon, training-only normalization and common chronological target sets: 43,645 train, 8,396 development and 17,121 final. B0/C1/C2/C3 modify one setting at a time. [Evaluation protocol](docs/evaluation-protocol.md).
+The weather benchmark uses seven features on an hourly grid, an exact 12-hour horizon, normalization fitted on training data only, and fixed chronological targets: 43,645 train, 8,396 development and 17,121 final. B0, C1, C2 and C3 change one setting at a time ([evaluation protocol](docs/evaluation-protocol.md)).
 
 ## Environment and reproduction
 
-Use Python 3.12 and the TensorFlow backend. The [locked dependencies](requirements.lock.txt), [source manifest](notebooks/sources.json) and [data audit](reports/data-audit.json) record the installed runtime and exact provenance. Original Keras notebooks are pinned to revision `09fead820fa3aa993a6b49e62f97030a0452ae81`, with published outputs cleared and a local setup cell added; upstream model/training cells are preserved. [Source notes and license](notebooks/SOURCES.md).
-
-From the project root:
+Use Python 3.12 with the TensorFlow backend. The original Keras notebooks are pinned to revision `09fead820fa3aa993a6b49e62f97030a0452ae81` ([sources and license](notebooks/SOURCES.md)). From the project root:
 
 ```sh
 python3.12 -m venv .venv
@@ -105,18 +94,6 @@ python3.12 -m venv .venv
 .venv/bin/python -B tests/e2e_protocol.py
 ```
 
-The restoration command uses the retained audit’s pinned URLs, sizes and hashes; it restores missing assets without rewriting the audit. Choose a new receipt directory on every invocation. Existing mismatched files or interrupted `.restore-partial` evidence cause a refusal and remain intact. For a cache-only check, add `--offline`. A relocated synthetic restoration E2E and verification of all four real cached assets passed: [synthetic restoration checks](reports/data-restoration-e2e-20261016.json) and [real cached-asset verification](reports/data-restoration-cache-verification-20261016.json). This does not establish a fresh remote installation or retraining.
+Data restoration checks pinned URLs, sizes and hashes and refuses to overwrite mismatched files; use a new output directory each time. On a fresh clone, install the generated protocol files with the [protocol installer](docs/protocol-install.md). Training recipes are in [FordA training](docs/forda-training.md), [study training](docs/forda-study-training.md), [pooling ablation](docs/forda-pooling-ablation.md) and [weather training](docs/weather-training.md); always use a fresh output path and never resume a completed run. [Later recipes and limits](docs/phase2-reproduction.md).
 
-Package/data setup requires public downloads; measured training uses verified local data. The protocol E2E prints its new output path. Current FordA runners use the historical canonical path `outputs/protocol-20260926T181423583378Z`. On a fresh clone, use the [verified protocol installer](docs/protocol-install.md) to check the newly generated derivative against retained hashes/metadata and install its three files at that canonical name. It refuses any existing historical directory; check-only verifies one without mutation. [Relocated synthetic and actual-byte installation](reports/protocol-install-20261027/summary.md) passed with no numerical/model packages. The legacy fixed-path dependency remains explicit; full clean-clone training is unverified.
-
-Historical FordA training/recovery recipes are in [baseline training](docs/forda-training.md), [pooling ablation](docs/forda-pooling-ablation.md) and [study training](docs/forda-study-training.md). These describe separate preserved experiments; the partial pooling run remains paused. Any fresh independent reproduction needs a fresh output identity, appropriate current resource budget and one heavy job at a time. Do not resume a completed/failed/expired run merely to continue project work.
-
-For weather reproduction, use [bounded weather commands](docs/weather-training.md). The completed suite's `suite.json` records exact raw/B0/C1/C2/C3 commands; [saved final predictions and verification](outputs/weather-final-20261009/verification.json) support inspection without repeat final scoring. Do not tune on those completed final results. Models, environments, downloaded data and large outputs are ignored by Git; source, locked dependencies, provenance and reproduction instructions form the shareable deliverable. No claim is made that ignored local artifact links are accessible from a fresh remote clone.
-
-## Requirements and readiness
-
-[Requirement-by-requirement checklist](docs/submission-checklist.md) maps completed experiments, caveats and remaining review/publication/submission actions. [Phase-two reproduction](docs/phase2-reproduction.md) covers later recipes and limitations. Both instructor-defined projects are required, 30% combined and due December 13: documented repository, source, models or reproduction instructions, results and comprehensive README. No separate paper/video requirement was identified for these two projects.
-
-Full clean-clone retraining is unverified. Large ignored local artifacts are not uploaded assets; source/report files remain uncommitted. Publication and submission have not occurred. Dated reports/protocols are historical evidence; their old pending-status statements do not override [the current handoff](../HANDOFF.md).
-
-October23 [isolated-source reproduction checks](reports/isolated-source-20261023/summary.md) passed for synthetic/CLI/report paths. A fresh stdlib environment was used where sufficient; numerical checks reused installed environments. Subsequent [fresh main-environment verification](reports/fresh-main-environments-20261023/summary.md) passed actual installation, exact package/import checks and selected source acceptance. Full scientific retraining remains unverified.
+Fresh installation and selected source checks passed ([verification](reports/fresh-main-environments-20261023/summary.md)); full retraining from a clean clone has not been verified. Models, environments, downloaded data and large outputs stay out of Git.
