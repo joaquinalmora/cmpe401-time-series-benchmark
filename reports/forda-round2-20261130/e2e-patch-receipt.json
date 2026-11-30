@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "output": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/forda-patch-e2e-20261130T210557Z",
+  "checks": [
+    "25 patches of 20 readings; PT has three attention layers and PM none",
+    "changing the last patch moves the first patch token in PT but not in PM",
+    "selected epoch has the lowest development cross entropy; saved model reproduces its predictions; seeds differ",
+    "an existing run is never overwritten",
+    "the worker opens FordA TRAIN and never FordA TEST"
+  ],
+  "runner_sha256": "38fa28f2b728ab6077f6b5ecfb9ed4b2fe1f6428cc01d4fb3dbc96a537c4c086",
+  "builder_sha256": "acaa20d0ce354cdcd2d936207ff2e72b16eab01944712fa30f4a0559baee4a5b"
+}
