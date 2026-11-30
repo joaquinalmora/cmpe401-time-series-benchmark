@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "output": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-2026-e2e-20261130T204546Z",
+  "checks": [
+    "audit counts duplicates and sentinels and checks the radiation clock against 2025",
+    "targets start 2026-01-08 11:10, exactly 12 hours ahead, with gaps excluded",
+    "deployed and R averages are the mean of their seed models; persistence and seasonal references",
+    "change-target forecasts add the last temperature back",
+    "time-input forecasts use each step's own hour and day-of-year columns",
+    "MAE recomputed for every method; four predeclared paired comparisons with the 2025 bootstrap",
+    "one-time claim refuses a second assessment",
+    "download refused before a selection freeze exists"
+  ],
+  "script_sha256": "802b7bcdede69093996c27d7bc56ef50a3525a24c30d56b0609f783da42085d0"
+}

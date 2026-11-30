@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "output": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-round2-e2e-20261130T201240Z",
+  "checks": [
+    "round-1 B0 QA history identical to the October run",
+    "hour-of-day and day-of-year sine/cosine inputs, 11 per step",
+    "change target adds the last temperature back before scoring",
+    "two LSTM layers with dropout; combined variant carries all three changes",
+    "seed 402 differs from 401; paused and resumed run matches uninterrupted run",
+    "epoch and patience settings per protocol; more than 40 epochs refused"
+  ],
+  "runner_sha256": "bf759b29d29294c704b338725adcc03c6944c4f4130fd9e7f15869d40daf7864",
+  "worker_sha256": "cadd69d727f7c8c3cca9f89231631c30cc027ed394266dacaf65dea4d47a0b53"
+}

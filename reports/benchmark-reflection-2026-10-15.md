@@ -27,6 +27,21 @@ I changed one setting at a time relative to B0 (120 observations, 32 LSTM units,
 
 C1 was chosen on development MAE before the final scores were opened. Its final gain over B0 (0.0084 °C) is small and comes from one seed, so it is not a significant improvement. All three models beat persistence by a wide margin, which shows real predictive value, but not every reasonable change helps. C2 and C3 are kept as negative results.
 
+## Second round
+
+The first round left two problems. One run per setting could not separate a real gain from luck, and C1 and C3 selected their last epoch, so the 10-epoch cap had stopped them while they were still improving. In November I ran a second round from C1 with three seeds per candidate, rules written before any run, and one final test on 2026 data downloaded after the choice was frozen. [Report](weather-round2-20261130/summary.md)
+
+| Candidate (from C1) | Development MAE °C, mean of 3 seeds |
+| --- | ---: |
+| C1 again, 10 epochs | 2.059 (seeds ranged 2.048 to 2.068) |
+| Up to 40 epochs (L) | 2.004 |
+| L + hour of day and day of year as inputs | 1.943 |
+| L + predict the change from the last temperature | 1.985 |
+| L + a second LSTM layer with dropout | 2.014 |
+| **L + clock inputs + predict the change** | **1.937, selected** |
+
+On 2026, the selected model averaged over its three seeds scored 2.058 °C MAE, against 2.307 °C for C1, 2.422 °C for ridge and 5.274 °C for persistence. The gain over C1 is 0.25 °C (95% interval 0.19 to 0.32): 0.06 °C from averaging seeds and 0.19 °C from the changes. It comes from March to November; in January and February the new model matches C1.
+
 ## Benchmark beyond the examples
 
 **Stronger FordA references.** Three seeds of each on the same split gave median development accuracy of 87.10% for the MLP, 93.07% for MiniRocket and 95.56% for a fully convolutional network (FCN), with median training times of 152.6 s, 6.4 s and 428.3 s on this Mac. FCN varied most across seeds: one FCN run lost to MiniRocket. [Nine-run comparison](forda-references-20261015/summary.md)
@@ -45,7 +60,7 @@ The Transformer was harder because I had to track head, channel, normalization a
 
 ## What improvement did you try, and what did you learn?
 
-For the LSTM I tried a shorter input window, a larger hidden size and a lower learning rate. Only the shorter window helped, and only slightly. The bigger lessons came from the references. Persistence made the LSTM look excellent, but a simple ridge regression on lagged features was almost as good a year later. On FordA, an MLP and MiniRocket beat the supplied Transformer easily. I learned that checking shapes and gradients is necessary but not enough, and that a strong cheap baseline tells you more about a model than a weak one.
+For the LSTM I first tried a shorter input window, a larger hidden size and a lower learning rate. Only the shorter window helped, by 0.008 °C, and rerunning it with other seeds showed that luck alone moves the score by 0.02 °C. The models had also been stopped while still improving. In a second round I let training run until it stopped improving, gave the model the hour of day and day of year, and had it predict the change in temperature. Together these cut the error on unseen 2026 data from 2.31 °C to 2.06 °C, and the LSTM now clearly beats a ridge regression it had only matched in 2025. A second LSTM layer did not help. On FordA, an MLP and MiniRocket beat the supplied Transformer easily. I learned to run each setting more than once, to check whether training was cut short before blaming the model, and that a strong cheap baseline tells you more about a model than a weak one.
 
 ## Limitations
 
@@ -53,3 +68,4 @@ For the LSTM I tried a shorter input window, a larger hidden size and a lower le
 - My FordA runs used batch 8 and a stratified development split, unlike the example's batch 64 and validation split, so they are not an exact reproduction of its training run.
 - The M, P, A and AP comparison uses one seed and is exploratory. M's official TEST accuracy has a 95% Wilson interval of 84.09–87.82%.
 - Results are single runs unless stated otherwise, and none is a state-of-the-art claim.
+- The second round's 2026 test covers January 8 to November 30 at one station, and its model forecasts about 0.2 °C too cold on average.

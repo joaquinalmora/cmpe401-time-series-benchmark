@@ -31,6 +31,16 @@ def atomic_json(path, value):
     os.replace(temp, path)
 
 
+def time_features(times_ns):
+    """Hour-of-day and day-of-year sine/cosine pairs from naive MEZ timestamps (round 2)."""
+    import numpy as np
+    hours = times_ns.astype('float64') / 3.6e12
+    days = times_ns.astype('float64') / 8.64e13
+    hour = 2*np.pi*np.mod(hours, 24)/24
+    year = 2*np.pi*np.mod(days, 365.2425)/365.2425
+    return np.stack([np.sin(hour), np.cos(hour), np.sin(year), np.cos(year)], axis=1).astype('float32')
+
+
 def weights_sha(model):
     return hashlib.sha256(b''.join(a.tobytes() for a in model.get_weights())).hexdigest()
 
@@ -98,9 +108,17 @@ def main():
     target_hash = {k: hashlib.sha256(v.tobytes()).hexdigest()
                    for k, v in [('train', train_targets), ('development', val_targets)]}
 
+    use_time = config.get('time_features', False)
+    change_target = config.get('change_target', False)
+    clock = time_features(times) if use_time else None
+
     def batch(ids):
         x = features[ids[:,None]+offsets]
+        if use_time:
+            x = np.concatenate([x, clock[ids[:,None]+offsets]], axis=2)
         y = features[ids+target_offset, 1:2]
+        if change_target:
+            y = y - features[ids+input_last_offset, 1:2]
         if not np.isfinite(x).all() or not np.isfinite(y).all():
             raise ValueError('Nonfinite weather batch')
         return x, y
@@ -110,8 +128,12 @@ def main():
         model = keras.models.load_model(output/state['checkpoint'])
         assert int(model.optimizer.iterations.numpy()) == state['optimizer_steps']
     else:
-        inputs = keras.Input(shape=(config['context'], 7))
-        model = keras.Model(inputs, keras.layers.Dense(1)(keras.layers.LSTM(config['units'])(inputs)))
+        inputs = keras.Input(shape=(config['context'], 11 if use_time else 7))
+        hidden = inputs
+        for _ in range(config.get('layers', 1) - 1):
+            hidden = keras.layers.LSTM(config['units'], return_sequences=True)(hidden)
+            hidden = keras.layers.Dropout(config['dropout'])(hidden)
+        model = keras.Model(inputs, keras.layers.Dense(1)(keras.layers.LSTM(config['units'])(hidden)))
         model.compile(optimizer=keras.optimizers.Adam(config['learning_rate']), loss='mse')
         state = {'epoch': 0, 'batch': 0, 'train_loss_sum': 0., 'train_count': 0,
                  'history': [], 'best_loss': None, 'best_checkpoint': None,
@@ -151,6 +173,9 @@ def main():
             p = current(x, training=False).numpy()
             if not np.isfinite(p).all():
                 raise ValueError('Nonfinite predictions')
+            if change_target:
+                last = features[ids+input_last_offset, 1:2]
+                p, y = p + last, y + last
             predictions.append(p[:,0]); targets.append(y[:,0])
             persistence.append(features[ids+input_last_offset,1])
         y, p, reference = (np.concatenate(a) for a in [targets, predictions, persistence])

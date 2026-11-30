@@ -1,16 +1,38 @@
 # CMPE 401 — Time-series benchmark
 
-FordA sensor classification and Jena weather forecasting from the two Keras examples in the brief, with controlled changes, a diagnosis of the Transformer's failure and stronger references. CMPE 401 instructor-defined project 2. [Checklist](docs/submission-checklist.md)
+FordA sensor classification and Jena weather forecasting from the two Keras examples in the brief, with controlled changes, a diagnosis of the Transformer's failure and stronger references. A second round of LSTM changes cut the 12-hour forecast error on unseen 2026 data from 2.31 °C to 2.06 °C. CMPE 401 instructor-defined project 2. [Checklist](docs/submission-checklist.md)
 
 ## Course requirements at a glance
 
 | Brief task | Where | Result |
 | --- | --- | --- |
 | 1. Reproduce both Keras baselines | [What was trained?](reports/benchmark-reflection-2026-10-15.md#what-was-trained) | Jena LSTM: validation MAE 2.439 °C. FordA Transformer: trained, but predicted one class for every example (51.6% TEST). The [root cause](#why-did-the-transformer-predict-one-class-721-times) is explained below. |
-| 2. At least three modifications to one baseline (LSTM) | [Three changes](reports/benchmark-reflection-2026-10-15.md#three-changes-and-what-they-teach) | Input length 120→72 (final MAE 2.137 °C vs 2.145 for the baseline), 64 LSTM units (2.167), learning rate 0.0003 (2.220). Persistence scores 4.517. |
+| 2. At least three modifications to one baseline (LSTM) | [Three changes](reports/benchmark-reflection-2026-10-15.md#three-changes-and-what-they-teach), [second round](reports/weather-round2-20261130/summary.md) | Round 1: input length 120→72 (final MAE 2.137 °C vs 2.145), 64 units (2.167), learning rate 0.0003 (2.220). Round 2, three seeds each: longer training, clock inputs and predicting the change helped; a second layer did not. Tested once on 2026: 2.058 °C against 2.307 for round 1's model. |
 | 3. Benchmark-style summary | [Benchmark and reflection](reports/benchmark-reflection-2026-10-15.md) | Controlled weather benchmark, stronger references, FordA study (MLP 86.1% TEST) |
 | 4. Which model was easier to understand? | [Answer](reports/benchmark-reflection-2026-10-15.md#which-example-is-easier-to-understand-and-why) | The LSTM: its window, target and error in °C have direct physical meaning. The Transformer's normalization and pooling hid a failure that correct tensor shapes did not reveal. |
-| 4. What improvement did you try, and what did you learn? | [Answer](reports/benchmark-reflection-2026-10-15.md#what-improvement-did-you-try-and-what-did-you-learn) | A shorter input window helped slightly. More capacity and a lower learning rate did not, so not every reasonable change improves a model, and a strong cheap reference matters as much as the architecture. |
+| 4. What improvement did you try, and what did you learn? | [Answer](reports/benchmark-reflection-2026-10-15.md#what-improvement-did-you-try-and-what-did-you-learn) | Round 1's changes were within seed noise. Training until the model stopped improving, giving it the time of day and year, and predicting the change cut 2026 error by 0.25 °C. |
+
+## Second round of LSTM changes
+
+Round 1's best change beat the baseline by 0.008 °C, from one run each, and two runs were still improving when the 10-epoch cap stopped them. In round 2, each candidate trained with three seeds, the selection rules were written before any run, and the chosen model was tested once on 2026 data downloaded after the choice was frozen.
+
+| Candidate (from C1) | Development MAE °C, mean of 3 seeds |
+| --- | ---: |
+| C1 again, 10 epochs | 2.059 |
+| Up to 40 epochs (L) | 2.004 |
+| L + hour of day and day of year as inputs | 1.943 |
+| L + predict the change from the last temperature | 1.985 |
+| L + a second LSTM layer | 2.014 (did not help) |
+| **L + clock inputs + predict the change (selected)** | **1.937** |
+
+| On 2026 (7,835 targets, January 8 to November 30) | MAE °C |
+| --- | ---: |
+| **Round-2 model, three seeds averaged** | **2.058** |
+| C1, round 1's model | 2.307 |
+| Ridge on lagged features | 2.422 |
+| Persistence | 5.274 |
+
+The round-2 model beats C1 by 0.25 °C (95% interval 0.19 to 0.32). Averaging three seeds accounts for 0.06 °C of that and the changes for 0.19 °C. The gain comes from March to November; in January and February it matches C1. [Full report](reports/weather-round2-20261130/summary.md) · [Protocol](docs/weather-round2-protocol.md)
 
 ## Beyond the brief
 
@@ -66,9 +88,10 @@ The expected receipt has `passed: true`, source feature shape `[2, 1]` with diff
 | C2: 64 units | MAE 2.0973 °C | MAE 2.1665 °C |
 | C3: learning rate 0.0003 | MAE 2.1515 °C | MAE 2.2197 °C |
 | Weather persistence | MAE 4.4467 °C | MAE 4.5173 °C |
+| Round 2: L + clock inputs + change target, 3 seeds averaged | MAE 1.9144 °C | MAE 2.0580 °C on 2026 (C1: 2.3065 °C) |
 | MiniRocket on FordB (external panel) | 95.9% | 82.1% official TEST (Wilson 95%: 79.3–84.6%) |
 
-C1 was chosen on development data before the final scores were opened; its gain over B0 is small. The raw example's validation period overlaps 17,002 of the 17,121 cleaned final timestamps, so those dates were not fully blind. FordA and weather measure different tasks, so their scores do not rank Transformers against LSTMs. One year later, C1 still beat persistence on 2025 data but not clearly a lagged ridge regression ([2025 transfer](reports/weather-transfer-2025-20261015/interpretation.md)).
+C1 was chosen on development data before the final scores were opened; its gain over B0 is small. The raw example's validation period overlaps 17,002 of the 17,121 cleaned final timestamps, so those dates were not fully blind. FordA and weather measure different tasks, so their scores do not rank Transformers against LSTMs. One year later, C1 still beat persistence on 2025 data but not clearly a lagged ridge regression ([2025 transfer](reports/weather-transfer-2025-20261015/interpretation.md)). The round-2 model's final row is a separate test on 2026; the 2015–2016 final was not scored again.
 
 [Benchmark and reflection](reports/benchmark-reflection-2026-10-15.md) · [FordA final](reports/forda-final-2026-10-15.md) · [Four-arm study](reports/forda-study-2026-10-15.md) · [Three-seed references](reports/forda-references-20261015/summary.md) · [External panel](reports/external-panel-main-recovered-20261020/interpretation.md) · [FordB final](reports/fordb-final-20261121/summary.md) · [Weather development](reports/weather-experiments-20261003T034110177251Z.md) · [Weather final](reports/final-weather-and-forda-pilot-2026-10-09.md)
 

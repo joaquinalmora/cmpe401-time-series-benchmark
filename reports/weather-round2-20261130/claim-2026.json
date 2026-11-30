@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-11-30T20:46:16.436214+00:00",
+  "freeze": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-round2-20261130/selection-freeze.json",
+  "freeze_sha256": "f02296c93c9cd66e96911291a556d0a0537f4308af894dd3f72b638415ef0ec7",
+  "csv_sha256": "ca75de6b78143977d59b34b0e52b5d984c7bb59715bf4c6c70b8443e151f44bd",
+  "output": "/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark/outputs/weather-2026-assessment-20261130",
+  "scope": "one-time 2026 test; no retry or retuning"
+}

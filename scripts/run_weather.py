@@ -14,6 +14,13 @@ import psutil
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = {'raw': (120, 32, .001), 'B0': (120, 32, .001),
           'C1': (72, 32, .001), 'C2': (120, 64, .001), 'C3': (120, 32, .0003)}
+# Round 2 (docs/weather-round2-protocol.md): C1 with longer training, then one change each, or several.
+_L = {'context': 72, 'units': 32, 'learning_rate': .001, 'epochs': 40, 'patience': 5,
+      'time_features': False, 'change_target': False, 'layers': 1, 'dropout': 0.}
+ROUND2 = {'R': {**_L, 'epochs': 10, 'patience': 3}, 'L': _L}
+for _name in ['T', 'D', 'S', 'TD', 'TS', 'DS', 'TDS']:
+    ROUND2[_name] = {**_L, 'time_features': 'T' in _name, 'change_target': 'D' in _name,
+                     'layers': 2 if 'S' in _name else 1, 'dropout': .2 if 'S' in _name else 0.}
 
 
 def sha(path):
@@ -85,20 +92,26 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--protocol', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--variant', choices=MATRIX, required=True)
+    parser.add_argument('--variant', choices=[*MATRIX, *ROUND2], required=True)
+    parser.add_argument('--seed', type=int, choices=[401, 402, 403], default=401)
     parser.add_argument('--seconds', type=float, default=600)
     parser.add_argument('--memory-mb', type=float, default=3000)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--qa', action='store_true')
     parser.add_argument('--sample-limit', type=int)
-    parser.add_argument('--epochs', type=int, default=10)
+    parser.add_argument('--epochs', type=int)
     parser.add_argument('--stop-after-batches', type=int)
     args = parser.parse_args()
     if not 0 < args.seconds <= 600 or not 0 < args.memory_mb <= 3000:
         parser.error('This stage permits at most 600 seconds and 3000 MB per run')
-    if not 1 <= args.epochs <= 10:
-        parser.error('At most ten epochs')
-    if (args.sample_limit is not None or args.epochs != 10 or args.stop_after_batches) and not args.qa:
+    round2 = ROUND2.get(args.variant)
+    default_epochs = round2['epochs'] if round2 else 10
+    epochs = default_epochs if args.epochs is None else args.epochs
+    if not 1 <= epochs <= default_epochs:
+        parser.error(f'At most {default_epochs} epochs for {args.variant}')
+    if not round2 and args.seed != 401:
+        parser.error('Round-1 variants use seed 401')
+    if (args.sample_limit is not None or epochs != default_epochs or args.stop_after_batches) and not args.qa:
         parser.error('Partial-data/short-epoch/intentional-stop settings require --qa')
     if args.sample_limit is not None and args.sample_limit < 256:
         parser.error('QA sample limit must be at least one batch')
@@ -117,10 +130,13 @@ def main():
     notebook = next(r for r in manifest['files'] if r['local'] == '02_weather_lstm.ipynb')
     if sha(ROOT/'notebooks'/notebook['local']) != notebook['prepared_sha256']:
         raise ValueError('Pinned weather notebook changed')
-    context, units, lr = MATRIX[args.variant]
-    config = {'variant': args.variant, 'context': context, 'units': units, 'learning_rate': lr,
-              'seed': 401, 'batch': 256, 'epochs': args.epochs,
-              'patience': 5 if args.variant == 'raw' else 3, 'qa': args.qa,
+    if round2:
+        settings = {**round2, 'epochs': epochs}
+    else:
+        context, units, lr = MATRIX[args.variant]
+        settings = {'context': context, 'units': units, 'learning_rate': lr, 'epochs': epochs,
+                    'patience': 5 if args.variant == 'raw' else 3}
+    config = {'variant': args.variant, **settings, 'seed': args.seed, 'batch': 256, 'qa': args.qa,
               'sample_limit': args.sample_limit, 'protocol': str(protocol),
               'protocol_data_sha256': receipt['derivative_sha256'],
               'protocol_json_sha256': sha(protocol/'protocol.json'),
