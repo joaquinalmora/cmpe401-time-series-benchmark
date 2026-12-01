@@ -11,7 +11,7 @@ Instructor-defined project 2 (with YOLO, 30% of the course combined), due Decemb
 | 4. What improvement did you try, and what did you learn? | [Answer](../reports/benchmark-reflection-2026-10-15.md#what-improvement-did-you-try-and-what-did-you-learn) | Drafted; owner to put in own words |
 | Reproducible GitHub repository | [README](../README.md), locked dependencies, pinned notebooks, data restoration, [protocol installer](protocol-install.md) and process tests | Done; models and data stay out of Git and are reproducible from the instructions |
 
-Beyond the brief: held-out FordA (86.1%) and FordB (82.1%) results, each scored once; a 2025 weather transfer test; and the `sealedbench` tool. See the [README](../README.md).
+Beyond the brief: held-out FordA (86.1%) and FordB (82.1%) results, each scored once; the supplied Transformer fixed to 84.9% and a patch Transformer at 90.8% on development data ([FordA round 2](../reports/forda-round2-20261130/summary.md)); a 2025 weather transfer test; and the `sealedbench` tool. See the [README](../README.md).
 
 ## Remaining, all for the owner
 

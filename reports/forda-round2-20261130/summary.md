@@ -26,6 +26,7 @@ PT has 102,018 parameters and PM 77,058. Peak memory was 0.6 GB.
 | Development references on the same split | Median accuracy (3 seeds) |
 | --- | ---: |
 | Supplied Transformer (one seed) | 51.32% |
+| Supplied Transformer, pooling fixed (one seed) | 84.88% |
 | MLP M | 87.10% |
 | Patch Transformer without attention (PM) | 89.32% |
 | **Patch Transformer (PT)** | **90.85%** |
@@ -36,7 +37,17 @@ These compare complete recipes (learning rate, batch, budget), not architectures
 
 ## Part 1: the supplied model with its pooling fixed
 
-Running overnight; see below once complete. It changes only the pooling setting (`channels_first`), with seed 401, batch 8 and Adam 1e-4, so its first epochs can be checked against the October partial run.
+The supplied model with only its pooling changed to `channels_first` (seed 401, batch 8, Adam 1e-4, patience 10) trained for 52 epochs and kept epoch 42: **612 of 721 development series correct, 84.88%**, cross entropy 0.3759. The same model with the original pooling predicted one class for every series (51.32%). It took 5.2 hours of CPU time across 17 sessions of at most 30 minutes, with the laptop asleep in between; peak memory was 1.76 GB.
+
+| Epoch | 1 | 7 | 14 | 20 | 30 | 42 (kept) | 52 (stopped) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development accuracy | 63.25% | 75.45% | 80.72% | 82.39% | 82.94% | 84.88% | 84.47% |
+
+- **Reproducible.** The first seven epochs have exactly the same number of correct series as the October partial run of the same ablation.
+- **One setting was the whole failure.** With the classifier given the full sequence, the supplied model learns. 84.88% on development is close to the roughly 85% test accuracy the tutorial page reports, though the tutorial's figure is on the official TEST set with batch 64, so the two are not directly comparable.
+- **It is not evidence for attention.** The attention blocks still normalize a single channel, so each block's branch reduces to learned constants and the model is in effect the input sequence fed to the tutorial's MLP head. It lands just below the separate MLP M (87.10% median), which is that kind of model.
+
+[Result, history and selection](corrected-tutorial.json)
 
 ## Checks
 

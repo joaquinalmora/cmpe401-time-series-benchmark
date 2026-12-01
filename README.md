@@ -39,7 +39,8 @@ The round-2 model beats C1 by 0.25 °C (95% interval 0.19 to 0.32). Averaging th
 - **[sealedbench](sealedbench/README.md)**, an installable CLI (v0.3.0) that enforces test-set discipline: each TEST file is registered by hash, claimed in a ledger before any scoring, and scored once. A repeat is refused.
 - **Look-ahead audit for forecasts.** It replays a pipeline using only data published by each forecast's issue time and flags hidden dependence on later revisions or releases. It caught all four deliberately leaky pipelines, cleared both causal controls, and was applied to real U.S. GDP releases.
 - **Held-out results, each scored once:** 86.1% on FordA (MLP) and 82.1% on FordB (MiniRocket, chosen on development data under a reviewed protocol; 95.9% on development).
-- **Root cause found** for the supplied Transformer predicting one class on every example: its pooling makes different signals identical.
+- **Root cause found** for the supplied Transformer predicting one class on every example: its pooling makes different signals identical. Fixing that one setting takes it from 51.3% to 84.9% on development data.
+- **A patch Transformer** (PatchTST-style, 25 patches of 20 readings) reached a 90.8% median development accuracy over three seeds; the same model without attention reached 89.3%. [Report](reports/forda-round2-20261130/summary.md)
 
 ## Could the forecaster have known that number yet?
 
@@ -75,7 +76,7 @@ Reproduce this inference-only check from the project root with the [locked envir
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tests/e2e_forda_pooling_features.py
 ```
 
-The expected receipt has `passed: true`, source feature shape `[2, 1]` with difference `0.0`, and ablation shape `[2, 500]` with difference `2.0`. The separate M/P/A/AP experiment selected an MLP that achieved **86.1% FordA TEST accuracy**. The pooling-only ablation remains partial at 75.45% development accuracy; retaining temporal values alone leaves the singleton-channel normalization in place. [Mechanism, experiment boundaries and evidence](docs/forda-pooling-ablation.md) · [Retained synthetic receipt](reports/forda-pooling-features-20261015.json) · [Separate MLP final assessment](reports/forda-final-2026-10-15.md).
+The expected receipt has `passed: true`, source feature shape `[2, 1]` with difference `0.0`, and ablation shape `[2, 500]` with difference `2.0`. The separate M/P/A/AP experiment selected an MLP that achieved **86.1% FordA TEST accuracy**. With only the pooling changed, the supplied model trained to **84.9% development accuracy** (November 30), close to the roughly 85% the tutorial reports; its attention blocks still normalize a single channel, so this shows the pooling was the failure, not that attention learns. A patch Transformer reached a 90.8% median. [FordA round 2](reports/forda-round2-20261130/summary.md) [Mechanism, experiment boundaries and evidence](docs/forda-pooling-ablation.md) · [Retained synthetic receipt](reports/forda-pooling-features-20261015.json) · [Separate MLP final assessment](reports/forda-final-2026-10-15.md).
 
 ## Results
 

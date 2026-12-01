@@ -10,7 +10,8 @@ This report covers both Keras examples from the brief: the Transformer that clas
 | Cleaned weather benchmark (B0) | Same 7 features on an hourly grid; exactly 12 hours ahead; chronological splits; normalization fitted on training data only | B0 and three single changes on 43,645 training, 8,396 development and 17,121 final targets | B0 final MAE 2.1452 °C; persistence 4.5173 °C |
 | Supplied FordA Transformer | 500 sensor values; two classes | Official TRAIN split into 2,880 training and 721 development series; batch 8, seed 401; 25 epochs with patience 10, best at epoch 15 | Predicted one class for every example: 51.32% development, 51.59% official TEST (681/1,320) |
 | New FordA family (M, P, A, AP) | Same data and split; an MLP (M), plus small models adding temporal projection (P), attention (A) or both (AP), with matched initializations | M and A 50 epochs; P and AP stopped early; development loss chose M | M: 87.10% development, **86.06% official TEST**; A 53.86%; P and AP 51.59% |
-| FordA pooling ablation | Same data; keeps all 500 time steps through pooling | Separate run, same training recipe | Stopped after 7 epochs at 75.45% development accuracy; no final claim |
+| FordA pooling ablation | Same data; keeps all 500 time steps through pooling | Same recipe, rerun to completion on November 30 | 84.88% development accuracy at epoch 42; no TEST claim |
+| FordA patch Transformer | Same data, cut into 25 patches of 20 readings, with a no-attention control | 3 seeds each, development split only | 90.85% median with attention, 89.32% without |
 
 [Weather development evidence](weather-experiments-20261003T034110177251Z.md) · [Weather final evaluation](final-weather-and-forda-pilot-2026-10-09.md) · [Full FordA negative result](forda-full-2026-10-14.md) · [Pooling method and limits](../docs/forda-pooling-ablation.md)
 
