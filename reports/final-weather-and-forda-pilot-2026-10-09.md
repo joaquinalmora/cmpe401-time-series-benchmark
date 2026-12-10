@@ -14,7 +14,7 @@ C1 uses 72 observations instead of 120. Its final MAE reduction is 0.39% versus 
 
 Final evaluation took 20.3s, peak monitored RSS 0.481 GB, under the 300s/3 GB limits. Frozen configuration/checkpoint hashes match; no optimizer updates occurred. Saved target timestamps, predictions, monthly errors and independent metric recomputation are in the evaluation directory.
 
-![Weather final comparison](../outputs/weather-final-20261009/weather-final-comparison.png)
+![Weather final comparison](figures/weather-final-comparison-20261009.png)
 
 ## FordA: one-epoch local pilot
 

@@ -56,7 +56,7 @@ Source: [official Keras example](https://keras.io/examples/timeseries/timeseries
 
 A fresh output identity is required because the Dense head shape changes. No baseline optimizer/weights are transferred. Model, optimizer, all 13 dropout generators, shuffle/cursor, patience and best-checkpoint state are restored on continuation. Source/data/runtime bindings must match exactly.
 
-The real-process E2E compares uninterrupted versus mid-epoch and epoch-boundary interruption/resume, including a different session window after resume. Integer state matches exactly; float32 arrays and development predictions match at rtol 1e-5 / atol 1e-6. [Receipt](../outputs/forda-pooling-resume-qa-20261015T181149054193Z/e2e-receipt.json).
+The real-process E2E compares uninterrupted versus mid-epoch and epoch-boundary interruption/resume, including a different session window after resume. Integer state matches exactly; float32 arrays and development predictions match at rtol 1e-5 / atol 1e-6. Receipt.
 
 ## Reproduction
 

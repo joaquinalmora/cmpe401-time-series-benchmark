@@ -1,6 +1,6 @@
 # Time-series project: deliverable checklist
 
-Instructor-defined project 2 (with YOLO, 30% of the course combined), due December 13, 2026. The brief asks to reproduce both Keras examples, make at least three meaningful changes to one, organize a benchmark-style summary and answer two questions, in a clear GitHub repository. Open actions, owners and deadlines are in the [course handoff](../../HANDOFF.md).
+Instructor-defined project 2 (with YOLO, 30% of the course combined), due December 13, 2026. The brief asks to reproduce both Keras examples, make at least three meaningful changes to one, organize a benchmark-style summary and answer two questions, in a clear GitHub repository. Open actions, owners and deadlines are in the course handoff.
 
 | Brief task | Evidence | State |
 | --- | --- | --- |

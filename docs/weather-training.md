@@ -46,7 +46,7 @@ This independently recomputes errors, checks target identity and checkpoint/sour
 
 ## Remaining scope
 
-Weather development and the October 9 final calendar-partition evaluation are complete, with the overlap limitation below. The remaining time-series assignment work is FordA reproduction, reflection, and rubric/submission packaging; follow the [October 11 course handoff](../../HANDOFF.md). No additional seed, model search, budget extension, Transformer/YOLO run or publication is implied by this stage.
+Weather development and the October 9 final calendar-partition evaluation are complete, with the overlap limitation below. The remaining time-series assignment work is FordA reproduction, reflection, and rubric/submission packaging; follow the October 11 course handoff. No additional seed, model search, budget extension, Transformer/YOLO run or publication is implied by this stage.
 
 ## October 2 completed checkpoint
 

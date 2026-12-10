@@ -32,4 +32,4 @@ The relocated data restoration and original offline audit passed against hash-ma
 
 ## Shared support and source export
 
-The core project path and historical phase-two layout are distinguished in [the shared reproduction contract](../../SHARED-REPRODUCTION.md). Phase-two launchers require the parent orchestration source and some sibling time-series helpers/environment; the publication candidate includes those common sources. Old ledgers/claims/caches remain excluded, and old launch commands are not generic future-run instructions.
+The core project path and historical phase-two layout are distinguished in the shared reproduction contract. Phase-two launchers require the parent orchestration source and some sibling time-series helpers/environment; the publication candidate includes those common sources. Old ledgers/claims/caches remain excluded, and old launch commands are not generic future-run instructions.
