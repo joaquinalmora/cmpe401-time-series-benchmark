@@ -1,8 +1,10 @@
 # Local packaging review — October 23, 2026
 
+> **October packaging notes** · [Project checklist](submission-checklist.md)
+
 Interpretation/reflection review retained the negative supplied FordA baseline, non-capacity-matched single-seed M/P/A/AP limits, partial pooling status, raw-weather overlap and inconclusive C1–ridge superiority. The 27-fit external development panel is complete; MiniRocket passed a descriptive screen, FCN won Wafer and ECG200 is small/seed-sensitive. The October 15 reflection’s closing future-phase wording is historical; the current handoff/checklist supersede that status. No additional fit is needed.
 
-Source, attribution and reproduction instructions were reviewed against the current README/checklist and [shared reproduction contract](../../SHARED-REPRODUCTION.md). Existing pinned third-party notices/licenses remain in the selected project inventory. Model weights are replaced by reproduction instructions; full fresh-install retraining remains unverified.
+Source, attribution and reproduction instructions were reviewed against the current README/checklist and shared reproduction contract (outside this repository, `../../SHARED-REPRODUCTION.md`). Existing pinned third-party notices/licenses remain in the selected project inventory. Model weights are replaced by reproduction instructions; full fresh-install retraining remains unverified.
 
 ## Concrete source export
 
@@ -23,6 +25,6 @@ python3 -B scripts/verify_course_export.py --output outputs/source-export-NEW
 
 This performs source copying, hashing and link classification only. It never starts training, scoring or public upload. Existing source and historical exports remain untouched. Human review of authorship, claims, attribution and the exact inventory remains necessary before separately authorized publication/submission.
 
-[Isolated-source checks](../reports/isolated-source-20261023/summary.md) now verify disposable source/config/CLI/report paths with stated environment limits. The subsequent [fresh main-environment receipt](../reports/fresh-main-environments-20261023/summary.md) verifies actual normal-Terminal installation and selected source acceptance. The main-installation blocker is resolved; optional environments/full retraining remain outside scope.
+[Isolated-source checks](../isolated-source-20261023/summary.md) now verify disposable source/config/CLI/report paths with stated environment limits. The subsequent [fresh main-environment receipt](../../reports/fresh-main-environments-20261023/summary.md) verifies actual normal-Terminal installation and selected source acceptance. The main-installation blocker is resolved; optional environments/full retraining remain outside scope.
 
-The prepared fresh-dependency verifier deliberately retains the earlier712-file diagnostic snapshot. The newer horizon-ready candidate additionally includes the prepared/active YOLO horizon launcher, protocol, tests and startup documentation. Neither source bundle contains running model/data/ledger outputs.
+The prepared fresh-dependency verifier deliberately retains the earlier 712-file diagnostic snapshot. The newer horizon-ready candidate additionally includes the prepared/active YOLO horizon launcher, protocol, tests and startup documentation. Neither source bundle contains running model/data/ledger outputs.

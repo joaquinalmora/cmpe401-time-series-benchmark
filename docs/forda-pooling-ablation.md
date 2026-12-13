@@ -46,7 +46,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B tests/e2e_forda_pooling_features.p
 
 Expected JSON includes `passed: true`, `checks.source.feature_shape: [2, 1]`, `checks.corrected.feature_shape: [2, 500]`, and maximum between-sequence differences `0.0` and `2.0`. The [October 15 receipt](../reports/forda-pooling-features-20261015.json) retains those values and source hashes.
 
-The separate [M/P/A/AP comparison](forda-attention-study.md) selected the MLP M, whose frozen final assessment was **86.0606% accuracy (1,136/1,320)**. The October pooling-only ablation's latest complete epoch reached **75.4508% development accuracy** and its run remains partial. These results belong to different experiments and evaluation splits. The synthetic feature check establishes the pooling mechanism; the M/P/A/AP study measures the separately defined model alternatives.
+The separate [M/P/A/AP comparison](methods/forda-attention-study.md) selected the MLP M, whose frozen final assessment was **86.0606% accuracy (1,136/1,320)**. The October pooling-only ablation's latest complete epoch reached **75.4508% development accuracy** and its run remains partial. These results belong to different experiments and evaluation splits. The synthetic feature check establishes the pooling mechanism; the M/P/A/AP study measures the separately defined model alternatives.
 
 Source: [official Keras example](https://keras.io/examples/timeseries/timeseries_classification_transformer/), pinned revision `09fead820fa3aa993a6b49e62f97030a0452ae81`. Exact fetched source bytes and hashes remain in `reports/forda-pooling-investigation-20261015/`; original prepared notebooks and `notebooks/sources.json` are unchanged.
 

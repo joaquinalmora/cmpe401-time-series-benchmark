@@ -1,6 +1,6 @@
 # FordA M/P/A/AP training and recovery
 
-This is a new development study; neither the original negative baseline nor the partial pooling ablation is replaced. The [architecture specification](forda-attention-study.md) and [resource pilots](forda-study-pilots.md) define the four arms. Official TEST remains reserved. Pilot checkpoints never initialize these runs.
+This is a new development study; neither the original negative baseline nor the partial pooling ablation is replaced. The [architecture specification](forda-attention-study.md) and [resource pilots](../../archive/notes/forda-study-pilots.md) define the four arms. Official TEST remains reserved. Pilot checkpoints never initialize these runs.
 
 ## Frozen training and selection
 

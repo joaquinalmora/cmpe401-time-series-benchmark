@@ -12,7 +12,7 @@ Do not refit on TRAIN+development. Inputs retain original row order and numerica
 
 ## One pass, durable caches
 
-The real-model synthetic E2E passed in 94.31s with peak sampled process-tree RSS 558MB and no resource stop: [retained verification](../reports/forda-final-e2e-20261015.json). It covers serialized models, integrity checks, known metrics, a different final winner retaining the development candidate, ambiguous/duplicate pass refusal, cache-only export recovery, accounted pending-only continuation, detached trainer refusal and between-pass SIGTERM. It used synthetic data only. Production freeze/evaluation still follows the completed study's interpretation and actual-checkpoint synthetic preflight.
+The real-model synthetic E2E passed in 94.31s with peak sampled process-tree RSS 558MB and no resource stop: [retained verification](../../reports/forda-final-e2e-20261015.json). It covers serialized models, integrity checks, known metrics, a different final winner retaining the development candidate, ambiguous/duplicate pass refusal, cache-only export recovery, accounted pending-only continuation, detached trainer refusal and between-pass SIGTERM. It used synthetic data only. Production freeze/evaluation still follows the completed study's interpretation and actual-checkpoint synthetic preflight.
 
 Planned commands from the project root, only with the heavy-compute slot idle and a fresh assessment output:
 

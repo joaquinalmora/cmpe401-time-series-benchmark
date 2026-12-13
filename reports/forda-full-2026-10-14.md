@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Training completed normally at **10:03 p.m. October 14 (America/Vancouver)**, stopping after 25 epochs under the predeclared patience-10 rule. The minimum-development-loss checkpoint is epoch 15. The run made 9,000 Adam updates on all 2,880 prepared training examples. This is a completed adapted training run with an unsuccessful classification outcome, not a useful classifier or a completed time-series submission.
+Training completed normally at **10:03 p.m. October 14 (America/Vancouver)**, stopping after 25 epochs under the predeclared patience-10 rule. The minimum-development-loss checkpoint is epoch 15. The run made 9,000 Adam updates on all 2,880 prepared training examples. Development accuracy matched the training-majority baseline at every recorded epoch.
 
 | Development measure | Result |
 | --- | ---: |
@@ -21,9 +21,9 @@ Confusion matrix (rows true, columns predicted): `[[370, 0], [351, 0]]`.
 
 Total supervised wall time was **8,575.29 seconds (2 h 22 min 55 s)**; peak sampled worker-tree RSS was **1,693,974,528 bytes (1.694 GB)**. No time/memory limit was hit. Two numerical CPU threads, local compute, no paid compute or new data downloads.
 
-The independent verification recomputes development accuracy/cross entropy from retained predictions, checks the original TRAIN row identities and disjoint 2880/721 split, verifies finite normalized probabilities, computes the training-only majority reference, and verifies the selected model/variable/configuration hashes. It does not load a model or run inference while YOLO trains.
+The independent verification recomputes development accuracy/cross entropy from retained predictions, checks the original TRAIN row identities and disjoint 2880/721 split, verifies finite normalized probabilities, computes the training-only majority reference, and verifies the selected model/variable/configuration hashes. The check used cached predictions without loading a model.
 
-[Verification receipt](forda-full-20261014-verification.json) · [run receipt](../outputs/forda-full-20261014/result.json) · [history and continuation state](../outputs/forda-full-20261014/state.json) · [frozen selection](../outputs/forda-full-20261014/selection-freeze.json).
+The [verification receipt](forda-full-20261014-verification.json) records the checks. The run receipt, continuation state and selection record remain in the local `outputs/forda-full-20261014/` directory.
 
 ## Recipe and limitations
 
@@ -31,21 +31,14 @@ The hash-checked pinned notebook supplies the architecture and Adam learning rat
 
 The run did not restart during full training; its selected checkpoint reload was verified. Separate bounded E2E checks established mid-epoch/epoch-boundary continuation with exact integer generator state and explicit float32 numerical tolerances. This is a single seed and an adapted reproduction. It does not reproduce a claimed upstream accuracy or establish Transformer-versus-LSTM superiority across different datasets/tasks.
 
-**Official FordA TEST remains unscored.** Frozen selection precedes any later final scoring. No retuning, new architecture, or replacement run was launched in response to this result.
+The October 14 run used only the official TRAIN split. The [October 15 assessment](forda-final-2026-10-15.md) scored this checkpoint once on official TEST after the selection was fixed.
 
 ## Static architecture diagnosis
 
 The local pinned model takes `(500, 1)` inputs. Each attention/feed-forward residual branch ends in `LayerNormalization` with its default final-axis normalization while that axis has only one feature. Normalizing a singleton channel yields the learned offset, independent of the signal. Consequently, the residual blocks preserve the original sequence plus learned constants. `GlobalAveragePooling1D(data_format="channels_last")` then averages the 500 time positions, leaving only the sequence mean plus those constants for the classifier.
 
-All 3,601 supplied TRAIN sequences have means near zero: the largest absolute mean in the stored input values is 7.744e-9. This is a structural information bottleneck in the local architecture and accounts for the nearly constant classifier input in exact arithmetic, consistent with the saved majority-only predictions. The intended pooling convention in the supplied/upstream example still needs checking before a separately identified correction. This diagnosis used source inspection and TRAIN input statistics; no new model training or TEST scoring occurred.
+All 3,601 supplied TRAIN sequences have means near zero: the largest absolute mean in the stored input values is 7.744e-9. This is a structural information bottleneck in the local architecture and accounts for the nearly constant classifier input in exact arithmetic, consistent with the saved majority-only predictions. This diagnosis used source inspection and TRAIN input statistics; no new model training or TEST scoring occurred.
 
-## Remaining work
+## Follow-up
 
-- Check the intended pooling convention against the supplied/original example before a separately labelled correction of the verified local information bottleneck. Preserve this run and its negative outcome.
-- If a change is justified, record its hypothesis/recipe and use development data only; do not silently relabel it as this reproduction.
-- Complete the frozen-config final assessment, honest Transformer/LSTM reflection and reproducibility/package checks. Weather results and their overlap caveat remain unchanged.
-- Obtain the detailed instructor-defined submission-component list before the final submission check.
-
-## Overnight queue at 10:11 p.m. October 14
-
-YOLO 640 started automatically after FordA completed, at 10:03 p.m. It is progressing through its first full-data epoch; no completed-epoch metrics are available yet. YOLO 320 remains queued behind a completed 640 run, subject to the shared 8:45 a.m. cutoff. This checkpoint does not claim either YOLO experiment is complete.
+The [source check](../docs/forda-pooling-ablation.md) confirmed the pooling convention in both the pinned notebook and the upstream Python source. The [completed pooling ablation](forda-round2-20261130/summary.md) reached 84.88% on development data. The original result above is unchanged.

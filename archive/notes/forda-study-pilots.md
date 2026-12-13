@@ -19,7 +19,7 @@ The initial design permits at most 50 epochs, patience 10 and four aggregate hou
 
 ## Measured production pilot — October 15
 
-All four production pilots passed: [aggregate receipt](../outputs/forda-study-pilot-production-20261015/receipt.json), [timing summary](../outputs/forda-study-pilot-production-20261015/timing-summary.json). The [tiny E2E receipt](../outputs/forda-study-pilot-qa-20261015T125824899160/e2e-receipt.json) also passed.
+All four production pilots passed: aggregate receipt (local file `outputs/forda-study-pilot-production-20261015/receipt.json`), timing summary (local file `outputs/forda-study-pilot-production-20261015/timing-summary.json`). The tiny E2E receipt (local file `outputs/forda-study-pilot-qa-20261015T125824899160/e2e-receipt.json`) also passed.
 
 | Arm | Parameters | Startup/build/data (s) | 64 updates (s) | 721 dev forward (s) | Save / reload (s) | Peak RSS (MB) | Projected epoch (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|

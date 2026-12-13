@@ -1,11 +1,13 @@
-# Interpretation of the frozen2025 assessment
+# Interpreting the 2025 weather results
 
-All8,581common12-hour targets completed. C1MAE2.3034°C is lower in point estimate than historical-referenceB02.3636°C, laggedridge2.3530°C, dailyseasonal2.6155°C and persistence5.0031°C. Ridgealpha1was selected solely on8,396historical2014development targets after fitting43,645TRAINtargets. It was not selected using2025errors.
+Across 8,581 common 12-hour targets at the Jena station, C1 had the lowest observed MAE (2.3034 °C), followed by lagged ridge regression (2.3530 °C), B0 (2.3636 °C), the daily seasonal forecast (2.6155 °C) and persistence (5.0031 °C). Ridge used 43,645 training targets. Its penalty of α = 1 was selected exclusively on 8,396 development targets from 2014.
 
-The primary C1−ridgeMAE is−0.04965°C (about2.1% of ridgeMAE). Its prespecified14-calendar-day moving-block95%interval is[−0.15641,+0.05255]°C. The interval crosseszero: **superiority over the strongest cheap reference is inconclusive**. C1−B0 is descriptively−0.06020°C; this is not the primary inferential contrast. Monthly rankings vary, including months when ridge beatsC1, and do not select a new model.
+The prespecified difference in MAE (C1 minus ridge) was −0.04965 °C, about 2.1% of ridge MAE. The 95% moving-block bootstrap interval, using blocks of 14 calendar days, ran from −0.15641 to +0.05255 °C. It includes zero, leaving the advantage over ridge uncertain. Ridge outperformed C1 in some months. The monthly rankings and the −0.06020 °C difference between C1 and B0 were descriptive and played no part in model selection.
 
-The existing C1 recipe retains useful predictive performance later at the same documented station, with no new-period refit or normalization. This strengthens the temporal account beyond the old partly exposed finaldates, without isolating architecture, instrumentation change, climate causality or cross-station generalization. Original weatherresults remain untouched.2025is now an exposed, closed assessment;2026 remains completely reserved. No threshold, checkpoint, alpha or year is changed after these outcomes.
+C1 retained useful accuracy years later at the same station without refitting or updating normalization. This comparison extends the earlier assessment, whose dates partly overlapped the raw example's validation period. Changes in instrumentation could have contributed. This design cannot isolate architectural effects, attribute changes to climate or establish performance at other stations.
 
-Inference completed12.285s with sampledpeak0.458GB. Real synthetic-model QA, ridge preparation and inference are separately charged in the shared immutable ledger. The one-time claim staysused. Cached report/target/prediction hashes and alignedtimestamps are verified; [Independent Astra cached audit](independent-review.md) reproduced the metrics, ridge selection and primary block interval without model inference.
+The 2025 results were final. No threshold, checkpoint, penalty or evaluation year was changed afterward. The 2026 data remained reserved until the [separate November assessment](../weather-round2-20261130/summary.md).
+
+Inference took 12.285 s with peak sampled memory of 0.458 GB. The ledger records synthetic checks, ridge preparation and inference separately and retains the one-time claim. The [independent cached audit](independent-review.md) verified file hashes and timestamp alignment and reproduced the metrics, penalty selection and primary interval without another inference pass.
 
 [Measured report](summary.md) · [Metrics, monthly errors and block method](results.json) · [Cached verification](verification.json) · [Pre-outcome protocol](../../docs/weather-2025-transfer-plan.md).

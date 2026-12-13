@@ -12,7 +12,7 @@ FordB is used rather than Wafer or ECG200 because it has the largest development
 
 ## Selection (fixed from the October 20 development panel only)
 
-Source: [external panel summary](../reports/external-panel-main-recovered-20261020/summary.md), 3 methods × 3 seeds on FordB TRAIN-only fitting/development splits.
+Source: [external panel summary](../../reports/external-panel-main-recovered-20261020/summary.md), 3 methods × 3 seeds on FordB TRAIN-only fitting/development splits.
 
 - **Method:** highest mean development balanced accuracy on FordB → **MiniRocket** (95.91%; FCN 91.80%, M 89.81%).
 - **Seed:** the median-scoring seed of that method, so the single fit is neither the luckiest nor the unluckiest → **seed 401** (95.86%; seeds 402 and 403 scored 95.32% and 96.55%).

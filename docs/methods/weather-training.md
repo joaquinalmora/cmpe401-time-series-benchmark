@@ -1,5 +1,7 @@
 # Bounded weather training and continuation
 
+> **First round, October 2026.** [Final benchmark and reflections](../../reports/benchmark-reflection-2026-10-15.md) · [Second round](../../reports/weather-round2-20261130/summary.md)
+
 Prepared October 2, 2026. Current implementation lives in `/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark`; older handoffs name the former Desktop location.
 
 ## Run controls
@@ -44,13 +46,14 @@ Post-run report/plot generation:
 
 This independently recomputes errors, checks target identity and checkpoint/source/raw hashes, then saves the report, curves, comparison plot and monthly development errors. It refuses to overwrite an existing report unless `--refresh` is explicit; refreshed reports retain the previous version. Exact launch commands and the overall batch budget are recorded in each `suite.json`.
 
-## Remaining scope
+<details>
+<summary>October run history and status at the time</summary>
 
 Weather development and the October 9 final calendar-partition evaluation are complete, with the overlap limitation below. The remaining time-series assignment work is FordA reproduction, reflection, and rubric/submission packaging; follow the October 11 course handoff. No additional seed, model search, budget extension, Transformer/YOLO run or publication is implied by this stage.
 
 ## October 2 completed checkpoint
 
-[Full results and verification](../reports/weather-experiments-20261003T034110177251Z.md). The five runs completed in 564.3 seconds, peak monitored worker-tree RSS 0.754 GB. The main acceptance receipt is at `outputs/weather-e2e-20261003T033906471230Z/e2e-receipt.json`. The timestamp regression receipt is at `outputs/weather-timestamps-e2e-20261003T035418694982Z/timestamp-e2e-receipt.json`.
+[Full results and verification](../../reports/weather-experiments-20261003T034110177251Z.md). The five runs completed in 564.3 seconds, peak monitored worker-tree RSS 0.754 GB. The main acceptance receipt is at `outputs/weather-e2e-20261003T033906471230Z/e2e-receipt.json`. The timestamp regression receipt is at `outputs/weather-timestamps-e2e-20261003T035418694982Z/timestamp-e2e-receipt.json`.
 
 The completed original worker exported raw timestamps in microseconds while labeling them nanoseconds. Training/selection/numerical scores were unaffected. Original prediction bytes and code are preserved in the suite; a separately checksummed derivative corrects the dates and verifies all numerical arrays unchanged. `scripts/correct_weather_timestamps.py` reproduces that correction on an original uncorrected completed raw run; the current worker exports explicit nanoseconds. `selection-freeze.json` binds the four configurations/checkpoints and chooses C1 from cleaned development MAE only. Raw validation overlaps 17,002 cleaned test timestamps, so do not describe those years as blind across all tracks.
 
@@ -58,6 +61,8 @@ At the October 2 checkpoint, next work was final evaluation of the fixed cleaned
 
 ## October 9 final evaluation complete
 
-[Final results and bounded FordA pilot](../reports/final-weather-and-forda-pilot-2026-10-09.md). All four frozen weather models were evaluated on the 17,121 predeclared final targets. C1 remains selected: final MAE 2.1368°C versus B0 2.1452°C and persistence 4.5173°C. Evaluation took 20.3 seconds, peak monitored RSS 0.481 GB. Checkpoint/config hashes and independently recomputed original-unit errors passed verification. The original raw-validation overlap remains explicit; no tuning followed final scores.
+[Final results and bounded FordA pilot](../../reports/final-weather-and-forda-pilot-2026-10-09.md). All four frozen weather models were evaluated on the 17,121 predeclared final targets. C1 remains selected: final MAE 2.1368°C versus B0 2.1452°C and persistence 4.5173°C. Evaluation took 20.3 seconds, peak monitored RSS 0.481 GB. Checkpoint/config hashes and independently recomputed original-unit errors passed verification. The original raw-validation overlap remains explicit; no tuning followed final scores.
 
 `outputs/weather-final-20261009/` holds predictions, monthly errors, plot, config/result/control/log files and verification. `outputs/weather-experiments-20261003T034110177251Z/final-evaluation-claim.json` prevents automatic repeat final scoring. Use the retained predictions to audit the final results. Weather evaluation is complete; remaining assignment work is full FordA reproduction, reflection/rubric and submission.
+
+</details>

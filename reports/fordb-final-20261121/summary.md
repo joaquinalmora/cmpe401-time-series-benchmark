@@ -1,6 +1,6 @@
 # FordB reserved final — November 21, 2026
 
-One saved MiniRocket classifier (seed 401), selected on TRAIN-only development data before TEST was extracted, scored once on the official FordB TEST set. [Frozen and reviewed protocol](../../docs/fordb-final-20261121.md)
+One saved MiniRocket classifier (seed 401), selected on TRAIN-only development data before TEST was extracted, scored once on the official FordB TEST set. [Frozen and reviewed protocol](../../docs/methods/fordb-final-20261121.md)
 
 | | Development (TRAIN-only, 728 rows) | TEST (810 rows) |
 | --- | --- | --- |

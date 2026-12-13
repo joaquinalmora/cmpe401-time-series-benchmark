@@ -1,5 +1,7 @@
 # Overnight experiment results October 15 2026
 
+> **October training log** · [Final time-series results](../../reports/results.md)
+
 All three scheduled training jobs completed normally, sequentially, and within the authorized overnight window. The queue ran from **7:40 p.m. October 14 to 5:50 a.m. October 15**, America/Vancouver. No further training was started after it ended. The temporary progress heartbeat is now paused. Checkpoints, histories, settings and receipts are retained; no paid compute or publication occurred.
 
 | Work | Completed outcome | Remaining |
@@ -14,4 +16,4 @@ FordA's selected checkpoint predicts class 0 for every development example. Its 
 
 **Official FordA TEST and VisDrone test-dev remain unscored.** Completed weather results and their overlap caveat are unchanged. Neither project is submission-complete. The next work is the FordA recipe check/correction decision, YOLO validation diagnostics and improvement cycle, final frozen evaluation, required reflection, reproducibility and detailed rubric/submission checks.
 
-[FordA result and diagnosis](forda-full-2026-10-14.md) · [YOLO resolution comparison](../../yolo-detection/reports/resolution-comparison-2026-10-15.md) · [queue completion](../outputs/overnight-20261014/state.json) · [course handoff](../../HANDOFF.md).
+[FordA result and diagnosis](../../reports/forda-full-2026-10-14.md) · YOLO resolution comparison (outside this repository, `../../yolo-detection/reports/resolution-comparison-2026-10-15.md`) · queue completion (local file `outputs/overnight-20261014/state.json`) · course handoff (outside this repository, `../../HANDOFF.md`).

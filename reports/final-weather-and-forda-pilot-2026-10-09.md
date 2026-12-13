@@ -1,6 +1,6 @@
 # Final weather evaluation and FordA pilot — October 9, 2026
 
-The four predeclared weather configurations have completed final calendar-partition evaluation. C1 remains selected using the earlier development-only rule. This is a single-seed result; original raw-example validation already exposed 17,002 of these 17,121 timestamps, so the dates are not a wholly blind holdout across both tracks. No tuning or new variants followed the final scores.
+The four predeclared weather configurations have completed final calendar-partition evaluation. C1 remains selected using the earlier development-only rule. This is a single-seed result; original raw-example validation already exposed 17,002 of these 17,121 timestamps, so the dates are not a wholly blind holdout across both tracks. The [November follow-up](weather-round2-20261130/summary.md) used a separate 2026 evaluation period.
 
 | Model | Development MAE °C | Final MAE °C | Final RMSE °C |
 | --- | ---: | ---: | ---: |
@@ -28,9 +28,9 @@ A simple 150-epoch ceiling projection using this epoch's training plus validatio
 
 The pilot saves whole-model optimizer checkpoints and progress, but exact stochastic stop/resume equivalence is not verified because the architecture uses dropout. Establish that behavior before scheduling longer continuation; no automatic multi-hour run has begun.
 
-## Reproduction and remaining work
+## Original run commands
 
-Commands (from the project root, use a fresh output directory for QA/pilot repeats):
+These are the original commands from the project root. The final assessment is closed. Use fresh output directories for pilot repeats.
 
 ```sh
 .venv/bin/python -B tests/e2e_weather_final.py
@@ -41,8 +41,6 @@ Commands (from the project root, use a fresh output directory for QA/pilot repea
 
 The actual final-weather command above is already complete. The saved claim prevents repeat final scoring; use retained predictions for verification. QA compares known development scores without opening final targets. The FordA command is one epoch maximum and has a 15-minute cap. The reused independent supervisor monitors worker-tree RSS/time, allows at most 15 seconds for graceful saving, then terminates its owned worker group. Brief RSS overshoot between 0.1-second polls is possible.
 
-No paid compute, downloads or remote publication. Solo participation is confirmed. Video scope approval is confirmed by the October 4 discussion; human video review and the full course rubric remain pending. The recorded Tolaria Vault path no longer exists, so this checkpoint is saved in the implementation project.
-
-Remaining technical work: complete FordA baseline reproduction within an agreed longer schedule, then the required reflection and submission packaging. YOLO full baseline/experiments are separate. Weather final results are complete with the overlap limitation disclosed.
+The pilot used local compute without additional downloads. The [full run](forda-full-2026-10-14.md) later completed 25 epochs. [Benchmark and reflection](benchmark-reflection-2026-10-15.md)
 
 Evidence: `outputs/weather-final-20261009/verification.json`, per-stage config/result/control/log files, frozen weather checkpoint hashes, and the FordA checkpoint/prediction/split files.

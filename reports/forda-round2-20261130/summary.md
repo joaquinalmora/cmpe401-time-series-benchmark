@@ -1,8 +1,8 @@
 # FordA Transformer, second round
 
-November 30, 2026. The supplied Keras Transformer predicted one class for every FordA development series (51.32%). This round asks two questions, under rules written before any run ([protocol](../../docs/forda-round2-protocol.md)): does a current Transformer design work on FordA, and does the supplied model learn once its pooling is fixed? FordA TEST was scored once in October and stays closed, so every number here is development accuracy on the 2,880/721 split from the official TRAIN file that all earlier FordA work used. That split has been seen many times, so these are descriptive results, not test claims.
+November 30, 2026. The supplied Keras Transformer predicted one class for every FordA development series (51.32%). This round asks two questions, under rules written before any run ([protocol](../../docs/forda-round2-protocol.md)): does a current Transformer design work on FordA, and does the supplied model learn once its pooling is fixed? FordA TEST was scored once in October and stays closed, so all accuracy comparisons here use development data on the 2,880/721 split from the official TRAIN file that all earlier FordA work used. That split has been seen many times, so these are descriptive results, not test claims.
 
-## Part 2: a patch Transformer
+## Patch Transformer
 
 PatchTST-style design (Nie et al., 2023): each 500-reading series is cut into 25 non-overlapping patches of 20 readings, each patch is embedded to 64 features with fixed sine/cosine positions, then three pre-norm encoder blocks and an average over patches. PM is the same model with attention replaced by a per-patch layer, so patches never exchange information before the final average. Adam 0.001, batch 32, up to 100 epochs, stop after 15 epochs without lower development cross entropy, keep the lowest.
 
@@ -18,12 +18,12 @@ PatchTST-style design (Nie et al., 2023): each 500-reading series is cut into 25
 PT has 102,018 parameters and PM 77,058. Peak memory was 0.6 GB.
 
 - **The patch Transformer works** by the rule set in advance. PT reached 90.85% median development accuracy (range 89.60–90.98%) on the split used throughout, above the MLP M's 87.10% (range 87.10–88.07%) and far above the supplied Transformer's 51.32%.
-- **Attention helps by the predeclared rule, narrowly.** PT's median accuracy is 1.53 points above PM's (89.32%, range 89.04–89.74%), and PT is higher on all three seeds. Most of the gain over the supplied model comes from patching itself: PM already reaches 89.32% without any exchange between patches.
-- **The probabilities do not back the attention gain.** PM has the lower median cross entropy (0.2316 against 0.2534), so PT classifies slightly more series correctly but is less well calibrated. The accuracy verdict stands as defined, with this caveat.
+- PT met the prespecified accuracy criterion. Its median exceeded PM's by 1.53 percentage points, and PT scored higher on all three seeds. PM still reached a median of 89.32% (range 89.04–89.74%) without exchanging information between patches. Both variants changed the supplied model in several ways, and PT had 24,960 more parameters than PM. These comparisons cannot isolate the effect of patching alone.
+- PM had lower median cross-entropy (0.2316 versus 0.2534 for PT), despite PT's higher accuracy. The accuracy comparison was specified in advance. Cross-entropy alone cannot establish which model was better calibrated.
 - **PT peaks early.** Its selected epochs are 7 to 10, after which development cross entropy rises. No selected epoch is near the 100-epoch limit.
 - **It is not the best model on this split.** MiniRocket (93.07%, range 93.07–93.20%) and the convolutional network FCN (95.56%, range 90.85–96.53%) used their own complete recipes and reached higher medians. PT's median is below MiniRocket's whole range.
 
-| Development references on the same split | Median accuracy (3 seeds) |
+| Development references on the same split | Development accuracy |
 | --- | ---: |
 | Supplied Transformer (one seed) | 51.32% |
 | Supplied Transformer, pooling fixed (one seed) | 84.88% |
@@ -33,9 +33,9 @@ PT has 102,018 parameters and PM 77,058. Peak memory was 0.6 GB.
 | MiniRocket | 93.07% |
 | FCN | 95.56% |
 
-These compare complete recipes (learning rate, batch, budget), not architectures in isolation.
+The two supplied-model rows each show a single run. All other rows show medians over three seeds. Learning rate, batch size and training budget vary across these comparisons.
 
-## Part 1: the supplied model with its pooling fixed
+## Supplied model with corrected pooling
 
 The supplied model with only its pooling changed to `channels_first` (seed 401, batch 8, Adam 1e-4, patience 10) trained for 52 epochs and kept epoch 42: **612 of 721 development series correct, 84.88%**, cross entropy 0.3759. The same model with the original pooling predicted one class for every series (51.32%). It took 5.2 hours of CPU time across 17 sessions of at most 30 minutes, with the laptop asleep in between; peak memory was 1.76 GB.
 
@@ -44,8 +44,8 @@ The supplied model with only its pooling changed to `channels_first` (seed 401, 
 | Development accuracy | 63.25% | 75.45% | 80.72% | 82.39% | 82.94% | 84.88% | 84.47% |
 
 - **Reproducible.** The first seven epochs have exactly the same number of correct series as the October partial run of the same ablation.
-- **One setting was the whole failure.** With the classifier given the full sequence, the supplied model learns. 84.88% on development is close to the roughly 85% test accuracy the tutorial page reports, though the tutorial's figure is on the official TEST set with batch 64, so the two are not directly comparable.
-- **It is not evidence for attention.** The attention blocks still normalize a single channel, so each block's branch reduces to learned constants and the model is in effect the input sequence fed to the tutorial's MLP head. It lands just below the separate MLP M (87.10% median), which is that kind of model.
+- Changing only the pooling raised development accuracy from 51.32% to 84.88%. The tutorial reports about 85% on official TEST using batch 64. The different split and batch size prevent a direct comparison.
+- The residual branches still normalize a single channel, which reduces their contributions to learned constants. Retaining the sequence gives the MLP classifier access to the original temporal pattern. This explains why the model can learn without showing that attention contributed. The separate MLP M reached a median of 87.10%.
 
 [Result, history and selection](corrected-tutorial.json)
 

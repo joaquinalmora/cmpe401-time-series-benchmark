@@ -18,8 +18,8 @@ From the time-series project root, install the local package in a Python 3.11+ v
 
 ```bash
 python -m pip install ./sealedbench
-python reports/lookahead-audit-20261118/bea/verify.py --output /tmp/gdp-replay.json
-cmp reports/lookahead-audit-20261118/bea/report.json /tmp/gdp-replay.json
+python archive/lookahead-audit-20261118/bea/verify.py --output /tmp/gdp-replay.json
+cmp archive/lookahead-audit-20261118/bea/report.json /tmp/gdp-replay.json
 ```
 
 The pre-run protocol SHA-256 is `c432f7c890d9a55883359c37c478c580e0110c72e433e082f122e81ddf9225b8`. Two runs with the same installed CLI produced a byte-identical report with SHA-256 `f8b0aacf1d0a1a759fde86d05e25e76c2d9468e7256a0672a2e2f76d2ea9eb61`.

@@ -39,4 +39,4 @@ First run `.venv/bin/python -B tests/e2e_protocol.py` and note its new output di
 
 Each wrapper enforces a 240-second hard subprocess timeout and writes a fresh timestamped output directory with log, selected rows, result JSON and E2E receipt. The training loop stops at batch boundaries after 150 seconds or its fixed 24/32 steps. No trained checkpoint from a timing pilot is used as a project baseline.
 
-Measured artifacts: [Transformer](../outputs/throughput-transformer-20260926T181603935098Z/result.json), [LSTM](../outputs/throughput-lstm-20260926T181748800735Z/result.json), [retained receipts](throughput-receipts.json). Data rules and experiment matrix: [evaluation protocol](../docs/evaluation-protocol.md).
+Measured artifacts: [Transformer and LSTM results and receipts](../../reports/throughput-receipts.json). Data rules and experiment matrix: [evaluation protocol](../../docs/methods/evaluation-protocol.md).

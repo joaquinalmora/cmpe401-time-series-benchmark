@@ -23,7 +23,7 @@ From the `time-series-benchmark` project root using an interpreter with NumPy in
 
 ```bash
 python sealedbench/tests/e2e_forecast_audit.py --output /tmp/lookahead-replay
-diff reports/lookahead-audit-20261118/latest_revision.json /tmp/lookahead-replay/latest_revision.json
+diff archive/lookahead-audit-20261118/latest_revision.json /tmp/lookahead-replay/latest_revision.json
 ```
 
 The test also exercises stochastic output, an unavailable required input, refusal to overwrite a report, and insufficient evidence when all rows have already been published. [Verification receipt](receipt.json) · [Input archive](../../sealedbench/examples/forecast/observations.csv) · [Forecast adapters](../../sealedbench/examples/forecast/adapters.py) · [CLI contract and limitations](../../sealedbench/README.md#audit-a-forecasting-pipeline-for-look-ahead)

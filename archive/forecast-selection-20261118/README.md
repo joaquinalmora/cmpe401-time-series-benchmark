@@ -42,9 +42,9 @@ Use unused output paths. The replay and test use Python's standard library.
 
 ```sh
 python3 sealedbench/forecast_selection/replay.py \
-  --releases reports/forecast-selection-20261118/releases.csv \
+  --releases archive/forecast-selection-20261118/releases.csv \
   --start 2022Q1 --end 2024Q4 --output /tmp/gdp-selection.json
-cmp reports/forecast-selection-20261118/results.json /tmp/gdp-selection.json
+cmp archive/forecast-selection-20261118/results.json /tmp/gdp-selection.json
 python3 sealedbench/forecast_selection/e2e.py --output /tmp/gdp-selection-e2e
 ```
 

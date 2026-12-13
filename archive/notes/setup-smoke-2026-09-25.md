@@ -1,14 +1,16 @@
 # Setup and smoke checks — September 25, 2026
 
+> **September setup checks** · [Benchmark and reflections](../../reports/benchmark-reflection-2026-10-15.md)
+
 Steps 2–4 are complete for the time-series project: isolated environment, local Git repository, source-backed data preparation, and a small train/save/reload check for both architectures. No full baseline or final-test score has been produced.
 
 ## Environment and data
 
-Python 3.12.14, TensorFlow 2.21.0, Keras 3.15.1, NumPy 2.5.3. The 122-package environment passed `uv pip check`; exact installed versions are in [requirements.lock.txt](../requirements.lock.txt), captured on macOS/Apple Silicon with Python 3.12. The lock is a platform-specific environment snapshot, not a guarantee for other platforms. Local branch: `codex/setup-smoke`; no commits or remote publishing were performed.
+Python 3.12.14, TensorFlow 2.21.0, Keras 3.15.1, NumPy 2.5.3. The 122-package environment passed `uv pip check`; exact installed versions are in [requirements.lock.txt](../../requirements.lock.txt), captured on macOS/Apple Silicon with Python 3.12. The lock is a platform-specific environment snapshot, not a guarantee for other platforms. Local branch: `codex/setup-smoke`; no commits or remote publishing were performed.
 
 - FordA: **3,601 training / 1,320 test examples**, each with 500 signal values and labels -1/+1. Smoke uses separate samples from training only; official test labels were inspected for schema, not scored.
 - Jena Climate: **420,551 records** and 14 numerical features plus timestamp. Seven features are used by the supplied model.
-- [Data audit](data-audit.json) records pinned FordA revision, source URLs, local SHA-256 hashes, counts, and anomalies. Raw data is unchanged. Checksums verify the retained downloads; independent publisher digests were unavailable.
+- [Data audit](../../reports/data-audit.json) records pinned FordA revision, source URLs, local SHA-256 hashes, counts, and anomalies. Raw data is unchanged. Checksums verify the retained downloads; independent publisher digests were unavailable.
 
 ## Verified small runs
 
@@ -23,7 +25,7 @@ Both had finite loss, changed model weights, finite output, saved models, and id
 
 Small evidence snapshots are retained in `reports/setup-smoke-result.json` and `reports/setup-smoke-e2e-receipt.json` alongside this report, outside the ignored output directory.
 
-Evidence: [result JSON](../outputs/smoke-20260926T012906940935Z/result.json), [E2E receipt](../outputs/smoke-20260926T012906940935Z/e2e-receipt.json), [execution log](../outputs/setup-smoke-run.log). Saved `.keras` models, test inputs, predictions, and weather normalization statistics are in the same output directory. Source/failure modes: [check design](../docs/FAILURE_MODES.md).
+Evidence: [result JSON](../../reports/setup-smoke-result.json), [E2E receipt](../../reports/setup-smoke-e2e-receipt.json), execution log (local file `outputs/setup-smoke-run.log`). Saved `.keras` models, test inputs, predictions, and weather normalization statistics are in the local directory `outputs/smoke-20260926T012906940935Z/`. Source/failure modes: [check design](FAILURE_MODES.md).
 
 ## Reproduce the bounded checks
 

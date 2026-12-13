@@ -1,10 +1,10 @@
-# FordA frozen final assessment — phase1, October15,2026
+# FordA final assessment, October 15, 2026
 
-The development-selected MLP **M** correctly classified **1,136/1,320 official TEST sequences (86.0606%)**. Its conditional95% Wilson interval is84.09%–87.82%, CE0.330268. The original supplied architecture and TRAIN-majority reference score51.5909%. This is a completed, bounded single-seed result; **SOTA has not been established**.
+The selected MLP (M) classified **1,136 of 1,320 official TEST sequences correctly (86.0606%)**. Its conditional 95% Wilson interval was 84.09%–87.82%, with cross-entropy of 0.330268. Both the supplied architecture and the training-majority baseline reached 51.5909%.
 
-The final event was frozen before TEST access. All four study checkpoints and the original negative baseline were scored once; M remains selected by development CE rather than TEST ranking. The partial pooling diagnostic was excluded. The frozen phase-one candidate, classification rule and recorded TEST assessment were not revised. Later development-only model fitting is [reported separately](results.md); no additional official TEST assessment followed.
+Development cross-entropy determined the choice of M before TEST access. All four study checkpoints and the supplied baseline were scored once. The partial pooling experiment was excluded. The selection, classification rule and scores remained fixed throughout the [later development-only work](forda-round2-20261130/summary.md).
 
-| Frozen model | Correct /1320 | TEST accuracy | 95% Wilson | TEST CE |
+| Frozen model | Correct / 1,320 | TEST accuracy | 95% Wilson | TEST CE |
 |---|---:|---:|---|---:|
 | M | 1136 | 86.0606% | 84.09%–87.82% | 0.330268 |
 | P | 681 | 51.5909% | 48.89%–54.28% | 0.692523 |
@@ -15,7 +15,7 @@ The final event was frozen before TEST access. All four study checkpoints and th
 
 ![Frozen final comparison and M confusion matrix](figures/forda-final-20261015.png)
 
-Intervals assume independent TEST rows and condition on the fixed fitted model. They do not measure training-seed variability or establish architecture-level significance. M has64,386 parameters versus~21,600 for the projected controls and preserves temporal coordinates directly. Its superiority here does not establish a general MLP-versus-attention ranking.
+The intervals assume independent TEST rows and condition on the fitted models. They exclude variability across training seeds. M has 64,386 parameters and retains the original temporal coordinates. The projected models have about 21,600 parameters each. This single-seed comparison cannot establish a general ranking of MLPs and attention models.
 
 ## Prespecified paired contrasts
 
@@ -29,12 +29,12 @@ AP−P tests attention against the specified pointwise replacement; AP−A tests
 
 ## Execution, integrity and recovery
 
-All five passes completed with return0, no resource stop and full-precision caches committed before metric export. Total supervised model-process time was **78.23s**, peak sampled process-tree RSS **662.4MB**. Limits were two numerical CPU threads, sampled3GB,300s/model and900s aggregate. Every owned worker was verified exited. The preceding actual-checkpoint synthetic preflight passed. The synthetic recovery/integrity E2E passed in94.31s, peak558MB.
+All five processes exited successfully within their resource limits. Each saved full-precision predictions before metric export. Total supervised model time was 78.23 s and peak sampled process-tree memory was 662.4 MB. Limits were two numerical CPU threads, 3 GB of sampled memory, 300 s per model and 900 s overall. The synthetic preflight used actual checkpoints. The recovery and integrity test passed in 94.31 s, with peak memory of 558 MB.
 
-Independent cached-only verification checks all1,320 row IDs and labels against official TEST, full-precision prediction/cache/checkpoint hashes, correct counts, CE, class recalls/confusions, Wilson intervals via an alternate algebraic implementation, and paired disagreement counts. SciPy was unavailable; no dependency was installed, and no model was rerun.
+An independent check verified all 1,320 TEST row IDs and labels, prediction, cache and checkpoint hashes, correct counts, cross-entropy, class recalls, confusion matrices and paired disagreement counts. An alternate calculation confirmed the Wilson intervals. SciPy was unavailable. The check used cached results without installing dependencies or rerunning models.
 
-[Metrics/class recalls/confusions](forda-final-20261015-metrics.json) · [immutable pre-TEST manifest](forda-final-20261015-manifest.json) · [independent verification/resource receipts](forda-final-20261015-verification.json) · [synthetic E2E](forda-final-e2e-20261015.json) · [evaluation/recovery method](../docs/forda-final-assessment.md). Original caches, pass-started markers and the used project-wide claim remain in local outputs; they are not replaced by these shareable report copies.
+[Metrics/class recalls/confusions](forda-final-20261015-metrics.json) · [immutable pre-TEST manifest](forda-final-20261015-manifest.json) · [independent verification/resource receipts](forda-final-20261015-verification.json) · [synthetic E2E](forda-final-e2e-20261015.json) · [evaluation/recovery method](../docs/methods/forda-final-assessment.md). Original caches, pass-started markers and the used project-wide claim remain in local outputs; they are not replaced by these shareable report copies.
 
-## What this closes and what it does not
+## Scope
 
-This closes the first frozen FordA development-and-assessment phase. It does not establish a performance ceiling, a competitive SOTA comparison, optimal hyperparameters or convergence. The user has requested a more ambitious next research phase across all three projects. New hypotheses must be grounded in relevant literature and tested under a prospective protocol; reshuffling or renaming already exposed final data cannot make it pristine. Historical final scores remain preserved. No new experiment is represented as completed here.
+This first FordA assessment measured one seed under fixed training budgets. It leaves convergence, optimal hyperparameters and the performance ceiling open. It does not establish a ranking against the strongest published methods. The [development comparisons](results.md#forda-classification) preserve the original TEST results.
