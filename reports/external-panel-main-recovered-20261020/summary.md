@@ -1,8 +1,8 @@
-# External development panel — October20overnight
+# External development panel, October 20
 
-**COMPLETE: 27/27fits.** FordB/Wafer/ECG200 officialTRAIN-only fitting/development splits; allTEST/final sets remain closed. All results below are exploratory development, not independent test performance.
+**All 27 of 27 fits finished.** I split the official TRAIN data for FordB, Wafer and ECG200 into training and development sets. The TEST and final sets stayed closed during this comparison. All scores here are exploratory development results.
 
-| Dataset | Method | Seeds | Balanced accuracy mean ± sampleSD | Accuracy mean | Median worker seconds | Median supervised seconds | Peak sampled MB |
+| Dataset | Method | Seeds | Balanced accuracy mean ± sample SD | Accuracy mean | Median worker seconds | Median supervised seconds | Peak sampled MB |
 |---|---|---:|---:|---:|---:|---:|---:|
 | FordB | M | 3 | 89.81 ± 1.35 | 89.88% | 141.831 | 142.171 | 540.3 |
 | FordB | MiniRocket | 3 | 95.91 ± 0.62 | 95.92% | 11.943 | 12.278 | 1453.6 |
@@ -14,17 +14,17 @@
 | ECG200 | MiniRocket | 3 | 89.29 ± 0.00 | 85.00% | 8.744 | 9.053 | 469.5 |
 | ECG200 | FCN | 3 | 61.51 ± 18.91 | 68.33% | 6.465 | 6.827 | 490.5 |
 
-Balanced-accuracy values are percentages. SampleSD is variation over three initialization/transform seeds on one fixed split, not subject-level uncertainty. Task sizes are not pooled.
+Balanced accuracy is shown as a percentage. The sample standard deviation measures variation across three initialization or transform seeds on one fixed split. It does not measure uncertainty across subjects. Each task is reported separately.
 
-Prespecified descriptive screen **PASSED**: MiniRocket within2balancedpercentagepoints ofFCN on2/3tasks; median full-worker FCN/MiniRocket cost ratio8.237× (required≥5×). This is not an equivalence or significance claim and does not authorize TEST scoring. Cost includes cold imports/compilation, prediction, save and reload, not just optimization. Supervised costs are also shown.
+MiniRocket met both criteria set before this descriptive comparison. On at least 2 of the 3 tasks, MiniRocket had to beat FCN or trail it by no more than 2 percentage points in balanced accuracy. It beat FCN on FordB and ECG200 and fell short on Wafer. Across nine runs per method, the median worker time for FCN was 8.237 times that for MiniRocket, above the 5× threshold. Worker time includes imports, compilation, training, prediction, saving and reloading. The table also gives supervised time. Meeting the criteria establishes neither statistical significance nor equivalence. The comparison used development data only.
 
 ## Evidence and limits
 
-New immutable7200second ledger currently charges2137.754seconds, including conservative90second setup/QA. A separate reporting debit/ending verification may follow. CPU2/sampled3GB; all stages use owned-process supervision, fixed individual caps and08:45October21Vancouver cutoff. The prior5400second pilot/timings/QA are retained, not reset. Every scientific fit starts fresh, with no timing-weight transfer.
+At the time of this report, the runs used 2,137.754 seconds of the 7,200-second budget, including a 90-second allowance for setup and checks. The [updated total](interpretation.md#recovery-and-resource-evidence) includes later reporting. Each stage had its own time limit, two CPU threads, a monitored 3 GB memory limit and a cutoff of 08:45 on October 21 in Vancouver. The earlier 5,400-second pilot budget stayed separate. All fits started from scratch without reusing weights from the timing runs.
 
-[Full per-seed metrics, histories/selected epochs/alphas and receipts](summary.json). New output retains model/checkpoint, selected-epoch prediction reload checks, development prediction arrays and split IDs for each completed fit. The new wrapper isolates numba caches. Frozen fitting code, data/splits/recipes/order and full numerical versions are preserved. The new manifest documents an exactcertifi-only requirements-lock change with both archived/current hashes; numerical packages/source remain unchanged and fitting is offline.
+The [per-seed results](summary.json) include metrics, histories, selected epochs or regularization settings and run records. Each completed fit retained the model, checkpoints, checks of the predictions after reloading, development predictions and split IDs. The wrapper isolates Numba caches. The manifest records both lockfile hashes. The only difference in the lockfile was the entry for `certifi`. The fitting code, data, splits, settings, run order and numerical package versions stayed the same. Training ran offline.
 
-Wafer is imbalanced (97/1000minority in suppliedTRAIN), so balanced accuracy and per-class recall matter. ECG200development has only20rows, giving coarse, unstable estimates. These are row-disjoint development partitions; subject/machine independence and near-duplicate absence are not established. Only exact cross-split feature duplicates were audited. Three tasks/three seeds do not establish broad superiority or SOTA. All historical FordA/weather finals and human/YOLO materials remain unchanged.
+Only 97 of the 1,000 Wafer training examples belonged to the minority class, so I looked at balanced accuracy and recall for each class. ECG200 had only 20 development examples, so a single mistake could move the score considerably. No rows were shared across splits. The checks covered exact duplicates across splits, but could not rule out near duplicates or establish that subjects or machines were independent. Three tasks and three seeds are too few to claim that one method is generally better. The earlier FordA and weather results, human evaluation materials and YOLO files stayed unchanged.
 
 ## Per-seed selection
 
@@ -58,4 +58,4 @@ Wafer is imbalanced (97/1000minority in suppliedTRAIN), so balanced accuracy and
 | ECG200 | MiniRocket | 403 | 89.2857% | 85.0000% | 215.44346900318823 | 8.929 |
 | ECG200 | FCN | 403 | 51.1905% | 45.0000% | 9 | 6.910 |
 
-No final inference, new grid, recipe changes, publication or submission follows automatically. Astra cached outcome audit is recorded separately after completion.
+The [independent review](independent-review.json) checked the saved results after the runs finished. The comparison ended without any further tuning or final evaluation at this stage.

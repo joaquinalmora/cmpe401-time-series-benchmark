@@ -43,4 +43,4 @@ Both signals have the same average, but the readings come in a different order. 
 
 ## AI assistance
 
-I used [ChatGPT and Codex](https://openai.com/), [Claude](https://claude.ai/) and [Grammarly](https://www.grammarly.com/) to review and edit my writing. I also used AI to help prepare notes, run follow-up experiments and check the results.
+I used [ChatGPT and Codex](https://openai.com/), [Claude](https://claude.ai/) and [Grammarly](https://www.grammarly.com/) to review and edit my writing. I also used AI to help prepare notes, draft parts of the reflection, run follow-up experiments and check the results.

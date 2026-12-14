@@ -19,7 +19,7 @@ Confusion matrix (rows true, columns predicted): `[[370, 0], [351, 0]]`.
 
 ## Runtime and verification
 
-Total supervised wall time was **8,575.29 seconds (2 h 22 min 55 s)**; peak sampled worker-tree RSS was **1,693,974,528 bytes (1.694 GB)**. No time/memory limit was hit. Two numerical CPU threads, local compute, no paid compute or new data downloads.
+Total supervised wall time was **8,575.29 seconds (2 h 22 min 55 s)**; peak sampled worker-tree RSS was **1,693,974,528 bytes (1.694 GB)**. No time/memory limit was hit. I ran the model locally on two CPU threads using data I already had. There were no compute charges.
 
 The independent verification recomputes development accuracy/cross entropy from retained predictions, checks the original TRAIN row identities and disjoint 2880/721 split, verifies finite normalized probabilities, computes the training-only majority reference, and verifies the selected model/variable/configuration hashes. The check used cached predictions without loading a model.
 

@@ -2,7 +2,7 @@
 
 > **First round, October 2026.** [Final benchmark and reflections](../../reports/benchmark-reflection-2026-10-15.md) · [Second round](../../reports/weather-round2-20261130/summary.md)
 
-Prepared October 2, 2026. Current implementation lives in `/Users/joaquinalmora/code/ubc/cmpe401/time-series-benchmark`; older handoffs name the former Desktop location.
+Prepared October 2, 2026. Paths are relative to the time-series project root.
 
 ## Run controls
 
@@ -49,7 +49,7 @@ This independently recomputes errors, checks target identity and checkpoint/sour
 <details>
 <summary>October run history and status at the time</summary>
 
-Weather development and the October 9 final calendar-partition evaluation are complete, with the overlap limitation below. The remaining time-series assignment work is FordA reproduction, reflection, and rubric/submission packaging; follow the October 11 course handoff. No additional seed, model search, budget extension, Transformer/YOLO run or publication is implied by this stage.
+I completed the development runs and the October 9 evaluation on separate calendar periods. The original example’s validation data overlaps the final period, as described below.
 
 ## October 2 completed checkpoint
 
@@ -63,6 +63,6 @@ At the October 2 checkpoint, next work was final evaluation of the fixed cleaned
 
 [Final results and bounded FordA pilot](../../reports/final-weather-and-forda-pilot-2026-10-09.md). All four frozen weather models were evaluated on the 17,121 predeclared final targets. C1 remains selected: final MAE 2.1368°C versus B0 2.1452°C and persistence 4.5173°C. Evaluation took 20.3 seconds, peak monitored RSS 0.481 GB. Checkpoint/config hashes and independently recomputed original-unit errors passed verification. The original raw-validation overlap remains explicit; no tuning followed final scores.
 
-`outputs/weather-final-20261009/` holds predictions, monthly errors, plot, config/result/control/log files and verification. `outputs/weather-experiments-20261003T034110177251Z/final-evaluation-claim.json` prevents automatic repeat final scoring. Use the retained predictions to audit the final results. Weather evaluation is complete; remaining assignment work is full FordA reproduction, reflection/rubric and submission.
+`outputs/weather-final-20261009/` holds predictions, monthly errors, plot, config/result/control/log files and verification. `outputs/weather-experiments-20261003T034110177251Z/final-evaluation-claim.json` prevents automatic repeat final scoring. Use the retained predictions to audit the final results.
 
 </details>

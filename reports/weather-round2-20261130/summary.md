@@ -1,6 +1,8 @@
 # Weather LSTM, second improvement round
 
-November 30, 2026. Of the three changes in the first round, only the shorter window (C1) lowered final MAE. It beat B0 by 0.0084 °C in a single run per setting. C1 and the model with a lower learning rate both reached their lowest development loss at epoch 10, the last epoch allowed, so they might have benefited from more training. This round tried four changes with three seeds each, chose a model on development data under rules written beforehand, and tested it once on 2026 data no model had seen. [Protocol](../../docs/weather-round2-protocol.md)
+November 30, 2026. Of the three changes I tried in the first round, only shortening the input window (C1) lowered final MAE. The difference from B0 was 0.0084 °C with one run per setting. Both C1 and the model with a lower learning rate reached their lowest development loss at epoch 10, the last one I allowed. I wanted to see if training for longer would help.
+
+In the second round I tried four changes with three seeds per setting. I chose the model on development data using rules fixed in advance, then tested it once on the new 2026 data.
 
 ## Result
 
@@ -88,3 +90,10 @@ The [training script](../../scripts/run_weather_round2.py) screens individual ch
 - The 2014 development year was used for early stopping, the screen and the selection, so development scores are optimistic. The 2026 result is the one to quote.
 - Seeds change only the starting weights and dropout; the training order is fixed. The three-seed spread understates the full variation.
 - The 2015–2016 final test was not used again. The 2025 results were known when the candidates were chosen.
+
+<details>
+<summary>Original experiment record</summary>
+
+[November 30 protocol, recorded before training](../../docs/weather-round2-protocol.md)
+
+</details>

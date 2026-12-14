@@ -1,6 +1,8 @@
 # FordA Transformer, second round
 
-November 30, 2026. The supplied Keras Transformer predicted one class for every FordA development series (51.32%). This round asks two questions, under rules written before any run ([protocol](../../docs/forda-round2-protocol.md)): does a current Transformer design work on FordA, and does the supplied model learn once its pooling is fixed? FordA TEST was scored once in October and stays closed, so all accuracy comparisons here use development data on the 2,880/721 split from the official TRAIN file that all earlier FordA work used. That split has been seen many times, so these are descriptive results, not test claims.
+November 30, 2026. In the first full training run, the supplied Keras Transformer predicted class 0 for every FordA development example (51.32% accuracy). I wanted to see if changing the pooling alone would help and how well a newer Transformer would do on the same data.
+
+The comparison rules were fixed before training. I used the same 2,880 training and 721 development examples from the official TRAIN file as in the earlier runs. The official TEST set had already been scored once in October and stayed closed. Since I had used this development split several times, the scores below only describe performance on that split.
 
 ## Patch Transformer
 
@@ -58,3 +60,10 @@ The supplied model with only its pooling changed to `channels_first` (seed 401, 
 - No new TEST score is possible, and the development split was used by every earlier FordA study.
 - Three seeds vary starting weights, dropout and shuffle order, not the data.
 - Patch length 20, width 64 and three blocks are untuned defaults.
+
+<details>
+<summary>Original experiment record</summary>
+
+[November 30 protocol, recorded before training](../../docs/forda-round2-protocol.md)
+
+</details>

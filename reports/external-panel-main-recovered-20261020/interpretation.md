@@ -1,6 +1,6 @@
 # External classification panel: interpretation
 
-**The prespecified development screen passed.** MiniRocket was within two balanced-accuracy percentage points of FCN on two of the three tasks, with an overall median full-worker cost ratio of 8.237× in its favor. All 27 planned fits completed. Main and Astra independently reproduced cached predictions, metrics, selection and accounting. [Full results](summary.md) · [Main verification](verification.json) · [Independent review](independent-review.json).
+**MiniRocket met both development criteria.** The rule allowed MiniRocket to trail FCN by at most two percentage points in balanced accuracy on at least two of the three tasks. It beat FCN on FordB and ECG200 but trailed by 4.39 points on Wafer. Across nine runs per method, the median worker time for FCN was 8.237 times that for MiniRocket. All 27 planned fits completed. Two checks independently reproduced the cached predictions, scores, model selection and time accounting. [Full results](summary.md) · [Verification](verification.json) · [Independent review and attribution](independent-review.json).
 
 | Task | MiniRocket balanced accuracy | FCN balanced accuracy | Difference | FCN / MiniRocket median worker cost |
 |---|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ MiniRocket is a strong inexpensive reference here. The result does not establish
 
 ECG200 has only 20 development rows, including six minority examples. FCN balanced accuracy was 50.00%, 83.33% and 51.19%, making its mean sensitive to initialization. MiniRocket's identical scores across seeds do not measure uncertainty from sampling different subjects or examples. Wafer has 19 minority development rows; MiniRocket misses one or two per seed while FCN misses none. The accuracy difference is therefore operationally concrete but based on few minority examples.
 
-Source/machine independence and absence of near duplicates are unestablished; only exact feature duplicates crossing each split were checked. FordB is a related sensor benchmark, not evidence of unrelated-domain transfer. Three tasks and three seeds are a bounded development extension. All official TEST values remain archived/unread; historical FordA/weather finals stay closed. Nothing in a passed descriptive screen authorizes scoring them or retuning on final results.
+The checks covered exact duplicates across splits. They did not establish that the machines or sources were independent or rule out near duplicates. FordB is another sensor benchmark, so it tells me little about transfer to unrelated domains. I used three tasks and three seeds. At this stage the official TEST sets for those tasks were still unread, and I kept the earlier FordA and weather final results separate from model selection.
 
 Cost includes imports/compilation, fitting, development prediction, serialization and reload in the recorded local environments. Median worker time differs from supervised cost, and sampled memory is not a kernel-enforced reservation. The largest sampled process tree was 1,453,604,864 bytes, below the 3 GB ceiling; numerical threads were capped at two.
 
@@ -28,4 +28,4 @@ The original wrapper stopped after the first completed M fit because its MiniRoc
 
 All 34 ledger entries total **2,137.775994 seconds (35.63 minutes)** before later cached figure/verification work, under the unchanged 7,200-second cap. That total includes the first scientific fit, original/reproduced bootstrap failures, real bootstrap QA, recovery setup and reporting. The separate historical pilot cap was never reset. [Recovery protocol](../../docs/external-panel-bootstrap-recovery-20261020.md). The one pre-existing certifi-only lock difference is recorded with both original/current hashes and does not alter the numerical versions.
 
-All owned training workers, controller and sleep guard exited. No further TS fit is justified merely by remaining overnight availability. Preserve this result and the closed final sets; complete repository/authorship review and publication steps separately. The separate video resource pilot addresses a different unmeasured cost question and does not extend this TS budget.
+The training processes, controller and sleep guard all stopped when the panel finished. The study ended with the planned fits. The separate video pilot used its own time budget.

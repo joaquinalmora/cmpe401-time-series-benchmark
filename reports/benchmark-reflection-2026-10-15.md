@@ -4,6 +4,12 @@ This report covers both Keras examples from the brief: the Transformer that clas
 
 ## What was trained?
 
+**Jena forecasting.** The LSTM reads seven weather measurements at each step and carries information from earlier readings forward as it goes. Its final hidden state feeds a layer that predicts one temperature. I trained the baseline using mean squared error on normalized temperatures. I report mean absolute error (MAE) in °C so I can tell how far off the forecast was on average.
+
+**FordA classification.** Each example is a complete engine signal with 500 readings. The Transformer’s self-attention layers are designed to compare readings across the sequence. In the supplied model, normalization over a single channel reduced each attention branch’s contribution to a constant. After pooling, the classifier gives a probability for each of the two classes. I trained it using cross-entropy and measured accuracy as the percentage of signals it classified correctly.
+
+I trained both models with [local scripts based on the Keras notebooks](../notebooks/SOURCES.md). The table separates the original weather setup from the 12-hour benchmark I used to compare changes.
+
 | Track | Input and target | Training and selection | Result |
 | --- | --- | --- | --- |
 | Supplied weather reproduction | Seven weather features; 120 observations sampled every 6 raw rows; temperature about 13 hours after the last observation | The example's data, window and normalization, with a bounded training loop; 6 epochs, best at epoch 1 | Validation MAE 2.4390 °C |
@@ -66,9 +72,11 @@ For the selected model, the mean of the three development MAEs was 1.937 °C. Av
 
 ## Which example is easier to understand, and why?
 
-The LSTM was easier for me to follow. Its input window has a direct meaning in time, its output is a temperature, and its error in degrees can be compared with simply repeating the last observation. It still needed care: the supplied example's forecast is about 13 hours after the last observation, not 12, so my cleaned version fixes the horizon at exactly 12 hours and splits the data by target time.
+&emsp;I found the LSTM easier to understand because I could tell whether a temperature forecast made sense. I kind of had a feel for how the temperature usually changes over a day. In my version, the LSTM went through the weather readings one hour at a time to predict the temperature 12 hours ahead. For example, say it’s 12 °C at 6 a.m. and the LSTM predicts 16 °C for 6 p.m. Even before 6 p.m., I could judge whether a 4 °C rise seemed reasonable. If it reached 18 °C, the forecast would be off by 2 °C compared to 6 °C if I just went with the morning temperature.
 
-The Transformer was harder because I had to track head, channel, normalization and pooling dimensions through every block, and correct shapes did not mean the model could learn. Normalizing a single channel and then averaging over time made two different signals identical before the classifier saw them, which explains why it predicted one class for everything. Keeping the time steps through pooling partly fixed that, but the attention branches still did not help, so that fix is evidence about pooling, not about attention.
+&emsp;On the other hand, with FordA, I could see the engine signal rise and fall, but I didn’t know which patterns in the 500 readings would point to class 0 or class 1. The original Transformer got 51.32% of the 721 development examples right. That number alone didn’t tell me that it had guessed class 0 every time, getting all 370 class 0 examples right and all 351 class 1 examples wrong. I could’ve matched its score by always guessing class 0 without looking at a single reading.
+
+&emsp;I had to look at what the Transformer was doing with those readings to understand why it kept predicting the same class. The pooling step averaged the 500 readings, so two very different signals could both end up with an average close to zero. I could see why losing that pattern was a problem, but I still couldn’t look at a new signal and make an educated guess the way I could with the temperature.
 
 ## What improvement did you try, and what did you learn?
 
